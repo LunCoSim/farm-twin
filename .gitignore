@@ -1,0 +1,7 @@
+.lunco/
+.venv/
+__pycache__/
+*.pyc
+logs/
+.claude/
+.cache/

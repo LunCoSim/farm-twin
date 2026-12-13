@@ -1,0 +1,190 @@
+@import "lunco://ui/runtime_fonts.css";
+@import url("app.css");
+
+#board { display: flex; flex-direction: column; flex-grow: 1; min-width: 0px; height: 100%; box-sizing: border-box; align-items: center;
+  justify-content: flex-start; row-gap: 16px; padding: 48px 16px 12px 16px; background-color: #f5f6f8; font-family: "LunCo UI"; overflow-y: scroll; }
+#board text { color: #2b2e38; font-family: "LunCo UI"; font-size: 21px; -bevy-line-break: no-wrap; }
+#banner { display: flex; width: 100%; max-width: 2252px; min-height: 66px; flex-shrink: 0; align-items: center; column-gap: 14px; }
+#logo { display: flex; align-items: flex-end; column-gap: 4px; height: 48px; }
+#leaf { width: 17px; height: 31px; background-color: #1a9d5c; border-radius: 10px 10px 2px 10px; }
+#seed { width: 17px; height: 46px; background-color: #0f9d92; border-radius: 10px 10px 10px 2px; }
+#titles { display: flex; flex-direction: column; }
+#board #name { font-size: 46px; font-weight: 700; }
+#row0, #row1 { display: flex; width: 100%; max-width: 2252px; flex-shrink: 0; column-gap: 16px; align-items: stretch; }
+#wind-card, #moist-card, #temp-card, #light-card, #rain-card, #ec-card { display: flex; flex-direction: column; flex-grow: 1; flex-basis: 0px; min-width: 0px; flex-shrink: 0; box-sizing: border-box; padding: 18px 22px;
+  row-gap: 10px; background-color: #ffffff; border-width: 1px; border-color: #e3e5ea; border-radius: 18px; }
+#wind-head, #moist-head, #temp-head, #light-head, #rain-head, #ec-head { display: flex; width: 100%; align-items: center; }
+#board #wind-title, #board #moist-title, #board #temp-title, #board #light-title, #board #rain-title, #board #ec-title { color: #717684; font-size: 28px; font-weight: 700; }
+#wind-space, #moist-space, #temp-space, #light-space, #rain-space, #ec-space, #wind-axisgap, #moist-axisgap, #temp-axisgap, #light-axisgap, #rain-axisgap, #ec-axisgap { flex-grow: 1; }
+#wind-pill, #moist-pill, #temp-pill, #light-pill, #rain-pill, #ec-pill { display: flex; align-items: center; column-gap: 8px; padding: 4px 12px; border-radius: 12px; background-color: #f1f3f6; }
+#wind-led, #moist-led, #temp-led, #light-led, #rain-led, #ec-led { width: 11px; height: 11px; border-radius: 5px; }
+#board #wind-state, #board #moist-state, #board #temp-state, #board #light-state, #board #rain-state, #board #ec-state { font-size: 20px; }
+#wind-kpi, #light-kpi, #rain-kpi { display: flex; align-items: flex-end; column-gap: 10px; height: 114px; }
+#board #wind-big, #board #light-big, #board #rain-big { font-size: 104px; font-weight: 700; }
+#board #wind-unit, #board #light-unit, #board #rain-unit { color: #717684; font-size: 32px; }
+#board #wind-note, #board #light-note, #board #rain-note { color: #717684; font-size: 21px; height: 27px; }
+#moist-chips, #temp-chips, #ec-chips { display: flex; column-gap: 10px; height: 144px; width: 100%; }
+#moist_a-chip, #moist_b-chip, #moist_c-chip, #temp_a-chip, #temp_b-chip, #temp_c-chip, #ec_a-chip, #ec_b-chip, #ec_c-chip { display: flex; flex-direction: column; justify-content: center; flex-grow: 1; flex-basis: 0px; padding: 8px 14px;
+  border-radius: 12px; background-color: #f4f5f7; }
+#moist_a-key, #moist_b-key, #moist_c-key, #temp_a-key, #temp_b-key, #temp_c-key, #ec_a-key, #ec_b-key, #ec_c-key { display: flex; align-items: center; column-gap: 7px; }
+#moist_a-dot, #moist_b-dot, #moist_c-dot, #temp_a-dot, #temp_b-dot, #temp_c-dot, #ec_a-dot, #ec_b-dot, #ec_c-dot { width: 11px; height: 11px; border-radius: 5px; }
+#board #moist_a-name, #board #moist_b-name, #board #moist_c-name, #board #temp_a-name, #board #temp_b-name, #board #temp_c-name, #board #ec_a-name, #board #ec_b-name, #board #ec_c-name { color: #717684; font-size: 20px; }
+#board #moist_a-value, #board #moist_b-value, #board #moist_c-value, #board #temp_a-value, #board #temp_b-value, #board #temp_c-value, #board #ec_a-value, #board #ec_b-value, #board #ec_c-value { font-size: 50px; font-weight: 700; }
+#wind-plot, #moist-plot, #temp-plot, #light-plot, #rain-plot, #ec-plot { position: relative; width: 100%; aspect-ratio: 687 / 405; flex-shrink: 0; }
+#wind-grid0, #moist-grid0, #temp-grid0, #light-grid0, #rain-grid0, #ec-grid0, #wind-grid1, #moist-grid1, #temp-grid1, #light-grid1, #rain-grid1, #ec-grid1, #wind-grid2, #moist-grid2, #temp-grid2, #light-grid2, #rain-grid2, #ec-grid2 { position: absolute; left: 0px; width: 100%; height: 1px; background-color: #eef0f3; }
+#wind-grid0, #moist-grid0, #temp-grid0, #light-grid0, #rain-grid0, #ec-grid0 { top: 5.4%; }
+#wind-grid1, #moist-grid1, #temp-grid1, #light-grid1, #rain-grid1, #ec-grid1 { top: 49.9%; }
+#wind-grid2, #moist-grid2, #temp-grid2, #light-grid2, #rain-grid2, #ec-grid2 { top: 94.6%; }
+#wind_a-layer, #moist_a-layer, #moist_b-layer, #moist_c-layer, #temp_a-layer, #temp_b-layer, #temp_c-layer, #light_a-layer, #rain_a-layer, #ec_a-layer, #ec_b-layer, #ec_c-layer { position: absolute; left: 0px; top: 0px; width: 100%; height: 100%; }
+#point { position: absolute; left: var(--ui-l); top: var(--ui-t); width: var(--ui-w); height: var(--ui-h); rotate: var(--ui-r);
+  border-radius: 6px; background-color: var(--ui-c); }
+#wind-hi, #moist-hi, #temp-hi, #light-hi, #rain-hi, #ec-hi { position: absolute; left: 0px; top: 1px; }
+#wind-lo, #moist-lo, #temp-lo, #light-lo, #rain-lo, #ec-lo { position: absolute; left: 0px; top: 95%; }
+#board #wind-hi, #board #moist-hi, #board #temp-hi, #board #light-hi, #board #rain-hi, #board #ec-hi, #board #wind-lo, #board #moist-lo, #board #temp-lo, #board #light-lo, #board #rain-lo, #board #ec-lo { color: #717684; font-size: 18px; }
+#wind-axis, #moist-axis, #temp-axis, #light-axis, #rain-axis, #ec-axis { display: flex; width: 100%; }
+#board #wind-past, #board #moist-past, #board #temp-past, #board #light-past, #board #rain-past, #board #ec-past, #board #wind-now, #board #moist-now, #board #temp-now, #board #light-now, #board #rain-now, #board #ec-now { color: #717684; font-size: 18px; }
+#wind-led { background-color: var(--ui-wind-color); }
+#moist-led { background-color: var(--ui-soil-color); }
+#temp-led { background-color: var(--ui-soil-color); }
+#light-led { background-color: var(--ui-rain-color); }
+#rain-led { background-color: var(--ui-rain-color); }
+#ec-led { background-color: var(--ui-ec-color); }
+#moist_a-dot { background-color: #c27c0e; }
+#moist_b-dot { background-color: #1a9d5c; }
+#moist_c-dot { background-color: #2f7fd8; }
+#temp_a-dot { background-color: #c27c0e; }
+#temp_b-dot { background-color: #1a9d5c; }
+#temp_c-dot { background-color: #2f7fd8; }
+#ec_a-dot { background-color: #c27c0e; }
+#ec_b-dot { background-color: #1a9d5c; }
+#ec_c-dot { background-color: #2f7fd8; }
+#banner-space { flex-grow: 1; }
+#link-list, #alert-list { display: flex; column-gap: 12px; }
+#alert { display: flex; flex-direction: column; row-gap: 2px; padding: 8px 16px; background-color: #fff6e5;
+  border-width: 1px; border-color: #d98c1f; border-radius: 12px; }
+#board #alert-title { color: #c27c0e; font-size: 18px; font-weight: 700; }
+#board #alert-fix { font-size: 17px; }
+#wind-gap { flex-grow: 1; }
+#wind-dir { display: flex; flex-direction: column; align-items: flex-end; margin-right: 6px; }
+#board #wind-from { font-size: 29px; font-weight: 700; }
+#board #wind-sim { color: #c27c0e; font-size: 18px; }
+#wind-dial { position: relative; flex-shrink: 0; width: 86px; height: 86px; border-width: 2px; border-color: #d3d7df; border-radius: 43px; }
+#wind-needle { position: absolute; left: 38px; top: 10px; width: 4px; height: 62px; background-color: var(--ui-needle-color); border-radius: 2px;
+  rotate: var(--ui-wind-turn); }
+#wind-head-mark { position: absolute; left: -5px; top: -3px; width: 17px; height: 17px; background-color: var(--ui-needle-color); border-radius: 7px; }
+#board #name { font-family: "UI Bold"; }
+#board #wind-title, #board #moist-title, #board #temp-title, #board #light-title, #board #rain-title, #board #ec-title { font-family: "UI SemiBold"; }
+#wind-card, #moist-card, #temp-card, #light-card, #rain-card, #ec-card { border-radius: 12px; box-shadow: 0px 2px 8px 0px rgba(16, 24, 40, 0.06); }
+#board #sim-toggle { display: flex; align-items: center; justify-content: center; flex-grow: 0; flex-shrink: 0; width: 300px; height: 46px;
+  border-radius: 10px; border-width: 1px; border-color: #c27c0e; background-color: #fdf3e0; }
+#board #sim-toggle-t { color: #8a5608; font-size: 21px; font-weight: 700; }
+#board #speed-toggle, #board #direction-toggle { display: flex; align-items: center; justify-content: center; flex-grow: 0; flex-shrink: 0; height: 36px; margin-right: 8px;
+  border-radius: 8px; border-width: 1px; border-color: #c9ced8; background-color: #ffffff; }
+#board #speed-toggle { width: 118px; }
+#board #direction-toggle { width: 150px; }
+#board #speed-toggle-t, #board #direction-toggle-t { color: #3b4050; font-size: 17px; font-weight: 700; }
+#moist-axisgap2, #temp-axisgap2, #ec-axisgap2 { flex-grow: 1; }
+#board #moist-source, #board #temp-source, #board #ec-source { color: #717684; font-size: 20px; }
+#board #wind-pill, #board #moist-pill, #board #temp-pill, #board #light-pill, #board #rain-pill, #board #ec-pill { display: flex; align-items: center; justify-content: center; flex-grow: 0; flex-shrink: 0; height: 36px;
+  column-gap: 8px; padding: 0px 14px; border-radius: 18px; border-width: 1px; border-color: #c9ced8; background-color: #ffffff; }
+#board #wind-pill:hover, #board #moist-pill:hover, #board #temp-pill:hover, #board #light-pill:hover, #board #rain-pill:hover, #board #ec-pill:hover { background-color: #eef4fc; border-color: #2f7fd8; }
+
+/* Source dropdown: the pill opens it, a choice closes it. */
+#wind-menu, #moist-menu, #temp-menu, #light-menu, #rain-menu, #ec-menu { position: absolute; top: 66px; right: 22px; width: 260px; flex-direction: column; row-gap: 4px; box-sizing: border-box; padding: 8px;
+  background-color: #ffffff; border-width: 1px; border-color: #c9ced8; border-radius: 14px; box-shadow: 0px 8px 24px 0px rgba(16, 24, 40, 0.22); }
+#wind-menu { display: var(--ui-menu-wind); }
+#board #wind-opt0 { background-color: var(--ui-sel-wind-0); }
+#board #wind-opt1 { background-color: var(--ui-sel-wind-1); }
+#board #wind-opt2 { background-color: var(--ui-sel-wind-2); }
+#board #wind-opt3 { background-color: var(--ui-sel-wind-3); }
+#moist-menu { display: var(--ui-menu-moist); }
+#board #moist-opt0 { background-color: var(--ui-sel-soil-0); }
+#board #moist-opt1 { background-color: var(--ui-sel-soil-1); }
+#board #moist-opt2 { background-color: var(--ui-sel-soil-2); }
+#board #moist-opt3 { background-color: var(--ui-sel-soil-3); }
+#temp-menu { display: var(--ui-menu-temp); }
+#board #temp-opt0 { background-color: var(--ui-sel-soil-0); }
+#board #temp-opt1 { background-color: var(--ui-sel-soil-1); }
+#board #temp-opt2 { background-color: var(--ui-sel-soil-2); }
+#board #temp-opt3 { background-color: var(--ui-sel-soil-3); }
+#light-menu { display: var(--ui-menu-light); }
+#board #light-opt0 { background-color: var(--ui-sel-rain-0); }
+#board #light-opt1 { background-color: var(--ui-sel-rain-1); }
+#board #light-opt2 { background-color: var(--ui-sel-rain-2); }
+#board #light-opt3 { background-color: var(--ui-sel-rain-3); }
+#rain-menu { display: var(--ui-menu-rain); }
+#board #rain-opt0 { background-color: var(--ui-sel-rain-0); }
+#board #rain-opt1 { background-color: var(--ui-sel-rain-1); }
+#board #rain-opt2 { background-color: var(--ui-sel-rain-2); }
+#board #rain-opt3 { background-color: var(--ui-sel-rain-3); }
+#ec-menu { display: var(--ui-menu-ec); }
+#board #ec-opt0 { background-color: var(--ui-sel-soil-0); }
+#board #ec-opt1 { background-color: var(--ui-sel-soil-1); }
+#board #ec-opt2 { background-color: var(--ui-sel-soil-2); }
+#board #ec-opt3 { background-color: var(--ui-sel-soil-3); }
+#board #wind-opt0, #board #wind-opt1, #board #wind-opt2, #board #wind-opt3, #board #moist-opt0, #board #moist-opt1, #board #moist-opt2, #board #moist-opt3, #board #temp-opt0, #board #temp-opt1, #board #temp-opt2, #board #temp-opt3, #board #light-opt0, #board #light-opt1, #board #light-opt2, #board #light-opt3, #board #rain-opt0, #board #rain-opt1, #board #rain-opt2, #board #rain-opt3, #board #ec-opt0, #board #ec-opt1, #board #ec-opt2, #board #ec-opt3 { display: flex; align-items: center; flex-grow: 0; flex-shrink: 0; width: 100%; height: 48px; box-sizing: border-box; padding: 0px 16px; border-width: 0px; border-radius: 8px; }
+#board #sim-toggle { margin-right: 290px; }
+
+/* Smaller windows: the cards already stretch; text and controls get their own sizes. */
+@media (max-width: 2300px) {
+  #board { padding: 44px 10px 10px 10px; row-gap: 10px; }
+  #board text { font-size: 15px; }
+  #row0, #row1, #board { column-gap: 10px; }
+  #wind-card, #moist-card, #temp-card, #light-card, #rain-card, #ec-card { padding: 12px 14px; row-gap: 6px; }
+  #wind-head, #moist-head, #temp-head, #light-head, #rain-head, #ec-head { flex-wrap: wrap; row-gap: 4px; }
+  #board #wind-title, #board #moist-title, #board #temp-title, #board #light-title, #board #rain-title, #board #ec-title { font-size: 20px; }
+  #board #wind-state, #board #moist-state, #board #temp-state, #board #light-state, #board #rain-state, #board #ec-state { font-size: 14px; }
+  #board #wind-pill, #board #moist-pill, #board #temp-pill, #board #light-pill, #board #rain-pill, #board #ec-pill { height: 26px; padding: 0px 9px; }
+  #wind-kpi, #light-kpi, #rain-kpi { height: 82px; }
+  #board #wind-big, #board #light-big, #board #rain-big { font-size: 75px; }
+  #board #wind-unit, #board #light-unit, #board #rain-unit { font-size: 23px; }
+  #board #wind-note, #board #light-note, #board #rain-note { font-size: 15px; height: 19px; }
+  #moist-chips, #temp-chips, #ec-chips { height: 104px; }
+  #board #moist_a-name, #board #moist_b-name, #board #moist_c-name, #board #temp_a-name, #board #temp_b-name, #board #temp_c-name, #board #ec_a-name, #board #ec_b-name, #board #ec_c-name { font-size: 14px; }
+  #board #moist_a-value, #board #moist_b-value, #board #moist_c-value, #board #temp_a-value, #board #temp_b-value, #board #temp_c-value, #board #ec_a-value, #board #ec_b-value, #board #ec_c-value { font-size: 36px; }
+  #board #wind-from { font-size: 21px; }
+  #board #wind-sim { font-size: 13px; }
+  #board #wind-hi, #board #moist-hi, #board #temp-hi, #board #light-hi, #board #rain-hi, #board #ec-hi, #board #wind-lo, #board #moist-lo, #board #temp-lo, #board #light-lo, #board #rain-lo, #board #ec-lo, #board #wind-past, #board #moist-past, #board #temp-past, #board #light-past, #board #rain-past, #board #ec-past, #board #wind-now, #board #moist-now, #board #temp-now, #board #light-now, #board #rain-now, #board #ec-now { font-size: 13px; }
+  #board #moist-source, #board #temp-source, #board #ec-source { font-size: 14px; }
+  #board #sim-toggle { margin-right: 0px; width: 216px; height: 33px; }
+  #board #sim-toggle-t { font-size: 15px; }
+  #board #speed-toggle, #board #direction-toggle { height: 26px; margin-right: 4px; }
+  #board #speed-toggle { width: 85px; }
+  #board #direction-toggle { width: 108px; }
+  #board #speed-toggle-t, #board #direction-toggle-t { font-size: 12px; }
+  #board #name { font-size: 33px; }
+}
+@media (max-width: 1500px) {
+  #wind-dial { width: 50px; height: 50px; border-radius: 25px; }
+  #wind-needle { left: 21px; top: 6px; width: 3px; height: 34px; }
+  #wind-head-mark { left: -4px; top: -2px; width: 11px; height: 11px; }
+  #board #alert-title { font-size: 12px; }
+  #board #alert-fix { font-size: 11px; }
+  #alert { padding: 4px 10px; }
+  #board { padding: 42px 10px 8px 10px; row-gap: 8px; }
+  #board text { font-size: 12px; }
+  #row0, #row1, #board { column-gap: 10px; }
+  #wind-card, #moist-card, #temp-card, #light-card, #rain-card, #ec-card { padding: 9px 11px; row-gap: 5px; }
+  #wind-head, #moist-head, #temp-head, #light-head, #rain-head, #ec-head { flex-wrap: wrap; row-gap: 4px; }
+  #board #wind-title, #board #moist-title, #board #temp-title, #board #light-title, #board #rain-title, #board #ec-title { font-size: 16px; }
+  #board #wind-state, #board #moist-state, #board #temp-state, #board #light-state, #board #rain-state, #board #ec-state { font-size: 11px; }
+  #board #wind-pill, #board #moist-pill, #board #temp-pill, #board #light-pill, #board #rain-pill, #board #ec-pill { height: 20px; padding: 0px 7px; }
+  #wind-kpi, #light-kpi, #rain-kpi { height: 64px; }
+  #board #wind-big, #board #light-big, #board #rain-big { font-size: 58px; }
+  #board #wind-unit, #board #light-unit, #board #rain-unit { font-size: 18px; }
+  #board #wind-note, #board #light-note, #board #rain-note { font-size: 12px; height: 15px; }
+  #moist-chips, #temp-chips, #ec-chips { height: 81px; }
+  #board #moist_a-name, #board #moist_b-name, #board #moist_c-name, #board #temp_a-name, #board #temp_b-name, #board #temp_c-name, #board #ec_a-name, #board #ec_b-name, #board #ec_c-name { font-size: 11px; }
+  #board #moist_a-value, #board #moist_b-value, #board #moist_c-value, #board #temp_a-value, #board #temp_b-value, #board #temp_c-value, #board #ec_a-value, #board #ec_b-value, #board #ec_c-value { font-size: 28px; }
+  #board #wind-from { font-size: 16px; }
+  #board #wind-sim { font-size: 10px; }
+  #board #wind-hi, #board #moist-hi, #board #temp-hi, #board #light-hi, #board #rain-hi, #board #ec-hi, #board #wind-lo, #board #moist-lo, #board #temp-lo, #board #light-lo, #board #rain-lo, #board #ec-lo, #board #wind-past, #board #moist-past, #board #temp-past, #board #light-past, #board #rain-past, #board #ec-past, #board #wind-now, #board #moist-now, #board #temp-now, #board #light-now, #board #rain-now, #board #ec-now { font-size: 10px; }
+  #board #moist-source, #board #temp-source, #board #ec-source { font-size: 11px; }
+  #board #sim-toggle { margin-right: 0px; width: 168px; height: 26px; }
+  #board #sim-toggle-t { font-size: 12px; }
+  #board #speed-toggle, #board #direction-toggle { height: 20px; margin-right: 4px; }
+  #board #speed-toggle { width: 66px; }
+  #board #direction-toggle { width: 84px; }
+  #board #speed-toggle-t, #board #direction-toggle-t { font-size: 10px; }
+  #board #name { font-size: 26px; }
+}

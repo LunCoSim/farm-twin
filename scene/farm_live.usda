@@ -1,0 +1,8 @@
+#usda 1.0
+# The farm with live sensors, the tractor and the drone in the measured wind.
+(
+    defaultPrim = "World"
+    subLayers = [@vehicles/vehicles.usda@, @vehicles/wind.usda@, @renke.usda@]
+    upAxis = "Y"
+    metersPerUnit = 1.0
+)

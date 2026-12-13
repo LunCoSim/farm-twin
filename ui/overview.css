@@ -1,0 +1,41 @@
+@import url("lunco://ui/runtime_fonts.css");
+@import url("app.css");
+#tiles { display: flex; column-gap: 12px; flex-shrink: 0; }
+.tile { display: flex; flex-direction: column; flex-grow: 1; flex-basis: 0px; row-gap: 2px; padding: 12px 16px; box-sizing: border-box; background-color: #ffffff; border-width: 1px; border-color: #e3e5ea; border-radius: 10px; }
+#lv0, #lv1, #lv2, #tv-stock, #tv-audit { font-size: 29px; font-family: "UI Bold"; }
+#tn-stock { font-size: 17px; color: #717684; }
+#map-card { flex-shrink: 0; row-gap: 10px; }
+#ov-area { font-size: 18px; color: #717684; }
+#area-map { display: flex; column-gap: 6px; height: 125px; flex-shrink: 0; }
+.patch { display: flex; flex-direction: column; justify-content: center; flex-grow: var(--ui-share); flex-basis: 0px; min-width: 0px; row-gap: 2px; padding: 8px 14px; box-sizing: border-box; border-radius: 10px; background-color: var(--ui-color); color: #ffffff; }
+.patch-name { font-size: 23px; font-family: "UI Bold"; color: #ffffff; }
+.patch-small { font-size: 17px; color: #ffffff; }
+#c-todo, #c-field, #c-ware { flex-grow: 1; flex-basis: 0px; min-width: 0px; }
+#ov-noblocks, #ov-nostock { font-size: 18px; color: #717684; }
+.dot { width: 13px; height: 13px; flex-shrink: 0; border-radius: 5px; background-color: var(--ui-color); }
+.block { display: flex; flex-direction: column; flex-shrink: 0; row-gap: 3px; padding: 12px 4px; box-sizing: border-box; border-bottom-width: 1px; border-color: #edeef2; }
+.block-head { display: flex; align-items: center; column-gap: 10px; }
+.badge { display: flex; justify-content: center; align-items: center; flex-shrink: 0; height: 34px; padding: 0px 12px; border-radius: 13px; font-size: 17px; font-family: "UI SemiBold"; color: #ffffff; background-color: var(--ui-color); }
+.level { width: var(--ui-fill); background-color: var(--ui-color); }
+#block-list .level { background-color: #7c6cf2; }
+.strong { font-family: "UI SemiBold"; color: #2b2e38; }
+.bar-head { display: flex; justify-content: space-between; align-items: center; column-gap: 10px; }
+.amount { font-size: 21px; font-family: "UI Bold"; color: var(--ui-color); }
+@media (max-width: 2300px) {
+  .tile { padding: 8px 12px; }
+  #lv0, #lv1, #lv2, #tv-stock, #tv-audit { font-size: 22px; }
+  #area-map { height: 90px; }
+  .patch-name { font-size: 18px; }
+  .patch-small, #tn-stock { font-size: 14px; }
+  .badge { height: 26px; font-size: 14px; }
+  .amount { font-size: 17px; }
+}
+@media (max-width: 1500px) {
+  .tile { padding: 5px 8px; }
+  #lv0, #lv1, #lv2, #tv-stock, #tv-audit { font-size: 16px; }
+  #area-map { height: 62px; }
+  .patch-name { font-size: 14px; }
+  .patch-small, #tn-stock { font-size: 11px; }
+  .badge { height: 20px; font-size: 11px; padding: 0px 7px; }
+  .amount { font-size: 13px; }
+}

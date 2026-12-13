@@ -1,0 +1,34 @@
+<template>
+  <node id="store-page" tag:class="app"><node id="side" tag:class="side"><node id="brand" tag:class="brand"><node id="mark" tag:class="mark"></node><text id="brand-t" tag:class="brandname">Soil King</text></node><button id="nav0" tag:class="nav" on_press="runtime_ui_authored_action" tag:ui_form="farm" tag:action="farm.open" tag:place="twin/overview"><text id="nav0-t">Overview</text></button><button id="nav1" tag:class="nav" on_press="runtime_ui_authored_action" tag:ui_form="farm" tag:action="farm.open" tag:place="twin/log"><text id="nav1-t">Farm log</text></button><button id="nav2" tag:class="nav active" on_press="runtime_ui_authored_action" tag:ui_form="farm" tag:action="farm.open" tag:place="twin/store"><text id="nav2-t">Warehouse</text></button><button id="nav3" tag:class="nav" on_press="runtime_ui_authored_action" tag:ui_form="farm" tag:action="farm.open" tag:place="twin/setup"><text id="nav3-t">Farm setup</text></button><button id="nav4" tag:class="nav" on_press="runtime_ui_authored_action" tag:ui_form="farm" tag:action="farm.open" tag:place="twin/audit"><text id="nav4-t">Audit</text></button><text id="nav-group" tag:class="navgroup">LIVE FARM</text><button id="nav5" tag:class="nav" on_press="runtime_ui_authored_action" tag:ui_form="farm" tag:action="farm.open" tag:place="twin/sensors"><text id="nav5-t">Sensors</text></button><button id="nav7" tag:class="nav" on_press="runtime_ui_authored_action" tag:ui_form="farm" tag:action="farm.open" tag:place="twin/datasets"><text id="nav7-t">Field data</text></button><button id="nav6" tag:class="nav" on_press="runtime_ui_authored_action" tag:ui_form="farm" tag:action="farm.open" tag:place="twin/data"><text id="nav6-t">Data sources</text></button></node><node id="main" tag:class="main">
+    <node tag:class="head"><text tag:class="title">Warehouse</text><text tag:class="sub">Stock is deliveries minus what you record as sprayed or spread.</text></node>
+    <node tag:class="columns">
+      <node id="left">
+        <node id="c-stock" tag:class="card"><text tag:class="h">In stock</text><node id="stock-list" tag:class="list"></node></node>
+        <node id="c-check" tag:class="card"><text tag:class="h">Pesticide storage check</text><node id="storage-list" tag:class="list"></node></node>
+      </node>
+      <node id="right">
+        <node id="c-receive" tag:class="card">
+          <text tag:class="h">Goods received</text>
+          <node id="w1" tag:class="row"><text id="w1-c" tag:class="cap">Product</text><select id="dd-stockproduct" tag:class="drop fill" tag:ui_form="farm" tag:ui_field="stockproduct" tag:ui_source="dd_stockproduct" tag:ui_action="farm.pick" tag:slot="stockproduct" tag:ui_placeholder="Choose a product"></select></node>
+          <node id="w2" tag:class="row"><text id="w2-c" tag:class="cap">Quantity</text><input id="f-rc_qty" tag:class="input fill" type="text" tag:ui_form="farm" tag:ui_field="rc_qty" tag:ui_max_chars="12" tag:ui_tab_index="13"/></node>
+          <node id="w3" tag:class="row"><text id="w3-c" tag:class="cap">Delivered on</text><input id="f-rc_date" tag:class="input fill" type="text" tag:ui_form="farm" tag:ui_field="rc_date" tag:ui_max_chars="10" tag:ui_tab_index="14"/></node>
+          <node id="w4" tag:class="row"><text id="w4-c" tag:class="cap">Invoice no.</text><input id="f-rc_invoice" tag:class="input fill" type="text" tag:ui_form="farm" tag:ui_field="rc_invoice" tag:ui_max_chars="48" tag:ui_tab_index="15"/></node>
+          <node id="w5" tag:class="row"><text id="w5-c" tag:class="cap">Supplier</text><input id="f-rc_supplier" tag:class="input fill" type="text" tag:ui_form="farm" tag:ui_field="rc_supplier" tag:ui_max_chars="48" tag:ui_tab_index="16"/></node>
+          <node id="w6" tag:class="row"><text id="w6-c" tag:class="cap">Expires</text><input id="f-rc_expiry" tag:class="input fill" type="text" tag:ui_form="farm" tag:ui_field="rc_expiry" tag:ui_max_chars="10" tag:ui_tab_index="17"/></node>
+          <button id="receive" tag:class="primary" on_press="runtime_ui_authored_action" tag:ui_form="farm" tag:action="farm.receive"><text id="receive-t">Add to stock</text></button>
+        </node>
+        <node id="c-product" tag:class="card">
+          <text tag:class="h">New product</text>
+          <node id="w7" tag:class="row"><text id="w7-c" tag:class="cap">Trade name</text><input id="f-pr_name" tag:class="input fill" type="text" tag:ui_form="farm" tag:ui_field="pr_name" tag:ui_max_chars="48" tag:ui_tab_index="18"/></node>
+          <node id="w8" tag:class="row"><text id="w8-c" tag:class="cap">Kind</text><select id="dd-ptype" tag:class="drop fill" tag:ui_form="farm" tag:ui_field="ptype" tag:ui_source="dd_ptype" tag:ui_action="farm.pick" tag:slot="ptype" tag:ui_placeholder="Pesticide or fertiliser"></select></node>
+          <node id="w9" tag:class="row"><text id="w9-c" tag:class="cap">Form</text><select id="dd-pform" tag:class="drop fill" tag:ui_form="farm" tag:ui_field="pform" tag:ui_source="dd_pform" tag:ui_action="farm.pick" tag:slot="pform" tag:ui_placeholder="Liquid, powder or granules"></select></node>
+          <node id="w10" tag:class="row"><text id="w10-c" tag:class="cap">Ingredient</text><input id="f-pr_ingredient" tag:class="input fill" type="text" tag:ui_form="farm" tag:ui_field="pr_ingredient" tag:ui_max_chars="80" tag:ui_tab_index="19"/></node>
+          <node id="w11" tag:class="row"><text id="w11-c" tag:class="cap">Wait (days)</text><input id="f-pr_phi" tag:class="input fill" type="text" tag:ui_form="farm" tag:ui_field="pr_phi" tag:ui_max_chars="4" tag:ui_tab_index="20"/></node>
+          <text tag:class="note">Wait = preharvest interval from the label.</text>
+          <button id="add-product" tag:class="primary" on_press="runtime_ui_authored_action" tag:ui_form="farm" tag:action="farm.product_add"><text id="add-product-t">Add product</text></button>
+        </node>
+      </node>
+    </node>
+    <text id="message" tag:ui_form="farm" tag:ui_value="message"></text>
+  </node></node>
+</template>

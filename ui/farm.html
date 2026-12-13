@@ -1,0 +1,193 @@
+<template>
+  <property name="parcel">Field</property>
+  <property name="source">LOADING</property>
+  <property name="headline">Loading field</property>
+  <property name="advice">–</property>
+  <property name="index">–</property>
+  <property name="change">–</property>
+  <property name="target">–</property>
+  <property name="caption1">WETNESS / 100</property>
+  <property name="caption2">CHANGE</property>
+  <property name="caption3">RISE GOAL</property>
+  <property name="sample">No current sample</property>
+  <property name="progress">–</property>
+  <property name="control">–</property>
+  <property name="grid_label">–</property>
+  <property name="legend">–</property>
+  <property name="soil">–</property>
+  <property name="soil_capacity">–</property>
+  <property name="water_estimate">–</property>
+  <property name="water_show">none</property>
+  <property name="image">–</property>
+  <property name="view_title">NDVI</property>
+  <property name="replay_label">–</property>
+  <property name="placement">–</property>
+  <property name="layers_label">Layers +</property>
+  <property name="tone">#d7e9aa</property>
+  <property name="result_color">#1a3428</property>
+  <property name="bar_width">0%</property>
+  <property name="grid_color">#e9ebdf</property>
+  <property name="satellite_color">#e9ebdf</property>
+  <property name="layers_color">#e9ebdf</property>
+  <property name="legend_color">#789443</property>
+  <property name="stage1">#e9ebdf</property>
+  <property name="stage2">#e9ebdf</property>
+  <property name="stage3">#e9ebdf</property>
+  <property name="stage4">#e9ebdf</property>
+  <property name="stage5">#e9ebdf</property>
+  <property name="replay_show">none</property>
+  <property name="mark_show">none</property>
+  <property name="fuel_show">none</property>
+  <property name="live_show">none</property>
+  <property name="farm_show">none</property>
+  <property name="steps_show">none</property>
+  <property name="layers_show">none</property>
+  <property name="date_label">–</property>
+  <property name="sun_label">–</property>
+  <property name="weather">–</property>
+  <property name="texture">–</property>
+  <property name="when_show">none</property>
+  <property name="details_show">none</property>
+  <property name="drip_show">none</property>
+  <property name="drip_note">–</property>
+  <property name="drip_size">–</property>
+  <property name="drip_soil">–</property>
+  <property name="chart_show">none</property>
+  <property name="chart_marks">–</property>
+
+  <node id="soil-king-surface">
+    <node id="farm-card">
+      <node id="farm-brand" tag:ui_drag_handle="true">
+        <node id="sk-symbol"><node id="sk-leaf"/><node id="sk-seed"/></node>
+        <text id="sk-title">Soil King</text>
+        <button id="sk-parcel-badge" on_press="runtime_ui_authored_action" tag:action="soil_king.map" tag:aria_description="Open this field in Google Maps"><text id="sk-parcel">{parcel}  ·  Map</text></button>
+      </node>
+
+      <node id="sk-verdict">
+        <node id="sk-source-row"><node id="sk-status-dot"/><text id="sk-source">{source}</text></node>
+        <text id="sk-headline">{headline}</text>
+        <text id="sk-advice">{advice}</text>
+      </node>
+      <node id="sk-metrics">
+        <node id="sk-values">
+          <node id="sk-first"><text id="sk-caption1">{caption1}</text><text id="sk-index">{index}</text></node>
+          <node id="sk-second"><text id="sk-caption2">{caption2}</text><text id="sk-change">{change}</text></node>
+          <node id="sk-third"><text id="sk-caption3">{caption3}</text><text id="sk-target">{target}</text></node>
+        </node>
+        <node id="sk-scale">
+          <node id="sk-track"><node id="sk-bar"/></node>
+          <text id="sk-sample">{sample}</text>
+        </node>
+      </node>
+
+      <node id="sk-choices">
+        <node id="sk-replays">
+          <text id="sk-replay-title">TEST THE WATERING CHECK</text>
+          <text tag:class="hint">Press one to play a simulated watering.</text>
+          <node id="sk-replay-buttons">
+            <button id="water" on_press="runtime_ui_authored_action" tag:action="soil_king.wetting"><text>Works</text><node tag:class="tip left"><text>Good watering: water reaches the probe</text></node></button>
+            <button id="miss" on_press="runtime_ui_authored_action" tag:action="soil_king.missed"><text>Blocked</text><node tag:class="tip mid"><text>A clogged dripper: shows where to look</text></node></button>
+            <button id="stale" on_press="runtime_ui_authored_action" tag:action="soil_king.stale"><text>No signal</text><node tag:class="tip right"><text>Sensor goes silent: no guessing</text></node></button>
+          </node>
+        </node>
+        <button id="sk-mark" on_press="runtime_ui_authored_action" tag:action="soil_king.watered"><text>Mark watered</text></button>
+        <text id="sk-live">{replay_label}</text>
+        <button id="sk-back" on_press="runtime_ui_authored_action" tag:action="soil_king.irrigation"><text>Back to irrigation</text></button>
+      </node>
+
+      <node id="sk-field-view">
+        <text id="sk-view-title">LOOK AROUND</text>
+        <text tag:class="hint">Click anything in the 3D view for its details.</text>
+        <node id="sk-map-tools">
+          <button id="layers" on_press="runtime_ui_authored_action" tag:action="soil_king.layers"><text>{layers_label}</text><node tag:class="tip left"><text>Grid, satellite greenness, older images</text></node></button>
+          <button id="fuel" on_press="runtime_ui_authored_action" tag:action="soil_king.plan"><text>Fuel plan</text><node tag:class="tip right"><text>Diesel for one tractor pass</text></node></button>
+        </node>
+
+        <node id="sk-visual">
+          <node id="sk-grid">
+            <button id="finer" on_press="runtime_ui_authored_action" tag:action="soil_king.grid_finer"><text>−</text><node tag:class="tip left"><text>Smaller squares</text></node></button>
+            <button id="grid-toggle" on_press="runtime_ui_authored_action" tag:action="soil_king.grid_toggle"><text>{grid_label}</text><node tag:class="tip mid"><text>Show or hide the grid</text></node></button>
+            <button id="coarser" on_press="runtime_ui_authored_action" tag:action="soil_king.grid_coarser"><text>+</text><node tag:class="tip mid"><text>Bigger squares</text></node></button>
+            <button id="sat" on_press="runtime_ui_authored_action" tag:action="soil_king.satellite"><text>{view_title}</text><node tag:class="tip right"><text>Colour the field from the satellite</text></node></button>
+          </node>
+          <node id="sk-legend-row"><node id="sk-legend-dot"/><text id="sk-legend">{legend}</text></node>
+          <node id="sk-maps"><button id="sk-gmaps" tag:class="maplink" on_press="runtime_ui_authored_action" tag:action="soil_king.gmaps"><node id="sk-gmaps-dot" tag:class="mapdot"/><text id="sk-gmaps-t">Google Maps</text></button><button id="sk-osm" tag:class="maplink" on_press="runtime_ui_authored_action" tag:action="soil_king.osm"><node id="sk-osm-dot" tag:class="mapdot"/><text id="sk-osm-t">OpenStreetMap</text></button></node>
+          <node id="sk-playback">
+            <text tag:class="hint">Water spreading along the drip lines:</text>
+            <node id="sk-stage-row">
+              <text id="sk-playhead">{progress}</text>
+              <button id="sk-play" on_press="runtime_ui_authored_action" tag:action="soil_king.animate"><text>{control}</text><node tag:class="tip right"><text>Pause or restart the water</text></node></button>
+            </node>
+            <node id="sk-steps">
+              <button id="step1" on_press="runtime_ui_authored_action" tag:action="soil_king.frame1"><text>3 min</text><node tag:class="tip left"><text>Water after 3 minutes</text></node></button>
+              <button id="step2" on_press="runtime_ui_authored_action" tag:action="soil_king.frame2"><text>6 min</text><node tag:class="tip left"><text>Water after 6 minutes</text></node></button>
+              <button id="step3" on_press="runtime_ui_authored_action" tag:action="soil_king.frame3"><text>9 min</text><node tag:class="tip mid"><text>Water after 9 minutes</text></node></button>
+              <button id="step4" on_press="runtime_ui_authored_action" tag:action="soil_king.frame4"><text>12 min</text><node tag:class="tip right"><text>Water after 12 minutes</text></node></button>
+              <button id="step5" on_press="runtime_ui_authored_action" tag:action="soil_king.frame5"><text>15 min</text><node tag:class="tip right"><text>Water after 15 minutes</text></node></button>
+            </node>
+          </node>
+        </node>
+        <node id="sk-fuel-note">
+          <text id="sk-rate">{progress}</text>
+          <text>Purple lines show where the tractor drives.</text>
+          <text>Fuel use depends on soil and depth.</text>
+        </node>
+      </node>
+
+      <node id="sk-drip">
+        <node id="sk-drip-head"><text id="sk-drip-title">Drip watering</text><text>{drip_note}</text></node>
+        <node id="sk-drip-box"><node id="sk-drip-section"/><text id="lb-one">Probe 1</text><text id="lb-two">Probe 2</text></node>
+        <text id="sk-drip-size">{drip_size}</text>
+        <text tag:class="hint">Soil cut open at each probe. Blue = wet.</text>
+        <text>2 L/h · drippers 50 cm apart · lines 75 cm</text>
+        <text>{drip_soil}</text>
+      </node>
+
+      <node id="sk-probe-chart">
+        <node id="sk-chart-head">
+          <text id="sk-chart-title">Soil moisture at probe 1</text>
+          <text id="sk-chart-unit">WETNESS / 100</text>
+        </node>
+        <node id="sk-chart-plot">
+          <node id="sk-chart-top"/><node id="sk-chart-mid"/><node id="sk-chart-bottom"/>
+          <text id="sk-chart-hi">100</text><text id="sk-chart-lo">0</text>
+          <node id="sk-probe-trace"/>
+        </node>
+        <text tag:class="hint">Above orange = enough water. Above blue = too much.</text>
+        <node id="sk-chart-key">
+          <node id="sk-chart-water-dot"/><text>Watered</text>
+          <node id="sk-chart-key-space"/>
+          <text id="sk-chart-marks">{chart_marks}</text>
+        </node>
+      </node>
+
+      <node id="sk-details">
+      <node id="sk-context">
+        <node id="sk-context-heading">
+          <text id="sk-context-title">ABOUT THIS FIELD</text>
+          <text id="sk-place">{placement}</text>
+        </node>
+        <text id="sk-image">{image}</text>
+        <text id="sk-soil">{soil}</text>
+        <text id="sk-soil-capacity">{soil_capacity}</text>
+        <text id="sk-water-estimate">{water_estimate}</text>
+      </node>
+      <node id="sk-when">
+        <text tag:class="hint">Satellite image date, then time of day.</text>
+        <node id="sk-date">
+          <button id="date_prev" on_press="runtime_ui_authored_action" tag:action="soil_king.date_prev"><text>Older</text><node tag:class="tip left"><text>Previous satellite image</text></node></button>
+          <text id="sk-date-label">{date_label}</text>
+          <button id="date_next" on_press="runtime_ui_authored_action" tag:action="soil_king.date_next"><text>Newer</text><node tag:class="tip right"><text>Next satellite image</text></node></button>
+        </node>
+        <node id="sk-hour">
+          <button id="hour_prev" on_press="runtime_ui_authored_action" tag:action="soil_king.hour_prev"><text>-1 h</text><node tag:class="tip left"><text>Move the sun one hour back</text></node></button>
+          <text id="sk-hour-label">{sun_label}</text>
+          <button id="hour_next" on_press="runtime_ui_authored_action" tag:action="soil_king.hour_next"><text>+1 h</text><node tag:class="tip right"><text>Move the sun one hour on</text></node></button>
+        </node>
+        <text id="sk-weather">{weather}</text>
+        <text id="sk-texture">{texture}</text>
+      </node>
+      </node>
+    </node>
+  </node>
+</template>

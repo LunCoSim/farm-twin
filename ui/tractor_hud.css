@@ -1,0 +1,16 @@
+@import "lunco://ui/runtime_fonts.css";
+@import url("app.css");
+.thud { display: flex; flex-direction: column; width: 340px; box-sizing: border-box; row-gap: 10px; padding: 16px 18px; background-color: #ffffff; border-width: 1px; border-color: #d3d7df; border-radius: 14px; color: #2b2e38; box-shadow: 0px 10px 30px 0px rgba(16, 24, 40, 0.28); }
+.thead { display: flex; justify-content: space-between; align-items: center; }
+.ttitle { font-size: 21px; font-family: "UI Bold"; }
+.tmode { font-size: 15px; font-family: "UI SemiBold"; color: #1a9d5c; }
+.tbig { display: flex; align-items: flex-end; column-gap: 8px; }
+.tspeed { font-size: 54px; font-family: "UI Bold"; }
+.tunit { font-size: 16px; color: #717684; padding: 0px 0px 10px 0px; }
+.tmeter { display: flex; height: 10px; border-radius: 5px; background-color: #edeef2; }
+.tlevel { width: var(--ui-bar); border-radius: 5px; background-color: #1a9d5c; }
+.tgrid { display: flex; column-gap: 8px; }
+.ttile { display: flex; flex-direction: column; flex-grow: 1; flex-basis: 0px; padding: 8px 12px; row-gap: 2px; background-color: #f2f3f6; border-radius: 8px; }
+.tlabel { font-size: 11px; color: #717684; }
+.tvalue { font-size: 18px; font-family: "UI SemiBold"; }
+.tkeys { font-size: 13px; color: #717684; }

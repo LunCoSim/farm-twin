@@ -1,0 +1,285 @@
+{
+  "field_id": "cenej-demo",
+  "name": "Cenej demonstration field, Serbia",
+  "description": "Field footprint from OpenStreetMap (ODbL): the field track on the west, the track on the south and the village gardens on the north; the east edge is traced where Sentinel-2 shows the bare soil ending. Irrigation layout and probe placement are illustrative; no grower records are included.",
+  "scene_id": "S2B_34TDR_20260811_0_L2A",
+  "acquired_at": "2026-08-11T09:47:53.644000Z",
+  "processing_baseline": "05.12",
+  "stac_item": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_34TDR_20260811_0_L2A",
+  "resolution_m": 10,
+  "valid_field_fraction": 1.0,
+  "attribution": "Contains modified Copernicus Sentinel data (2026)",
+  "reflectance": {
+    "earth_search_offset_already_applied": true,
+    "bands": {
+      "red": {
+        "scale": 0.0001,
+        "reported_offset": -0.1,
+        "applied_offset": 0
+      },
+      "nir": {
+        "scale": 0.0001,
+        "reported_offset": -0.1,
+        "applied_offset": 0
+      },
+      "green": {
+        "scale": 0.0001,
+        "reported_offset": -0.1,
+        "applied_offset": 0
+      },
+      "blue": {
+        "scale": 0.0001,
+        "reported_offset": -0.1,
+        "applied_offset": 0
+      }
+    }
+  },
+  "ndvi": {
+    "bands": [
+      "B08",
+      "B04"
+    ],
+    "formula": "(B08-B04)/(B08+B04)",
+    "masked_scl_classes": [
+      0,
+      1,
+      3,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "color_stops": [
+      -1,
+      0,
+      0.2,
+      0.4,
+      0.65,
+      0.85,
+      1
+    ],
+    "colors_rgb": [
+      [
+        79,
+        87,
+        101
+      ],
+      [
+        145,
+        88,
+        58
+      ],
+      [
+        212,
+        159,
+        76
+      ],
+      [
+        210,
+        196,
+        92
+      ],
+      [
+        125,
+        164,
+        85
+      ],
+      [
+        60,
+        122,
+        73
+      ],
+      [
+        25,
+        78,
+        59
+      ]
+    ],
+    "field_min": 0.2052,
+    "field_max": 0.5419,
+    "probe_pixel": 0.2395,
+    "field_median": 0.2631
+  },
+  "crs": "EPSG:32634",
+  "bounds_projected_m": [
+    407120.0,
+    5024170.0,
+    407680.0,
+    5024740.0
+  ],
+  "origin_projected_m": [
+    407400.0,
+    5024455.0
+  ],
+  "axes": "+X grid east, +Y up, -Z grid north",
+  "half_size_m": [
+    280.0,
+    285.0
+  ],
+  "field_ring_local_xz_m": [
+    [
+      -0.5297,
+      -96.0023
+    ],
+    [
+      -8.2937,
+      -26.023
+    ],
+    [
+      -19.7933,
+      -27.0031
+    ],
+    [
+      -26.3656,
+      17.8254
+    ],
+    [
+      -57.0515,
+      14.8265
+    ],
+    [
+      -88.1224,
+      238.393
+    ],
+    [
+      49.5259,
+      242.8864
+    ],
+    [
+      78.9617,
+      -92.8962
+    ],
+    [
+      -0.5297,
+      -96.0023
+    ]
+  ],
+  "alignment_checks": [
+    {
+      "lon_lat": [
+        19.8174922,
+        45.3683517
+      ],
+      "local_xz_m": [
+        -0.5297,
+        -96.0023
+      ]
+    },
+    {
+      "lon_lat": [
+        19.81788236,
+        45.36680523
+      ],
+      "local_xz_m": [
+        27.5003,
+        76.2503
+      ]
+    },
+    {
+      "lon_lat": [
+        19.818141262862564,
+        45.36816936899476
+      ],
+      "local_xz_m": [
+        50.0,
+        -75.0
+      ]
+    }
+  ],
+  "probes": [
+    {
+      "id": "probe-1",
+      "prim_path": "/World/ProbeFeed",
+      "local_xz_m": [
+        27.5003,
+        76.2503
+      ],
+      "placement": "illustrative",
+      "calibration": {
+        "dry_raw": 800,
+        "wet_raw": 300
+      }
+    },
+    {
+      "id": "probe-2",
+      "prim_path": "/World/ProbeFeed2",
+      "local_xz_m": [
+        50.0,
+        -75.0
+      ],
+      "placement": "illustrative",
+      "calibration": {
+        "dry_raw": 820,
+        "wet_raw": 320
+      }
+    }
+  ],
+  "soil": {
+    "source": "ISRIC SoilGrids",
+    "source_url": "https://isric.org/explore/soilgrids/",
+    "property": "clay",
+    "depth_cm": [
+      0,
+      5
+    ],
+    "resolution_m": 250,
+    "unit": "% by mass",
+    "values": {
+      "mean": 37.8,
+      "Q0.05": 4.8,
+      "Q0.95": 83.0
+    },
+    "status": "available",
+    "note": "Modeled broad-area context; not a field sample or current moisture. Q0.05\u2013Q0.95 is a prediction interval."
+  },
+  "surroundings": {
+    "file": "data/earth/surroundings.json",
+    "bands": [
+      "B04",
+      "B03",
+      "B02",
+      "B08"
+    ],
+    "osm": "data/earth/osm_surroundings.json",
+    "half_size_m": 3000,
+    "source_resolution_m": 10,
+    "fields": 834,
+    "cover": 229,
+    "roads": 76,
+    "buildings": 1383,
+    "trees": 6570
+  },
+  "soil_water": {
+    "source": "ISRIC SoilGrids 2.0 mean, wv0033 and wv1500",
+    "source_url": "https://developers.google.com/earth-engine/datasets/catalog/ISRIC_SoilGrids250m_v2_0",
+    "service_url": "https://maps.isric.org/mapserv",
+    "licence": "CC BY 4.0",
+    "resolution_m": 250,
+    "unit": "m3/m3",
+    "sample_lon_lat": [
+      19.81788236,
+      45.36680523
+    ],
+    "layers": [
+      {
+        "top_cm": 0,
+        "bottom_cm": 5,
+        "at_33_kpa": 0.315,
+        "at_1500_kpa": 0.204
+      },
+      {
+        "top_cm": 5,
+        "bottom_cm": 15,
+        "at_33_kpa": 0.313,
+        "at_1500_kpa": 0.208
+      },
+      {
+        "top_cm": 15,
+        "bottom_cm": 30,
+        "at_33_kpa": 0.308,
+        "at_1500_kpa": 0.207
+      }
+    ]
+  }
+}

@@ -1,0 +1,151 @@
+#usda 1.0
+(
+    subLayers = [@colliders.usda@]
+    upAxis = "Y"
+    metersPerUnit = 1.0
+)
+
+# The drivable tractor, the flyable drone and the solid ground they need,
+# added to the farm as a layer.
+over "World"
+{
+    # The vehicle scenes supply their own moving tractor.
+    over "ParkedTractor" (
+        active = false
+    )
+    {
+    }
+    def Plane "DrivingGround" (
+        prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+    )
+    {
+        double width = 6000.0
+        double length = 6000.0
+        uniform token axis = "Y"
+        token visibility = "invisible"
+        bool physics:collisionEnabled = true
+        rel material:binding:physics = </World/DrivingGround/Grip>
+        # Just above the drawn soil (0.06 m), so the wheel tracks recorded on this ground can be seen.
+        double3 xformOp:translate = (0, 0.1, 0)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+        def Material "Grip" (
+            prepend apiSchemas = ["PhysicsMaterialAPI"]
+        )
+        {
+            float physics:dynamicFriction = 0.9
+            float physics:staticFriction = 1.0
+            float physics:restitution = 0.0
+        }
+    }
+    def Xform "Tractor" (
+        prepend references = @tractor.usda@</Tractor>
+    )
+    {
+        double3 xformOp:translate = (-22.0, 1.5, -45.0)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+
+        def Scope "TractorHud" (
+            prepend apiSchemas = ["LunCoProgramAPI", "LunCoUiSchemaAPI"]
+        )
+        {
+            uniform token info:implementationSource = "sourceAsset"
+            uniform asset info:sourceAsset = @../../models/vehicles/TractorHud.mo@
+            uniform bool lunco:program:realtimeSafe = true
+            uniform string lunco:ui:surfaceId = "tractor-hud"
+            uniform string lunco:ui:visibilityMode = "possessed"
+            custom double inputs:wheel = 0.0
+            custom double inputs:wheel.connect = </World/Tractor/SteeringColumn.outputs:wheel>
+            custom double inputs:pedal = 0.0
+            custom double inputs:pedal.connect = </World/Tractor/SteeringColumn.outputs:pedal>
+            custom double inputs:velocity_x = 0.0
+            custom double inputs:velocity_x.connect = </World/Tractor.outputs:velocity_x>
+            custom double inputs:velocity_z = 0.0
+            custom double inputs:velocity_z.connect = </World/Tractor.outputs:velocity_z>
+            custom double inputs:position_x = 0.0
+            custom double inputs:position_x.connect = </World/Tractor.outputs:position_x>
+            custom double inputs:position_z = 0.0
+            custom double inputs:position_z.connect = </World/Tractor.outputs:position_z>
+            custom double inputs:quat_w = 0.0
+            custom double inputs:quat_w.connect = </World/Tractor.outputs:quat_w>
+            custom double inputs:quat_y = 0.0
+            custom double inputs:quat_y.connect = </World/Tractor.outputs:quat_y>
+            custom double outputs:displayed = 0.0
+        }
+    }
+    def Xform "Drone" (
+        prepend references = @drone.usda@</Drone>
+    )
+    {
+        double3 xformOp:translate = (3.0, 0.35, -42.0)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+
+        def Scope "DroneHud" (
+            prepend apiSchemas = ["LunCoProgramAPI", "LunCoUiSchemaAPI"]
+        )
+        {
+            uniform token info:implementationSource = "sourceAsset"
+            uniform asset info:sourceAsset = @../../models/vehicles/DroneHud.mo@
+            uniform bool lunco:program:realtimeSafe = true
+            uniform string lunco:ui:surfaceId = "drone-hud"
+            uniform string lunco:ui:visibilityMode = "possessed"
+            custom double inputs:battery_percent = 0.0
+            custom double inputs:battery_percent.connect = </World/Drone/Power.outputs:battery_percent>
+            custom double inputs:volts = 0.0
+            custom double inputs:volts.connect = </World/Drone/Power.outputs:volts>
+            custom double inputs:amps = 0.0
+            custom double inputs:amps.connect = </World/Drone/Power.outputs:amps>
+            custom double inputs:power_w = 0.0
+            custom double inputs:power_w.connect = </World/Drone/Power.outputs:power_w>
+            custom double inputs:remaining_min = 0.0
+            custom double inputs:remaining_min.connect = </World/Drone/Power.outputs:remaining_min>
+            custom double inputs:rpm_fl = 0.0
+            custom double inputs:rpm_fl.connect = </World/Drone/Power.outputs:rpm_fl>
+            custom double inputs:rpm_fr = 0.0
+            custom double inputs:rpm_fr.connect = </World/Drone/Power.outputs:rpm_fr>
+            custom double inputs:rpm_rl = 0.0
+            custom double inputs:rpm_rl.connect = </World/Drone/Power.outputs:rpm_rl>
+            custom double inputs:rpm_rr = 0.0
+            custom double inputs:rpm_rr.connect = </World/Drone/Power.outputs:rpm_rr>
+            custom double inputs:low_battery = 0.0
+            custom double inputs:low_battery.connect = </World/Drone/Power.outputs:low_battery>
+            custom double inputs:ground_speed = 0.0
+            custom double inputs:ground_speed.connect = </World/Drone.outputs:ground_speed>
+            custom double inputs:air_speed = 0.0
+            custom double inputs:air_speed.connect = </World/Drone.outputs:air_speed>
+            custom double inputs:heading_deg = 0.0
+            custom double inputs:heading_deg.connect = </World/Drone.outputs:heading_deg>
+            custom double inputs:mode = 0.0
+            custom double inputs:mode.connect = </World/Drone.outputs:mode>
+            custom double inputs:altitude = 0.0
+            custom double inputs:altitude.connect = </World/Drone.outputs:position_y>
+            custom double inputs:position_x = 0.0
+            custom double inputs:position_x.connect = </World/Drone.outputs:position_x>
+            custom double inputs:position_z = 0.0
+            custom double inputs:position_z.connect = </World/Drone.outputs:position_z>
+            custom double inputs:wind_speed = 0.0
+            custom double inputs:wind_from_deg = 0.0
+            custom double inputs:wind_valid = 0.0
+            custom double inputs:wind_mode = 0.0
+            custom double inputs:wind_hhmm = -1.0
+            custom double inputs:wind_failed = 0.0
+            custom double inputs:wind_synced = -1.0
+            custom double inputs:drag_x = 0.0
+            custom double inputs:drag_x.connect = </World/Drone.outputs:drag_x>
+            custom double inputs:drag_z = 0.0
+            custom double inputs:drag_z.connect = </World/Drone.outputs:drag_z>
+            custom double inputs:drag_power_w = 0.0
+            custom double inputs:drag_power_w.connect = </World/Drone.outputs:drag_power_w>
+            custom double inputs:holding = 0.0
+            custom double inputs:holding.connect = </World/Drone.outputs:holding>
+            custom double outputs:displayed = 0.0
+
+            def Scope "HoldButton" (
+                prepend apiSchemas = ["LunCoProgramAPI"]
+            )
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:sourceAsset = @drone_hold.rhai@
+            }
+        }
+    }
+}

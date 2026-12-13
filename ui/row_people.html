@@ -1,0 +1,8 @@
+<template>
+  <property name="key">—</property>
+  <property name="name">—</property>
+  <property name="sub">—</property>
+  <property name="list">—</property>
+  <property name="check">—</property>
+  <node id="row_people" tag:class="item"><node tag:class="two"><text tag:class="lead">{name}</text><text tag:class="small">{sub}</text></node><button tag:class="quiet checked" on_press="runtime_ui_authored_action" tag:ui_form="farm" tag:action="farm.machine_checked" tag:item="{key}"><text>Checked today</text></button><button tag:class="danger" on_press="runtime_ui_authored_action" tag:ui_form="farm" tag:action="farm.remove" tag:list="{list}" tag:item="{key}"><text>Remove</text></button></node>
+</template>

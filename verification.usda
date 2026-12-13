@@ -1,0 +1,294 @@
+#usda 1.0
+(
+    defaultPrim = "World"
+    upAxis = "Y"
+    metersPerUnit = 1.0
+)
+
+def Xform "World"
+{
+    def Scope "Looks"
+    {
+        def Material "SentinelNDVI"
+        {
+            token outputs:surface
+            token outputs:surface.connect = </World/Looks/SentinelNDVI/Surface.outputs:surface>
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                custom color3f inputs:diffuseColor = (0.03999999910593033, 0.05000000074505806, 0.03999999910593033)
+                color3f inputs:diffuseColor.connect = </World/Looks/SentinelNDVI/Pixels.outputs:rgb>
+                custom color3f inputs:emissiveColor = (0.03999999910593033, 0.05000000074505806, 0.03999999910593033)
+                custom float inputs:roughness = 1.0
+                custom token outputs:surface = "surface"
+            }
+            def Shader "Pixels"
+            {
+                uniform token info:id = "UsdUVTexture"
+                custom asset inputs:file = @data/earth/ndvi.png@
+                custom token inputs:sourceColorSpace = "sRGB"
+                custom float3 outputs:rgb = (0.0, 0.0, 0.0)
+                custom token inputs:wrapS = "clamp"
+                custom token inputs:wrapT = "clamp"
+                custom float2 inputs:st
+                float2 inputs:st.connect = </World/Looks/SentinelNDVI/UV.outputs:result>
+            }
+            def Shader "UV"
+            {
+                uniform token info:id = "UsdPrimvarReader_float2"
+                custom token inputs:varname = "st"
+                custom float2 outputs:result = (0.0, 0.0)
+            }
+        }
+        def Material "Boundary"
+        {
+            token outputs:surface
+            token outputs:surface.connect = </World/Looks/Boundary/Surface.outputs:surface>
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                custom color3f inputs:diffuseColor = (0.8999999761581421, 0.699999988079071, 0.18000000715255737)
+                custom color3f inputs:emissiveColor = (0.8999999761581421, 0.699999988079071, 0.18000000715255737)
+                custom float inputs:roughness = 1.0
+                custom token outputs:surface = "surface"
+            }
+        }
+        def Material "ProbeMarker"
+        {
+            token outputs:surface
+            token outputs:surface.connect = </World/Looks/ProbeMarker/Surface.outputs:surface>
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                custom color3f inputs:diffuseColor = (0.10000000149011612, 0.6399999856948853, 1.0)
+                custom color3f inputs:emissiveColor = (0.10000000149011612, 0.6399999856948853, 1.0)
+                custom float inputs:roughness = 1.0
+                custom token outputs:surface = "surface"
+            }
+        }
+    }
+    def Mesh "SentinelMap" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        point3f[] points = [(-280.0, 0.0, 285.0), (280.0, 0.0, 285.0), (280.0, 0.0, -285.0), (-280.0, 0.0, -285.0)]
+        int[] faceVertexCounts = [4]
+        int[] faceVertexIndices = [0, 1, 2, 3]
+        uniform token subdivisionScheme = "none"
+        uniform bool doubleSided = true
+        custom rel material:binding = </World/Looks/SentinelNDVI>
+        custom texCoord2f[] primvars:st = [(0.0, 1.0), (1.0, 1.0), (1.0, 0.0), (0.0, 0.0)]
+        custom bool lunco:surface:unlit = true
+        custom string soilKing:provenance = "Sentinel-2 NDVI | 2026-08-11 | 10 m\nSoilGrids clay 37.8% | modeled at 250 m\n90% model interval: 4.8–83%"
+    }
+    def Mesh "FieldBoundary" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        point3f[] points = [(-2.517503261566162, 0.550000011920929, -96.22283935546875), (1.4581031799316406, 0.550000011920929, -95.7817611694336), (-6.305896759033203, 0.550000011920929, -25.802459716796875), (-10.281503677368164, 0.550000011920929, -26.243541717529297), (-8.123857498168945, 0.550000011920929, -28.015775680541992), (-8.463541984558105, 0.550000011920929, -24.030223846435547), (-19.96314239501953, 0.550000011920929, -25.010324478149414), (-19.623456954956055, 0.550000011920929, -28.995874404907227), (-21.772146224975586, 0.550000011920929, -27.2932186126709), (-17.814453125, 0.550000011920929, -26.712982177734375), (-24.38675308227539, 0.550000011920929, 18.11551856994629), (-28.344446182250977, 0.550000011920929, 17.535282135009766), (-26.17106819152832, 0.550000011920929, 15.834882736206055), (-26.560131072998047, 0.550000011920929, 19.815916061401367), (-57.24603271484375, 0.550000011920929, 16.8170166015625), (-56.85696792602539, 0.550000011920929, 12.835983276367188), (-59.0324592590332, 0.550000011920929, 14.551189422607422), (-55.07054138183594, 0.550000011920929, 15.101810455322266), (-86.14144134521484, 0.550000011920929, 238.66830444335938), (-90.10336303710938, 0.550000011920929, 238.11769104003906), (-88.18765258789063, 0.550000011920929, 240.39193725585938), (-88.05714416503906, 0.550000011920929, 236.39405822753906), (49.59115219116211, 0.550000011920929, 240.88746643066406), (49.46064758300781, 0.550000011920929, 244.8853302001953), (51.51826095581055, 0.550000011920929, 243.06105041503906), (47.53354263305664, 0.550000011920929, 242.7117462158203), (76.9693374633789, 0.550000011920929, -93.07085418701172), (80.95405578613281, 0.550000011920929, -92.72154235839844), (79.03978729248047, 0.550000011920929, -94.8946762084961), (78.88361358642578, 0.550000011920929, -90.8977279663086), (-0.6077897548675537, 0.550000011920929, -94.00382232666016), (-0.451610267162323, 0.550000011920929, -98.00077819824219)]
+        int[] faceVertexCounts = [4, 4, 4, 4, 4, 4, 4, 4]
+        int[] faceVertexIndices = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31]
+        uniform token subdivisionScheme = "none"
+        uniform bool doubleSided = true
+        custom rel material:binding = </World/Looks/Boundary>
+    }
+    def Sphere "ProbeMarker" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        double radius = 8.5
+        custom double3 xformOp:translate = (27.5003, 9.0, 76.2503)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+        custom rel material:binding = </World/Looks/ProbeMarker>
+    }
+    def Mesh "ProbeCrosshairX" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        point3f[] points = [(11.500300407409668, 0.550000011920929, 77.75029754638672), (11.500300407409668, 0.550000011920929, 74.75029754638672), (43.500301361083984, 0.550000011920929, 74.75029754638672), (43.500301361083984, 0.550000011920929, 77.75029754638672)]
+        int[] faceVertexCounts = [4]
+        int[] faceVertexIndices = [0, 1, 2, 3]
+        uniform token subdivisionScheme = "none"
+        uniform bool doubleSided = true
+        custom rel material:binding = </World/Looks/ProbeMarker>
+    }
+    def Mesh "ProbeCrosshairZ" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        point3f[] points = [(26.00029945373535, 0.550000011920929, 60.250301361083984), (29.00029945373535, 0.550000011920929, 60.250301361083984), (29.00029945373535, 0.550000011920929, 92.25029754638672), (26.00029945373535, 0.550000011920929, 92.25029754638672)]
+        int[] faceVertexCounts = [4]
+        int[] faceVertexIndices = [0, 1, 2, 3]
+        uniform token subdivisionScheme = "none"
+        uniform bool doubleSided = true
+        custom rel material:binding = </World/Looks/ProbeMarker>
+    }
+    def Camera "Avatar" (
+        prepend references = @lunco://components/cameras/lunar_surface_camera.usda@</LunarSurfaceCamera>
+        prepend apiSchemas = ["LunCoCameraAPI", "LunCoAvatarAPI"]
+    )
+    {
+        uniform bool lunco:avatar = true
+        double3 lunco:cameraLookAt = (0.0, 0.0, 0.0)
+        float focalLength = 24.0
+        custom double3 xformOp:translate = (0.0, 598.5, 327.75)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+    }
+    def DistantLight "Sun" (
+        prepend references = @lunco://lighting/sun.usda@</Sun>
+    )
+    {
+        double3 xformOp:rotateXYZ = (-47.9, 145.8, 0.0)
+        color3f inputs:color = (1.0, 0.9399999976158142, 0.8600000143051147)
+        float inputs:shadow:distance = 900.0
+        float lunco:shadow:firstCascadeFarBound = 80.0
+    }
+    def DomeLight "Sky"
+    {
+        float inputs:intensity = 32000.0
+        color3f inputs:color = (0.6200000047683716, 0.7400000095367432, 1.0)
+    }
+    def Scope "ProbeFeed" (
+        prepend apiSchemas = ["LunCoProgramAPI"]
+    )
+    {
+        uniform token info:implementationSource = "sourceAsset"
+        uniform asset info:sourceAsset = @lunco://models/LunCo/Sensors/SoilProbe/ProbeFeed.mo@
+        uniform bool lunco:program:realtimeSafe = true
+        custom double parameters:dry_raw = 800.0
+        custom double parameters:wet_raw = 300.0
+        custom double inputs:simulated = 0.0
+        custom double inputs:epoch_unix_s = 1786441673.644
+        custom double inputs:frame_counts = 0.0
+        custom double inputs:line_id = 0.0
+        custom double inputs:line_frames = 0.0
+        custom double inputs:frame_readable = 0.0
+        custom double inputs:frame_time_s = 0.0
+        custom double inputs:watering_seq = 0.0
+        custom double inputs:feed_mode = 0.0
+        custom double inputs:fault_missed = 0.0
+        custom double inputs:fault_stale = 0.0
+        custom double outputs:wetness = 0.0
+        custom double outputs:sequence = 0.0
+        custom double outputs:watering = 0.0
+        custom double outputs:mode = 0.0
+        custom double outputs:valid = 0.0
+        custom double outputs:source_time_s = 0.0
+        custom double outputs:raw_counts = 0.0
+        custom double outputs:frames_seen = 0.0
+        custom string soilKing:probeId = "probe-1"
+    }
+    def Scope "ProbeFeed2" (
+        prepend apiSchemas = ["LunCoProgramAPI"]
+    )
+    {
+        uniform token info:implementationSource = "sourceAsset"
+        uniform asset info:sourceAsset = @lunco://models/LunCo/Sensors/SoilProbe/ProbeFeed.mo@
+        uniform bool lunco:program:realtimeSafe = true
+        custom double parameters:dry_raw = 820.0
+        custom double parameters:wet_raw = 320.0
+        custom double inputs:simulated = 0.0
+        custom double inputs:epoch_unix_s = 1786441673.644
+        custom double inputs:frame_counts = 0.0
+        custom double inputs:line_id = 0.0
+        custom double inputs:line_frames = 0.0
+        custom double inputs:frame_readable = 0.0
+        custom double inputs:frame_time_s = 0.0
+        custom double inputs:watering_seq = 0.0
+        custom double inputs:feed_mode = 0.0
+        custom double inputs:fault_missed = 0.0
+        custom double inputs:fault_stale = 0.0
+        custom double outputs:wetness = 0.0
+        custom double outputs:sequence = 0.0
+        custom double outputs:watering = 0.0
+        custom double outputs:mode = 0.0
+        custom double outputs:valid = 0.0
+        custom double outputs:source_time_s = 0.0
+        custom double outputs:raw_counts = 0.0
+        custom double outputs:frames_seen = 0.0
+        custom string soilKing:probeId = "probe-2"
+    }
+    def Xform "ProbeLabel2" (
+        prepend apiSchemas = ["LunCoBillboardAPI"]
+    )
+    {
+        bool lunco:billboard = true
+        string lunco:billboard:text = "PROBE 2"
+        float lunco:billboard:offsetY = 0.0
+        float lunco:billboard:fadeEnd = 6000.0
+        custom double3 xformOp:translate = (50.0, 8.0, -75.0)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+    }
+    def Scope "Inspection" (
+        prepend apiSchemas = ["LunCoProgramAPI"]
+    )
+    {
+        uniform token info:implementationSource = "sourceAsset"
+        uniform asset info:sourceAsset = @scenarios/inspection.rhai@
+    }
+    def Xform "ProbeLabel" (
+        prepend apiSchemas = ["LunCoBillboardAPI"]
+    )
+    {
+        bool lunco:billboard = true
+        string lunco:billboard:text = "PROBE 1"
+        float lunco:billboard:offsetY = 0.0
+        float lunco:billboard:fadeEnd = 6000.0
+        custom double3 xformOp:translate = (58.500299999999996, 13.0, 62.250299999999996)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+    }
+    def Xform "SourceLabel" (
+        prepend apiSchemas = ["LunCoBillboardAPI"]
+    )
+    {
+        bool lunco:billboard = true
+        string lunco:billboard:text = "Sentinel-2 NDVI | 2026-08-11 | 10 m"
+        float lunco:billboard:offsetY = 0.0
+        float lunco:billboard:fadeEnd = 6000.0
+        custom double3 xformOp:translate = (-145.6, 12.0, 300.0)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+    }
+    def Xform "SoilLabel" (
+        prepend apiSchemas = ["LunCoBillboardAPI"]
+    )
+    {
+        bool lunco:billboard = true
+        string lunco:billboard:text = "SoilGrids clay 37.8% | modeled at 250 m\n90% model interval: 4.8–83%"
+        float lunco:billboard:offsetY = 0.0
+        float lunco:billboard:fadeEnd = 6000.0
+        custom double3 xformOp:translate = (148.4, 12.0, 300.0)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+    }
+    def Xform "MapLegend" (
+        prepend apiSchemas = ["LunCoBillboardAPI"]
+    )
+    {
+        bool lunco:billboard = true
+        string lunco:billboard:text = "NDVI: gold lower | green higher"
+        float lunco:billboard:offsetY = 0.0
+        float lunco:billboard:fadeEnd = 6000.0
+        custom double3 xformOp:translate = (-145.6, 12.0, 250.0)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+    }
+    def Xform "NorthLabel" (
+        prepend apiSchemas = ["LunCoBillboardAPI"]
+    )
+    {
+        bool lunco:billboard = true
+        string lunco:billboard:text = "NORTH ↑"
+        float lunco:billboard:offsetY = 0.0
+        float lunco:billboard:fadeEnd = 6000.0
+        custom double3 xformOp:translate = (-238.0, 10.0, -260.0)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+    }
+    def Scope "TestHarness"
+    {
+        def Scope "Verification" (
+            prepend apiSchemas = ["LunCoProgramAPI"]
+        )
+        {
+            uniform token info:implementationSource = "sourceAsset"
+            uniform asset info:sourceAsset = @scenarios/verify.rhai@
+        }
+    }
+}

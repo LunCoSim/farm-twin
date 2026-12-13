@@ -1,0 +1,1373 @@
+{
+  "kind": "lunco.runtime-ui-manifest.v1",
+  "surfaces": [
+    {
+      "id": "drone-hud",
+      "title": "Field drone",
+      "namespace": "drone-hud",
+      "template": "ui/drone_hud.html",
+      "stylesheet": "ui/drone_hud.css",
+      "interactive": true,
+      "draggable": true,
+      "gate": "interactive_scene_view",
+      "visible_in_perspective": "sandbox_view",
+      "bindings": {
+        "mode": {
+          "source": "mode"
+        },
+        "battery": {
+          "source": "battery"
+        },
+        "bar_width": {
+          "source": "bar_width",
+          "css": true
+        },
+        "tone": {
+          "source": "tone",
+          "css": true
+        },
+        "warn": {
+          "source": "warn"
+        },
+        "volts": {
+          "source": "volts"
+        },
+        "amps": {
+          "source": "amps"
+        },
+        "power": {
+          "source": "power"
+        },
+        "remaining": {
+          "source": "remaining"
+        },
+        "rpm_fl": {
+          "source": "rpm_fl"
+        },
+        "rpm_fr": {
+          "source": "rpm_fr"
+        },
+        "rpm_rl": {
+          "source": "rpm_rl"
+        },
+        "rpm_rr": {
+          "source": "rpm_rr"
+        },
+        "altitude": {
+          "source": "altitude"
+        },
+        "speed": {
+          "source": "speed"
+        },
+        "air": {
+          "source": "air"
+        },
+        "heading": {
+          "source": "heading"
+        },
+        "home": {
+          "source": "home"
+        },
+        "wind": {
+          "source": "wind"
+        },
+        "wind_source": {
+          "source": "wind_source"
+        },
+        "push": {
+          "source": "push"
+        },
+        "extra": {
+          "source": "extra"
+        },
+        "hold": {
+          "source": "hold"
+        },
+        "hold_bg": {
+          "source": "hold_bg",
+          "css": true
+        }
+      },
+      "placement": {
+        "mode": "window",
+        "anchor": "bottom_right",
+        "offset": [
+          -18,
+          -18
+        ],
+        "width": 500,
+        "height": 680
+      }
+    },
+    {
+      "id": "soil-king",
+      "title": "Soil King",
+      "namespace": "soil-king",
+      "template": "ui/farm.html",
+      "stylesheet": "ui/farm.css",
+      "interactive": true,
+      "draggable": true,
+      "gate": "interactive_scene_view",
+      "bindings": {
+        "date_label": {
+          "source": "date_label"
+        },
+        "drip_show": {
+          "source": "drip_show",
+          "css": true
+        },
+        "drip_note": {
+          "source": "drip_note"
+        },
+        "drip_size": {
+          "source": "drip_size"
+        },
+        "drip_soil": {
+          "source": "drip_soil"
+        },
+        "chart_show": {
+          "source": "chart_show",
+          "css": true
+        },
+        "chart_marks": {
+          "source": "chart_marks"
+        },
+        "sun_label": {
+          "source": "sun_label"
+        },
+        "weather": {
+          "source": "weather"
+        },
+        "texture": {
+          "source": "texture"
+        },
+        "details_show": {
+          "source": "details_show",
+          "css": true
+        },
+        "when_show": {
+          "source": "when_show",
+          "css": true
+        },
+        "parcel": {
+          "source": "parcel"
+        },
+        "source": {
+          "source": "source"
+        },
+        "headline": {
+          "source": "headline"
+        },
+        "advice": {
+          "source": "advice"
+        },
+        "index": {
+          "source": "index"
+        },
+        "change": {
+          "source": "change"
+        },
+        "target": {
+          "source": "target"
+        },
+        "caption1": {
+          "source": "caption1"
+        },
+        "caption2": {
+          "source": "caption2"
+        },
+        "caption3": {
+          "source": "caption3"
+        },
+        "sample": {
+          "source": "sample"
+        },
+        "progress": {
+          "source": "progress"
+        },
+        "control": {
+          "source": "control"
+        },
+        "grid_label": {
+          "source": "grid_label"
+        },
+        "legend": {
+          "source": "legend"
+        },
+        "soil": {
+          "source": "soil"
+        },
+        "soil_capacity": {
+          "source": "soil_capacity"
+        },
+        "water_estimate": {
+          "source": "water_estimate"
+        },
+        "water_show": {
+          "source": "water_show",
+          "css": true
+        },
+        "image": {
+          "source": "image"
+        },
+        "view_title": {
+          "source": "view_title"
+        },
+        "replay_label": {
+          "source": "replay_label"
+        },
+        "placement": {
+          "source": "placement"
+        },
+        "layers_label": {
+          "source": "layers_label"
+        },
+        "tone": {
+          "source": "tone",
+          "css": true
+        },
+        "result_color": {
+          "source": "result_color",
+          "css": true
+        },
+        "bar_width": {
+          "source": "bar_width",
+          "css": true
+        },
+        "grid_color": {
+          "source": "grid_color",
+          "css": true
+        },
+        "satellite_color": {
+          "source": "satellite_color",
+          "css": true
+        },
+        "layers_color": {
+          "source": "layers_color",
+          "css": true
+        },
+        "legend_color": {
+          "source": "legend_color",
+          "css": true
+        },
+        "stage1": {
+          "source": "stage1",
+          "css": true
+        },
+        "stage2": {
+          "source": "stage2",
+          "css": true
+        },
+        "stage3": {
+          "source": "stage3",
+          "css": true
+        },
+        "stage4": {
+          "source": "stage4",
+          "css": true
+        },
+        "stage5": {
+          "source": "stage5",
+          "css": true
+        },
+        "replay_show": {
+          "source": "replay_show",
+          "css": true
+        },
+        "mark_show": {
+          "source": "mark_show",
+          "css": true
+        },
+        "fuel_show": {
+          "source": "fuel_show",
+          "css": true
+        },
+        "live_show": {
+          "source": "live_show",
+          "css": true
+        },
+        "farm_show": {
+          "source": "farm_show",
+          "css": true
+        },
+        "steps_show": {
+          "source": "steps_show",
+          "css": true
+        },
+        "layers_show": {
+          "source": "layers_show",
+          "css": true
+        }
+      },
+      "collections": [
+        {
+          "source": "drip_section",
+          "container": "sk-drip-section",
+          "template": "ui/sensor_point.html",
+          "key": "key",
+          "css": [
+            "l",
+            "t",
+            "w",
+            "h",
+            "r",
+            "c"
+          ]
+        },
+        {
+          "source": "probe_trace",
+          "container": "sk-probe-trace",
+          "template": "ui/sensor_point.html",
+          "key": "key",
+          "css": [
+            "l",
+            "t",
+            "w",
+            "h",
+            "r",
+            "c"
+          ]
+        }
+      ],
+      "placement": {
+        "mode": "window",
+        "anchor": "top_left",
+        "offset": [
+          18,
+          54
+        ],
+        "width": 406,
+        "height": 1100
+      },
+      "visible_in_perspective": "sandbox_view"
+    },
+    {
+      "id": "sensor-board",
+      "title": "Sensors",
+      "namespace": "sensor-board",
+      "template": "ui/sensors.html",
+      "stylesheet": "ui/sensors.css",
+      "visible_in_perspective": "twin/sensors",
+      "bindings": {
+        "wind": {
+          "source": "wind"
+        },
+        "wind_note": {
+          "source": "wind_note"
+        },
+        "m1": {
+          "source": "m1"
+        },
+        "m2": {
+          "source": "m2"
+        },
+        "m3": {
+          "source": "m3"
+        },
+        "t1": {
+          "source": "t1"
+        },
+        "t2": {
+          "source": "t2"
+        },
+        "t3": {
+          "source": "t3"
+        },
+        "e1": {
+          "source": "e1"
+        },
+        "e2": {
+          "source": "e2"
+        },
+        "e3": {
+          "source": "e3"
+        },
+        "lux": {
+          "source": "lux"
+        },
+        "lux_note": {
+          "source": "lux_note"
+        },
+        "rain": {
+          "source": "rain"
+        },
+        "rain_note": {
+          "source": "rain_note"
+        },
+        "wind_state": {
+          "source": "wind_state"
+        },
+        "wind_color": {
+          "source": "wind_color",
+          "css": true
+        },
+        "soil_state": {
+          "source": "soil_state"
+        },
+        "soil_color": {
+          "source": "soil_color",
+          "css": true
+        },
+        "rain_state": {
+          "source": "rain_state"
+        },
+        "rain_color": {
+          "source": "rain_color",
+          "css": true
+        },
+        "wind_lo": {
+          "source": "wind_lo"
+        },
+        "wind_hi": {
+          "source": "wind_hi"
+        },
+        "moist_lo": {
+          "source": "moist_lo"
+        },
+        "moist_hi": {
+          "source": "moist_hi"
+        },
+        "temp_lo": {
+          "source": "temp_lo"
+        },
+        "temp_hi": {
+          "source": "temp_hi"
+        },
+        "light_lo": {
+          "source": "light_lo"
+        },
+        "light_hi": {
+          "source": "light_hi"
+        },
+        "rain_lo": {
+          "source": "rain_lo"
+        },
+        "rain_hi": {
+          "source": "rain_hi"
+        },
+        "ec_lo": {
+          "source": "ec_lo"
+        },
+        "ec_hi": {
+          "source": "ec_hi"
+        },
+        "wind_from": {
+          "source": "wind_from"
+        },
+        "wind_dir_note": {
+          "source": "wind_dir_note"
+        },
+        "menu_wind": {
+          "source": "menu_wind",
+          "css": true
+        },
+        "menu_moist": {
+          "source": "menu_moist",
+          "css": true
+        },
+        "menu_temp": {
+          "source": "menu_temp",
+          "css": true
+        },
+        "menu_light": {
+          "source": "menu_light",
+          "css": true
+        },
+        "menu_rain": {
+          "source": "menu_rain",
+          "css": true
+        },
+        "menu_ec": {
+          "source": "menu_ec",
+          "css": true
+        },
+        "sel_wind_0": {
+          "source": "sel_wind_0",
+          "css": true
+        },
+        "sel_wind_1": {
+          "source": "sel_wind_1",
+          "css": true
+        },
+        "sel_wind_2": {
+          "source": "sel_wind_2",
+          "css": true
+        },
+        "sel_wind_3": {
+          "source": "sel_wind_3",
+          "css": true
+        },
+        "sel_soil_0": {
+          "source": "sel_soil_0",
+          "css": true
+        },
+        "sel_soil_1": {
+          "source": "sel_soil_1",
+          "css": true
+        },
+        "sel_soil_2": {
+          "source": "sel_soil_2",
+          "css": true
+        },
+        "sel_soil_3": {
+          "source": "sel_soil_3",
+          "css": true
+        },
+        "sel_rain_0": {
+          "source": "sel_rain_0",
+          "css": true
+        },
+        "sel_rain_1": {
+          "source": "sel_rain_1",
+          "css": true
+        },
+        "sel_rain_2": {
+          "source": "sel_rain_2",
+          "css": true
+        },
+        "sel_rain_3": {
+          "source": "sel_rain_3",
+          "css": true
+        },
+        "sim_label": {
+          "source": "sim_label"
+        },
+        "speed_label": {
+          "source": "speed_label"
+        },
+        "direction_label": {
+          "source": "direction_label"
+        },
+        "ec_source": {
+          "source": "ec_source"
+        },
+        "ec_state": {
+          "source": "ec_state"
+        },
+        "ec_color": {
+          "source": "ec_color",
+          "css": true
+        },
+        "soil_source": {
+          "source": "soil_source"
+        },
+        "needle_color": {
+          "source": "needle_color",
+          "css": true
+        },
+        "wind_turn": {
+          "source": "wind_turn",
+          "css": true
+        }
+      },
+      "placement": {
+        "mode": "viewport"
+      },
+      "collections": [
+        {
+          "source": "wind_a",
+          "container": "wind_a-layer",
+          "template": "ui/sensor_point.html",
+          "key": "key",
+          "css": [
+            "l",
+            "t",
+            "w",
+            "h",
+            "r",
+            "c"
+          ]
+        },
+        {
+          "source": "moist_a",
+          "container": "moist_a-layer",
+          "template": "ui/sensor_point.html",
+          "key": "key",
+          "css": [
+            "l",
+            "t",
+            "w",
+            "h",
+            "r",
+            "c"
+          ]
+        },
+        {
+          "source": "moist_b",
+          "container": "moist_b-layer",
+          "template": "ui/sensor_point.html",
+          "key": "key",
+          "css": [
+            "l",
+            "t",
+            "w",
+            "h",
+            "r",
+            "c"
+          ]
+        },
+        {
+          "source": "moist_c",
+          "container": "moist_c-layer",
+          "template": "ui/sensor_point.html",
+          "key": "key",
+          "css": [
+            "l",
+            "t",
+            "w",
+            "h",
+            "r",
+            "c"
+          ]
+        },
+        {
+          "source": "temp_a",
+          "container": "temp_a-layer",
+          "template": "ui/sensor_point.html",
+          "key": "key",
+          "css": [
+            "l",
+            "t",
+            "w",
+            "h",
+            "r",
+            "c"
+          ]
+        },
+        {
+          "source": "temp_b",
+          "container": "temp_b-layer",
+          "template": "ui/sensor_point.html",
+          "key": "key",
+          "css": [
+            "l",
+            "t",
+            "w",
+            "h",
+            "r",
+            "c"
+          ]
+        },
+        {
+          "source": "temp_c",
+          "container": "temp_c-layer",
+          "template": "ui/sensor_point.html",
+          "key": "key",
+          "css": [
+            "l",
+            "t",
+            "w",
+            "h",
+            "r",
+            "c"
+          ]
+        },
+        {
+          "source": "light_a",
+          "container": "light_a-layer",
+          "template": "ui/sensor_point.html",
+          "key": "key",
+          "css": [
+            "l",
+            "t",
+            "w",
+            "h",
+            "r",
+            "c"
+          ]
+        },
+        {
+          "source": "rain_a",
+          "container": "rain_a-layer",
+          "template": "ui/sensor_point.html",
+          "key": "key",
+          "css": [
+            "l",
+            "t",
+            "w",
+            "h",
+            "r",
+            "c"
+          ]
+        },
+        {
+          "source": "ec_a",
+          "container": "ec_a-layer",
+          "template": "ui/sensor_point.html",
+          "key": "key",
+          "css": [
+            "l",
+            "t",
+            "w",
+            "h",
+            "r",
+            "c"
+          ]
+        },
+        {
+          "source": "ec_b",
+          "container": "ec_b-layer",
+          "template": "ui/sensor_point.html",
+          "key": "key",
+          "css": [
+            "l",
+            "t",
+            "w",
+            "h",
+            "r",
+            "c"
+          ]
+        },
+        {
+          "source": "ec_c",
+          "container": "ec_c-layer",
+          "template": "ui/sensor_point.html",
+          "key": "key",
+          "css": [
+            "l",
+            "t",
+            "w",
+            "h",
+            "r",
+            "c"
+          ]
+        },
+        {
+          "source": "alerts",
+          "container": "alert-list",
+          "template": "ui/sensor_alert.html",
+          "key": "key"
+        },
+        {
+          "source": "link",
+          "container": "link-list",
+          "template": "ui/sensor_alert.html",
+          "key": "key"
+        }
+      ],
+      "interactive": true
+    },
+    {
+      "id": "data-sources",
+      "title": "Data sources",
+      "namespace": "data-sources",
+      "template": "ui/data_sources.html",
+      "stylesheet": "ui/data_sources.css",
+      "visible_in_perspective": "twin/data",
+      "bindings": {
+        "u0": {
+          "source": "u0"
+        },
+        "u1": {
+          "source": "u1"
+        },
+        "u2": {
+          "source": "u2"
+        },
+        "u3": {
+          "source": "u3"
+        },
+        "s0": {
+          "source": "s0"
+        },
+        "s1": {
+          "source": "s1"
+        },
+        "s2": {
+          "source": "s2"
+        },
+        "s3": {
+          "source": "s3"
+        },
+        "s4": {
+          "source": "s4"
+        },
+        "s5": {
+          "source": "s5"
+        },
+        "s6": {
+          "source": "s6"
+        },
+        "s7": {
+          "source": "s7"
+        },
+        "s8": {
+          "source": "s8"
+        },
+        "s9": {
+          "source": "s9"
+        },
+        "s10": {
+          "source": "s10"
+        },
+        "c0": {
+          "source": "c0",
+          "css": true
+        },
+        "c1": {
+          "source": "c1",
+          "css": true
+        },
+        "c2": {
+          "source": "c2",
+          "css": true
+        },
+        "c3": {
+          "source": "c3",
+          "css": true
+        },
+        "c4": {
+          "source": "c4",
+          "css": true
+        },
+        "c5": {
+          "source": "c5",
+          "css": true
+        },
+        "c6": {
+          "source": "c6",
+          "css": true
+        },
+        "c7": {
+          "source": "c7",
+          "css": true
+        },
+        "c8": {
+          "source": "c8",
+          "css": true
+        },
+        "c9": {
+          "source": "c9",
+          "css": true
+        },
+        "c10": {
+          "source": "c10",
+          "css": true
+        }
+      },
+      "placement": {
+        "mode": "viewport"
+      },
+      "interactive": true
+    },
+    {
+      "id": "farm-log",
+      "title": "My farm log",
+      "namespace": "farm-log",
+      "template": "ui/farm_log.html",
+      "stylesheet": "ui/farm_log.css",
+      "interactive": true,
+      "visible_in_perspective": "twin/log",
+      "bindings": {
+        "bg0": {
+          "source": "bg0",
+          "css": true
+        },
+        "bg1": {
+          "source": "bg1",
+          "css": true
+        },
+        "bg2": {
+          "source": "bg2",
+          "css": true
+        },
+        "bg3": {
+          "source": "bg3",
+          "css": true
+        },
+        "bg4": {
+          "source": "bg4",
+          "css": true
+        },
+        "bg5": {
+          "source": "bg5",
+          "css": true
+        },
+        "fg0": {
+          "source": "fg0",
+          "css": true
+        },
+        "fg1": {
+          "source": "fg1",
+          "css": true
+        },
+        "fg2": {
+          "source": "fg2",
+          "css": true
+        },
+        "fg3": {
+          "source": "fg3",
+          "css": true
+        },
+        "fg4": {
+          "source": "fg4",
+          "css": true
+        },
+        "fg5": {
+          "source": "fg5",
+          "css": true
+        },
+        "b_plot": {
+          "source": "b_plot",
+          "css": true
+        },
+        "b_product": {
+          "source": "b_product",
+          "css": true
+        },
+        "b_lot": {
+          "source": "b_lot",
+          "css": true
+        },
+        "b_person": {
+          "source": "b_person",
+          "css": true
+        },
+        "b_machine": {
+          "source": "b_machine",
+          "css": true
+        },
+        "b_sky": {
+          "source": "b_sky",
+          "css": true
+        },
+        "b_note": {
+          "source": "b_note",
+          "css": true
+        },
+        "empty": {
+          "source": "empty",
+          "css": true
+        },
+        "full": {
+          "source": "full",
+          "css": true
+        },
+        "examples": {
+          "source": "examples",
+          "css": true
+        },
+        "undo": {
+          "source": "undo",
+          "css": true
+        },
+        "msg": {
+          "source": "msg",
+          "css": true
+        }
+      },
+      "placement": {
+        "mode": "viewport"
+      },
+      "collections": [
+        {
+          "source": "entries",
+          "container": "entry-list",
+          "template": "ui/row_entry.html",
+          "key": "key"
+        }
+      ],
+      "data_sources": [
+        {
+          "source": "dd_plot",
+          "key": "key"
+        },
+        {
+          "source": "dd_product",
+          "key": "key"
+        },
+        {
+          "source": "dd_lot",
+          "key": "key"
+        },
+        {
+          "source": "dd_person",
+          "key": "key"
+        },
+        {
+          "source": "dd_machine",
+          "key": "key"
+        },
+        {
+          "source": "dd_sky",
+          "key": "key"
+        }
+      ]
+    },
+    {
+      "id": "farm-audit",
+      "title": "Certification readiness",
+      "namespace": "farm-audit",
+      "template": "ui/farm_audit.html",
+      "stylesheet": "ui/farm_audit.css",
+      "interactive": true,
+      "visible_in_perspective": "twin/audit",
+      "bindings": {
+        "badge0": {
+          "source": "badge0",
+          "css": true
+        },
+        "badge1": {
+          "source": "badge1",
+          "css": true
+        },
+        "badge2": {
+          "source": "badge2",
+          "css": true
+        },
+        "badge3": {
+          "source": "badge3",
+          "css": true
+        },
+        "badge4": {
+          "source": "badge4",
+          "css": true
+        },
+        "todo0": {
+          "source": "todo0",
+          "css": true
+        },
+        "todo1": {
+          "source": "todo1",
+          "css": true
+        },
+        "todo2": {
+          "source": "todo2",
+          "css": true
+        },
+        "todo3": {
+          "source": "todo3",
+          "css": true
+        },
+        "todo4": {
+          "source": "todo4",
+          "css": true
+        },
+        "done0": {
+          "source": "done0",
+          "css": true
+        },
+        "done1": {
+          "source": "done1",
+          "css": true
+        },
+        "done2": {
+          "source": "done2",
+          "css": true
+        },
+        "done3": {
+          "source": "done3",
+          "css": true
+        },
+        "done4": {
+          "source": "done4",
+          "css": true
+        },
+        "bar": {
+          "source": "bar",
+          "css": true
+        }
+      },
+      "placement": {
+        "mode": "viewport"
+      },
+      "collections": [
+        {
+          "source": "checks",
+          "container": "check-list",
+          "template": "ui/row_check.html",
+          "key": "key",
+          "css": [
+            "pill"
+          ]
+        }
+      ],
+      "data_sources": []
+    },
+    {
+      "id": "farm-setup",
+      "title": "Farm setup",
+      "namespace": "farm-setup",
+      "template": "ui/farm_setup.html",
+      "stylesheet": "ui/farm_setup.css",
+      "interactive": true,
+      "visible_in_perspective": "twin/setup",
+      "bindings": {
+        "f_plot": {
+          "source": "f_plot",
+          "css": true
+        },
+        "f_crop": {
+          "source": "f_crop",
+          "css": true
+        },
+        "f_person": {
+          "source": "f_person",
+          "css": true
+        },
+        "f_machine": {
+          "source": "f_machine",
+          "css": true
+        },
+        "f_adviser": {
+          "source": "f_adviser",
+          "css": true
+        }
+      },
+      "placement": {
+        "mode": "viewport"
+      },
+      "collections": [
+        {
+          "source": "plots",
+          "container": "plot-list",
+          "template": "ui/row_named.html",
+          "key": "key"
+        },
+        {
+          "source": "crops",
+          "container": "crop-list",
+          "template": "ui/row_named.html",
+          "key": "key"
+        },
+        {
+          "source": "people",
+          "container": "people-list",
+          "template": "ui/row_named.html",
+          "key": "key"
+        },
+        {
+          "source": "machines",
+          "container": "machine-list",
+          "template": "ui/row_people.html",
+          "key": "key",
+          "css": [
+            "check"
+          ]
+        }
+      ],
+      "data_sources": [
+        {
+          "source": "dd_crop",
+          "key": "key"
+        },
+        {
+          "source": "dd_mtype",
+          "key": "key"
+        }
+      ]
+    },
+    {
+      "id": "farm-store",
+      "title": "Warehouse",
+      "namespace": "farm-store",
+      "template": "ui/farm_store.html",
+      "stylesheet": "ui/farm_store.css",
+      "interactive": true,
+      "visible_in_perspective": "twin/store",
+      "bindings": {},
+      "placement": {
+        "mode": "viewport"
+      },
+      "collections": [
+        {
+          "source": "stock",
+          "container": "stock-list",
+          "template": "ui/row_stock.html",
+          "key": "key",
+          "css": [
+            "color",
+            "fill"
+          ]
+        },
+        {
+          "source": "storage",
+          "container": "storage-list",
+          "template": "ui/row_storage.html",
+          "key": "key",
+          "css": [
+            "pill"
+          ]
+        }
+      ],
+      "data_sources": [
+        {
+          "source": "dd_stockproduct",
+          "key": "key"
+        },
+        {
+          "source": "dd_ptype",
+          "key": "key"
+        },
+        {
+          "source": "dd_pform",
+          "key": "key"
+        }
+      ]
+    },
+    {
+      "id": "farm-overview",
+      "title": "Overview",
+      "namespace": "farm-overview",
+      "template": "ui/overview.html",
+      "stylesheet": "ui/overview.css",
+      "interactive": true,
+      "visible_in_perspective": "twin/overview",
+      "bindings": {},
+      "placement": {
+        "mode": "viewport"
+      },
+      "collections": [
+        {
+          "source": "todo",
+          "container": "todo-list",
+          "template": "ui/row_todo.html",
+          "key": "key",
+          "css": [
+            "color"
+          ]
+        },
+        {
+          "source": "areas",
+          "container": "area-map",
+          "template": "ui/row_area.html",
+          "key": "key",
+          "css": [
+            "color",
+            "share"
+          ]
+        },
+        {
+          "source": "blocks",
+          "container": "block-list",
+          "template": "ui/row_block.html",
+          "key": "key",
+          "css": [
+            "color",
+            "fill"
+          ]
+        },
+        {
+          "source": "bars",
+          "container": "bar-list",
+          "template": "ui/row_bar.html",
+          "key": "key",
+          "css": [
+            "color",
+            "fill"
+          ]
+        }
+      ],
+      "data_sources": []
+    },
+    {
+      "id": "field-datasets",
+      "title": "Field data",
+      "namespace": "field-datasets",
+      "template": "ui/datasets.html",
+      "stylesheet": "ui/datasets.css",
+      "interactive": true,
+      "visible_in_perspective": "twin/datasets",
+      "bindings": {},
+      "placement": {
+        "mode": "viewport"
+      },
+      "collections": [
+        {
+          "source": "dates",
+          "container": "cols",
+          "template": "ui/row_field_date.html",
+          "key": "key",
+          "css": [
+            "color",
+            "green",
+            "hot",
+            "dry",
+            "wet"
+          ]
+        }
+      ],
+      "data_sources": []
+    },
+    {
+      "id": "farm-info",
+      "title": "Farm info",
+      "namespace": "farm-info",
+      "template": "ui/farm_info.html",
+      "stylesheet": "ui/farm_info.css",
+      "interactive": true,
+      "overlay": true,
+      "visible_in_perspective": "sandbox_view",
+      "bindings": {},
+      "placement": {
+        "mode": "viewport"
+      },
+      "collections": [
+        {
+          "source": "card",
+          "container": "cards",
+          "template": "ui/row_info.html",
+          "key": "key",
+          "css": [
+            "opend",
+            "d0",
+            "d1",
+            "d2",
+            "d3",
+            "d4",
+            "d5",
+            "d6",
+            "d7"
+          ]
+        }
+      ],
+      "data_sources": []
+    },
+    {
+      "id": "tractor-hud",
+      "title": "Tractor",
+      "namespace": "tractor-hud",
+      "template": "ui/tractor_hud.html",
+      "stylesheet": "ui/tractor_hud.css",
+      "interactive": true,
+      "draggable": true,
+      "gate": "interactive_scene_view",
+      "visible_in_perspective": "sandbox_view",
+      "placement": {
+        "mode": "window",
+        "anchor": "bottom_right",
+        "offset": [
+          -18,
+          -18
+        ],
+        "width": 340,
+        "height": 340
+      },
+      "bindings": {
+        "speed": {
+          "source": "speed"
+        },
+        "heading": {
+          "source": "heading"
+        },
+        "steer": {
+          "source": "steer"
+        },
+        "throttle": {
+          "source": "throttle"
+        },
+        "gear": {
+          "source": "gear"
+        },
+        "yard": {
+          "source": "yard"
+        },
+        "bar": {
+          "source": "bar",
+          "css": true
+        }
+      },
+      "data_sources": []
+    }
+  ]
+}

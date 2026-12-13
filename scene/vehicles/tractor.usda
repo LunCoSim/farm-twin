@@ -1,0 +1,299 @@
+#usda 1.0
+(
+    defaultPrim = "Tractor"
+    upAxis = "Y"
+    metersPerUnit = 1.0
+)
+
+# A tractor built the way LunCoSim builds rovers: the shipped Ackermann rover
+# (Modelica drive law, motors, gearboxes, raycast wheels, W/A/S/D controls),
+# re-dimensioned for a small farm tractor on Earth.
+def Xform "Tractor" (
+    kind = "assembly"
+    prepend references = @lunco://vessels/rovers/ackermann_rover.usda@</AckermannRover>
+)
+{
+    prepend rel collection:components:includes = [</Tractor/SteeringColumn>]
+
+    over "Chassis"
+    {
+        double3 xformOp:translate = (0.0, -0.3, 0.05)
+        double3 xformOp:scale = (1.0, 0.42, 3.1)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        color3f[] primvars:displayColor = [(0.02, 0.02, 0.025)]
+        float physics:mass = 1850.0
+    }
+        over "Suspension_FL"
+        {
+            double3 xformOp:translate = (-1.0, -0.65, -1.225)
+            over "Wheel_FL" (
+                variants = { string tire = "cleated" }
+            )
+            {
+                double radius = 0.45
+                double height = 0.32
+                float physxVehicleWheel:radius = 0.45
+                float physxVehicleWheel:width = 0.32
+                float physxVehicleWheel:mass = 40.0
+                float physxVehicleWheel:moi = 6.0
+                float physxVehicleWheel:dampingRate = 6.0
+                float physxVehicleWheel:maxBrakeTorque = 4000.0
+                float lunco:suspension:restLength = 0.4
+                float physxVehicleSuspension:travelDistance = 0.4
+                float physxVehicleSuspension:springStrength = 60000.0
+                float physxVehicleSuspension:springDamperRate = 9000.0
+                float physxVehicleTire:longitudinalStiffness = 20000.0
+                float2 physxVehicleTire:lateralStiffnessGraph = (1.0, 20000.0)
+                float physxVehicleTire:restLoad = 5000.0
+                float physics:dynamicFriction = 0.9
+                float physics:staticFriction = 0.9
+                over "TireLook"
+                {
+                    over "Shader"
+                    {
+                        color3f inputs:rim_color = (0.99, 0.63, 0.035)
+                        color3f inputs:tire_color = (0.013, 0.016, 0.019)
+                    }
+                }
+            }
+        }
+        over "Motor_FL"
+        {
+            double3 xformOp:translate = (-0.3, -0.55, -1.225)
+            double inputs:stall_torque = 4.0
+            double inputs:rated_power = 6000.0
+            custom double inputs:winding_current_limit = 250.0
+        }
+        over "Gearbox_FL"
+        {
+            double3 xformOp:translate = (-0.52, -0.55, -1.225)
+            double inputs:ratio = 132.0
+            double inputs:max_output_torque = 1500.0
+        }
+        over "Suspension_FR"
+        {
+            double3 xformOp:translate = (1.0, -0.65, -1.225)
+            over "Wheel_FR" (
+                variants = { string tire = "cleated" }
+            )
+            {
+                double radius = 0.45
+                double height = 0.32
+                float physxVehicleWheel:radius = 0.45
+                float physxVehicleWheel:width = 0.32
+                float physxVehicleWheel:mass = 40.0
+                float physxVehicleWheel:moi = 6.0
+                float physxVehicleWheel:dampingRate = 6.0
+                float physxVehicleWheel:maxBrakeTorque = 4000.0
+                float lunco:suspension:restLength = 0.4
+                float physxVehicleSuspension:travelDistance = 0.4
+                float physxVehicleSuspension:springStrength = 60000.0
+                float physxVehicleSuspension:springDamperRate = 9000.0
+                float physxVehicleTire:longitudinalStiffness = 20000.0
+                float2 physxVehicleTire:lateralStiffnessGraph = (1.0, 20000.0)
+                float physxVehicleTire:restLoad = 5000.0
+                float physics:dynamicFriction = 0.9
+                float physics:staticFriction = 0.9
+                over "TireLook"
+                {
+                    over "Shader"
+                    {
+                        color3f inputs:rim_color = (0.99, 0.63, 0.035)
+                        color3f inputs:tire_color = (0.013, 0.016, 0.019)
+                    }
+                }
+            }
+        }
+        over "Motor_FR"
+        {
+            double3 xformOp:translate = (0.3, -0.55, -1.225)
+            double inputs:stall_torque = 4.0
+            double inputs:rated_power = 6000.0
+            custom double inputs:winding_current_limit = 250.0
+        }
+        over "Gearbox_FR"
+        {
+            double3 xformOp:translate = (0.52, -0.55, -1.225)
+            double inputs:ratio = 132.0
+            double inputs:max_output_torque = 1500.0
+        }
+        over "Suspension_RL"
+        {
+            double3 xformOp:translate = (-1.0, -0.35, 1.225)
+            over "Wheel_RL" (
+                variants = { string tire = "cleated" }
+            )
+            {
+                double radius = 0.75
+                double height = 0.48
+                float physxVehicleWheel:radius = 0.75
+                float physxVehicleWheel:width = 0.48
+                float physxVehicleWheel:mass = 80.0
+                float physxVehicleWheel:moi = 18.0
+                float physxVehicleWheel:dampingRate = 6.0
+                float physxVehicleWheel:maxBrakeTorque = 4000.0
+                float lunco:suspension:restLength = 0.4
+                float physxVehicleSuspension:travelDistance = 0.4
+                float physxVehicleSuspension:springStrength = 60000.0
+                float physxVehicleSuspension:springDamperRate = 9000.0
+                float physxVehicleTire:longitudinalStiffness = 20000.0
+                float2 physxVehicleTire:lateralStiffnessGraph = (1.0, 20000.0)
+                float physxVehicleTire:restLoad = 5000.0
+                float physics:dynamicFriction = 0.9
+                float physics:staticFriction = 0.9
+                over "TireLook"
+                {
+                    over "Shader"
+                    {
+                        color3f inputs:rim_color = (0.99, 0.63, 0.035)
+                        color3f inputs:tire_color = (0.013, 0.016, 0.019)
+                    }
+                }
+            }
+        }
+        over "Motor_RL"
+        {
+            double3 xformOp:translate = (-0.3, -0.24999999999999997, 1.225)
+            double inputs:stall_torque = 4.0
+            double inputs:rated_power = 6000.0
+            custom double inputs:winding_current_limit = 250.0
+        }
+        over "Gearbox_RL"
+        {
+            double3 xformOp:translate = (-0.52, -0.24999999999999997, 1.225)
+            double inputs:ratio = 220.0
+            double inputs:max_output_torque = 1500.0
+        }
+        over "Suspension_RR"
+        {
+            double3 xformOp:translate = (1.0, -0.35, 1.225)
+            over "Wheel_RR" (
+                variants = { string tire = "cleated" }
+            )
+            {
+                double radius = 0.75
+                double height = 0.48
+                float physxVehicleWheel:radius = 0.75
+                float physxVehicleWheel:width = 0.48
+                float physxVehicleWheel:mass = 80.0
+                float physxVehicleWheel:moi = 18.0
+                float physxVehicleWheel:dampingRate = 6.0
+                float physxVehicleWheel:maxBrakeTorque = 4000.0
+                float lunco:suspension:restLength = 0.4
+                float physxVehicleSuspension:travelDistance = 0.4
+                float physxVehicleSuspension:springStrength = 60000.0
+                float physxVehicleSuspension:springDamperRate = 9000.0
+                float physxVehicleTire:longitudinalStiffness = 20000.0
+                float2 physxVehicleTire:lateralStiffnessGraph = (1.0, 20000.0)
+                float physxVehicleTire:restLoad = 5000.0
+                float physics:dynamicFriction = 0.9
+                float physics:staticFriction = 0.9
+                over "TireLook"
+                {
+                    over "Shader"
+                    {
+                        color3f inputs:rim_color = (0.99, 0.63, 0.035)
+                        color3f inputs:tire_color = (0.013, 0.016, 0.019)
+                    }
+                }
+            }
+        }
+        over "Motor_RR"
+        {
+            double3 xformOp:translate = (0.3, -0.24999999999999997, 1.225)
+            double inputs:stall_torque = 4.0
+            double inputs:rated_power = 6000.0
+            custom double inputs:winding_current_limit = 250.0
+        }
+        over "Gearbox_RR"
+        {
+            double3 xformOp:translate = (0.52, -0.24999999999999997, 1.225)
+            double inputs:ratio = 220.0
+            double inputs:max_output_torque = 1500.0
+        }
+    # The shipped rover law turns its wheels the instant the stick moves. A tractor's
+    # steering and accelerator take time, so the law reads these slowed values.
+    def Scope "SteeringColumn" (
+        prepend apiSchemas = ["LunCoProgramAPI"]
+    )
+    {
+        uniform token info:implementationSource = "sourceAsset"
+        uniform asset info:sourceAsset = @../../models/vehicles/TractorControls.mo@
+        uniform bool lunco:program:realtimeSafe = true
+        double inputs:steer
+        double inputs:steer.connect = </Tractor.inputs:steer>
+        double inputs:throttle
+        double inputs:throttle.connect = </Tractor.inputs:throttle>
+        double outputs:wheel
+        double outputs:pedal
+    }
+    over "Drivetrain"
+    {
+        double inputs:steer.connect = </Tractor/SteeringColumn.outputs:wheel>
+        double inputs:throttle.connect = </Tractor/SteeringColumn.outputs:pedal>
+    }
+    # Retain the rover link without projecting a satellite dish through the bonnet.
+    over "Comms"
+    {
+        token visibility = "invisible"
+    }
+    over "Headlight_L"
+    {
+        double3 xformOp:translate = (-0.3, 0.3, -1.75)
+    }
+    over "Headlight_R"
+    {
+        double3 xformOp:translate = (0.3, 0.3, -1.75)
+    }
+    # Solid envelope of the bonnet, wheels and cab, so obstacles stop the tractor where it looks solid.
+    def Cube "HitBonnet" (
+        prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMassAPI"]
+    )
+    {
+        float physics:mass = 1.0
+        double size = 1.0
+        double3 xformOp:translate = (0, 0.15, -0.9)
+        double3 xformOp:scale = (0.95, 0.75, 1.75)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        token visibility = "invisible"
+    }
+    def Cube "HitFrontAxle" (
+        prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMassAPI"]
+    )
+    {
+        float physics:mass = 1.0
+        double size = 1.0
+        double3 xformOp:translate = (0, -0.35, -1.25)
+        double3 xformOp:scale = (2.34, 0.4, 0.85)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        token visibility = "invisible"
+    }
+    def Cube "HitRearWheels" (
+        prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMassAPI"]
+    )
+    {
+        float physics:mass = 1.0
+        double size = 1.0
+        double3 xformOp:translate = (0, 0.22, 1.22)
+        double3 xformOp:scale = (2.5, 0.75, 1.4)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        token visibility = "invisible"
+    }
+    def Cube "HitCab" (
+        prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMassAPI"]
+    )
+    {
+        float physics:mass = 1.0
+        double size = 1.0
+        double3 xformOp:translate = (0, 1.12, 0.52)
+        double3 xformOp:scale = (1.42, 1.15, 1.66)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        token visibility = "invisible"
+    }
+    # Share the parked model's body. Running gear belongs to the rover.
+    def Xform "Body" (
+        prepend references = @tractor_visual.usda@</Tractor/Body>
+    )
+    {
+    }
+}

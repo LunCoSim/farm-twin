@@ -1,0 +1,23 @@
+@import "lunco://ui/runtime_fonts.css";
+@import url("app.css");
+.info-shell { display: flex; justify-content: flex-end; align-items: flex-start; width: 100%; height: 100%; box-sizing: border-box; padding: 104px 16px 40px 16px; }
+.cards { display: flex; flex-direction: column; row-gap: 12px; width: 380px; }
+.icard { display: flex; flex-direction: column; width: 380px; box-sizing: border-box; row-gap: 8px; padding: 16px 18px; background-color: #ffffff; border-width: 1px; border-color: #d3d7df; border-radius: 14px; color: #2b2e38; box-shadow: 0px 10px 30px 0px rgba(16, 24, 40, 0.28); }
+.ihead { display: flex; justify-content: space-between; align-items: flex-start; column-gap: 10px; }
+.ititles { display: flex; flex-direction: column; row-gap: 2px; flex-shrink: 1; min-width: 0px; }
+.ititle { font-size: 21px; font-family: "UI Bold"; }
+.isub { font-size: 13px; color: #717684; }
+.iclose { display: flex; justify-content: center; align-items: center; width: 30px; height: 30px; flex-shrink: 0; border-radius: 8px; background-color: #f2f3f6; font-size: 20px; }
+.irow { justify-content: space-between; align-items: center; column-gap: 12px; padding: 5px 0px; border-bottom-width: 1px; border-color: #edeef2; }
+.ilabel { font-size: 14px; color: #717684; flex-shrink: 0; }
+.ivalue { font-size: 16px; font-family: "UI SemiBold"; flex-shrink: 1; }
+.inote { font-size: 13px; color: #717684; }
+.iopen { display: var(--ui-opend); justify-content: center; align-items: center; height: 38px; border-radius: 8px; background-color: #ff6d5a; color: #ffffff; font-size: 15px; font-family: "UI SemiBold"; }
+.irow.r0 { display: var(--ui-d0); }
+.irow.r1 { display: var(--ui-d1); }
+.irow.r2 { display: var(--ui-d2); }
+.irow.r3 { display: var(--ui-d3); }
+.irow.r4 { display: var(--ui-d4); }
+.irow.r5 { display: var(--ui-d5); }
+.irow.r6 { display: var(--ui-d6); }
+.irow.r7 { display: var(--ui-d7); }

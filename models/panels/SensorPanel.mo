@@ -1,0 +1,55 @@
+model SensorPanel "Read-only display projection of the sensor readings"
+  input Real wind_speed_on = 1, wind_direction_on = 1;
+  input Real wind_speed = 0;
+  input Real wind_from = 0;
+  input Real wind_peak = 0;
+  input Real wind_valid = 0;
+  input Real wind_time_s = 0;
+  input Real wind_mode = 0;
+  input Real soil_sim = 0;
+  input Real rain_sim = 0;
+  input Real sim_on = 1;
+  input Real wind_choice = 0, soil_choice = 0, rain_choice = 0;
+  input Real menu = 0;
+  input Real wind_hhmm = -1;
+  input Real wind_failed = 0;
+  input Real wind_synced = -1;
+  input Real soil_valid = 0;
+  input Real soil_time_s = 0;
+  input Real moist1 = 0;
+  input Real temp1 = 0;
+  input Real ec1 = 0;
+  input Real moist2 = 0;
+  input Real temp2 = 0;
+  input Real ec2 = 0;
+  input Real moist3 = 0;
+  input Real temp3 = 0;
+  input Real ec3 = 0;
+  input Real rain_valid = 0;
+  input Real rain_time_s = 0;
+  input Real rain_mm = 0;
+  input Real lux = 0;
+  input Real sky_valid = 0;
+  input Real sky_day = 0;
+  input Real sky_wm2 = 0;
+  input Real sky_cloud = 0;
+  input Real sky_wind = 0;
+  input Real sky_rain = 0;
+  input Real wind_lo = 0;
+  input Real wind_hi = 0;
+  input Real moist_lo = 0;
+  input Real moist_hi = 0;
+  input Real temp_lo = 0;
+  input Real temp_hi = 0;
+  input Real light_lo = 0;
+  input Real light_hi = 0;
+  input Real rain_lo = 0;
+  input Real rain_hi = 0;
+  input Real ec_lo = 0;
+  input Real ec_hi = 0;
+  output Real displayed = wind_valid;
+  annotation(Icon(coordinateSystem(extent={{-100,-100},{100,100}}), graphics={
+    Rectangle(extent={{-100,-70},{100,70}}, radius=14, lineColor={70,90,140}, fillColor={232,237,248}, fillPattern=FillPattern.Solid),
+    Text(extent={{-90,6},{90,40}}, textString="Sensor board", textColor={70,90,140}),
+    Text(extent={{-90,-40},{90,-14}}, textString="panel", textColor={95,105,125})}));
+end SensorPanel;

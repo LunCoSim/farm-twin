@@ -1,0 +1,1192 @@
+#usda 1.0
+(
+    defaultPrim = "World"
+    upAxis = "Y"
+    metersPerUnit = 1.0
+    subLayers = [@../scene.usda@]
+)
+
+# Probe 1 fed by the Renke soil probe. Its frames carry the moisture register
+# (0.1 % volumetric water content), so index 0-100 reads as moisture in percent.
+over "World"
+{
+    over "ProbeFeed"
+    {
+        double parameters:dry_raw = 0
+        double parameters:wet_raw = 1000
+    }
+
+    # Renke wind sensor: its own typed boundary and a label above the probe station.
+    def Scope "WindFeed" (
+        prepend apiSchemas = ["LunCoProgramAPI"]
+    )
+    {
+        uniform token info:implementationSource = "sourceAsset"
+        uniform asset info:sourceAsset = @../models/sensors/WindFeed.mo@
+        uniform bool lunco:program:realtimeSafe = true
+        custom double inputs:weather_synced_hhmm = -1.0
+        custom double outputs:synced_hhmm = -1.0
+        custom double inputs:weather_stamp = -1.0
+        custom double outputs:synced_stamp = -1.0
+        custom double inputs:speed_on = 1.0
+        custom double inputs:direction_on = 1.0
+        custom double outputs:push_valid = 0.0
+        custom double outputs:speed_enabled = 0.0
+        custom double outputs:direction_enabled = 0.0
+        custom double inputs:speed_ms = 0.0
+        custom double inputs:direction_mean_deg = 0.0
+        custom double outputs:wind_from_deg = 0.0
+        custom double inputs:frame_time_s = 0.0
+        custom double inputs:feed_mode = 0.0
+        custom double inputs:weather_hhmm = -1.0
+        custom double inputs:weather_failed = 0.0
+        custom double outputs:data_hhmm = -1.0
+        custom double outputs:fetch_failed = 0.0
+        custom double outputs:wind_speed = 0.0
+        custom double outputs:valid = 0.0
+        custom double outputs:source_time_s = 0.0
+        custom double outputs:mode = 0.0
+        custom double outputs:peak_speed = 0.0
+    }
+    # Stand-in sensors for when no USB sensor is plugged in; scenarios/sensors.rhai copies them on.
+    def Scope "SensorSim" (
+        prepend apiSchemas = ["LunCoProgramAPI"]
+    )
+    {
+        uniform token info:implementationSource = "sourceAsset"
+        uniform asset info:sourceAsset = @../models/sensors/FieldSensorSim.mo@
+        uniform bool lunco:program:realtimeSafe = true
+        custom double inputs:clock_s = 43200.0
+        custom double inputs:sunlight_wm2 = -1.0
+        custom double outputs:moist1 = 0.0
+        custom double outputs:moist2 = 0.0
+        custom double outputs:moist3 = 0.0
+        custom double outputs:temp1 = 0.0
+        custom double outputs:temp2 = 0.0
+        custom double outputs:temp3 = 0.0
+        custom double outputs:ec1 = 0.0
+        custom double outputs:ec2 = 0.0
+        custom double outputs:ec3 = 0.0
+        custom double outputs:wind_speed = 0.0
+        custom double outputs:lux = 0.0
+        custom double outputs:rain_mm = 0.0
+    }
+    # Logger cabinet with its solar panel and radio, on the north end of the ridge.
+    def Xform "WeatherBox"
+    {
+        double3 xformOp:translate = (-22.039, 11.36, -84.958)
+        float xformOp:rotateY = -5.01
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateY"]
+
+        def Cube "Plate"
+        {
+            double size = 1
+            color3f[] primvars:displayColor = [(0.04, 0.05, 0.06)]
+            double3 xformOp:translate = (0, 0.04, 0)
+            float3 xformOp:scale = (0.46, 0.08, 0.5)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+        def Cube "LegEast"
+        {
+            double size = 1
+            color3f[] primvars:displayColor = [(0.04, 0.05, 0.06)]
+            double3 xformOp:translate = (0.36, -0.2, 0)
+            float3 xformOp:rotateXYZ = (0, 0, -32)
+            float3 xformOp:scale = (0.75, 0.07, 0.3)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+        }
+        def Cube "LegWest"
+        {
+            double size = 1
+            color3f[] primvars:displayColor = [(0.04, 0.05, 0.06)]
+            double3 xformOp:translate = (-0.36, -0.2, 0)
+            float3 xformOp:rotateXYZ = (0, 0, 32)
+            float3 xformOp:scale = (0.75, 0.07, 0.3)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+        }
+        def Cylinder "Post"
+        {
+            uniform token axis = "Y"
+            double height = 1.7
+            double radius = 0.06
+            color3f[] primvars:displayColor = [(0.42, 0.45, 0.48)]
+            double3 xformOp:translate = (0, 0.85, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        def Cube "Cabinet"
+        {
+            double size = 1
+            color3f[] primvars:displayColor = [(0.82, 0.84, 0.85)]
+            double3 xformOp:translate = (0, 0.75, 0.2)
+            float3 xformOp:scale = (0.62, 0.85, 0.34)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+        def Cube "Door"
+        {
+            double size = 1
+            color3f[] primvars:displayColor = [(0.42, 0.45, 0.48)]
+            double3 xformOp:translate = (0, 0.75, 0.38)
+            float3 xformOp:scale = (0.5, 0.72, 0.02)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+        def Sphere "Lamp"
+        {
+            double radius = 0.05
+            color3f[] primvars:displayColor = [(0.1, 0.85, 0.3)]
+            double3 xformOp:translate = (0.17, 1.02, 0.4)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        def Cube "Panel"
+        {
+            double size = 1
+            color3f[] primvars:displayColor = [(0.012, 0.03, 0.11)]
+            double3 xformOp:translate = (0, 1.95, 0.05)
+            float3 xformOp:rotateXYZ = (36, 0, 0)
+            float3 xformOp:scale = (1.5, 0.06, 0.95)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+        }
+        def Cube "PanelFrame"
+        {
+            double size = 1
+            color3f[] primvars:displayColor = [(0.42, 0.45, 0.48)]
+            double3 xformOp:translate = (0, 1.915, 0.02)
+            float3 xformOp:rotateXYZ = (36, 0, 0)
+            float3 xformOp:scale = (1.58, 0.04, 1.03)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+        }
+        def Cylinder "Antenna"
+        {
+            uniform token axis = "Y"
+            double height = 1.1
+            double radius = 0.022
+            color3f[] primvars:displayColor = [(0.04, 0.05, 0.06)]
+            double3 xformOp:translate = (0.24, 1.65, -0.12)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        def Sphere "AntennaTip"
+        {
+            double radius = 0.06
+            color3f[] primvars:displayColor = [(0.75, 0.07, 0.04)]
+            double3 xformOp:translate = (0.24, 2.24, -0.12)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+    }
+
+    # Fixed part of the weathervane on the barn ridge: pole and compass cross (-Z is north).
+    def Xform "WindMast"
+    {
+        double3 xformOp:translate = (-22.563, 11.36, -78.981)
+        float xformOp:rotateY = 0
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateY"]
+
+        def Cube "Plate"
+        {
+            double size = 1
+            color3f[] primvars:displayColor = [(0.04, 0.05, 0.06)]
+            double3 xformOp:translate = (0, 0.04, 0)
+            float3 xformOp:scale = (0.46, 0.08, 0.5)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+        def Cube "LegEast"
+        {
+            double size = 1
+            color3f[] primvars:displayColor = [(0.04, 0.05, 0.06)]
+            double3 xformOp:translate = (0.36, -0.2, 0)
+            float3 xformOp:rotateXYZ = (0, 0, -32)
+            float3 xformOp:scale = (0.75, 0.07, 0.3)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+        }
+        def Cube "LegWest"
+        {
+            double size = 1
+            color3f[] primvars:displayColor = [(0.04, 0.05, 0.06)]
+            double3 xformOp:translate = (-0.36, -0.2, 0)
+            float3 xformOp:rotateXYZ = (0, 0, 32)
+            float3 xformOp:scale = (0.75, 0.07, 0.3)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+        }
+        def Cylinder "Pole"
+        {
+            uniform token axis = "Y"
+            double height = 2.7
+            double radius = 0.075
+            color3f[] primvars:displayColor = [(0.42, 0.45, 0.48)]
+            double3 xformOp:translate = (0, 1.35, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        def Cylinder "NorthSouth"
+        {
+            uniform token axis = "Z"
+            double height = 1.9
+            double radius = 0.035
+            color3f[] primvars:displayColor = [(0.04, 0.05, 0.06)]
+            double3 xformOp:translate = (0, 1.9, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        def Cylinder "EastWest"
+        {
+            uniform token axis = "X"
+            double height = 1.9
+            double radius = 0.035
+            color3f[] primvars:displayColor = [(0.04, 0.05, 0.06)]
+            double3 xformOp:translate = (0, 1.9, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        def Sphere "EndS"
+        {
+            double radius = 0.07
+            color3f[] primvars:displayColor = [(0.04, 0.05, 0.06)]
+            double3 xformOp:translate = (0, 1.9, 0.95)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        def Sphere "EndE"
+        {
+            double radius = 0.07
+            color3f[] primvars:displayColor = [(0.04, 0.05, 0.06)]
+            double3 xformOp:translate = (0.95, 1.9, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        def Sphere "EndW"
+        {
+            double radius = 0.07
+            color3f[] primvars:displayColor = [(0.04, 0.05, 0.06)]
+            double3 xformOp:translate = (-0.95, 1.9, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        def Cube "NorthLeft"
+        {
+            double size = 1
+            color3f[] primvars:displayColor = [(0.95, 0.62, 0.1)]
+            double3 xformOp:translate = (-0.13, 1.9, -1.02)
+            float3 xformOp:scale = (0.07, 0.42, 0.07)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+        def Cube "NorthRight"
+        {
+            double size = 1
+            color3f[] primvars:displayColor = [(0.95, 0.62, 0.1)]
+            double3 xformOp:translate = (0.13, 1.9, -1.02)
+            float3 xformOp:scale = (0.07, 0.42, 0.07)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+        def Cube "NorthSlant"
+        {
+            double size = 1
+            color3f[] primvars:displayColor = [(0.95, 0.62, 0.1)]
+            double3 xformOp:translate = (0, 1.9, -1.02)
+            float3 xformOp:rotateXYZ = (0, 0, 33)
+            float3 xformOp:scale = (0.07, 0.48, 0.06)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+        }
+        def Cylinder "Bearing"
+        {
+            uniform token axis = "Y"
+            double height = 0.14
+            double radius = 0.12
+            color3f[] primvars:displayColor = [(0.04, 0.05, 0.06)]
+            double3 xformOp:translate = (0, 2.74, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+    }
+
+    # The vane turns with the wind; its arrow head points to where the wind comes from.
+    def Xform "WindArrow"
+    {
+        double3 xformOp:translate = (-22.563, 14.31, -78.981)
+        float xformOp:rotateY = 0
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateY"]
+
+        def Cylinder "Shaft"
+        {
+            uniform token axis = "Z"
+            double height = 2.5
+            double radius = 0.055
+            color3f[] primvars:displayColor = [(0.04, 0.62, 0.56)]
+            double3 xformOp:translate = (0, 0, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        def Cone "Head"
+        {
+            uniform token axis = "Z"
+            double height = 0.55
+            double radius = 0.21
+            color3f[] primvars:displayColor = [(0.04, 0.62, 0.56)]
+            double3 xformOp:translate = (0, 0, -1.5)
+            float3 xformOp:rotateXYZ = (0, 180, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+        }
+        def Cube "Fin"
+        {
+            double size = 1
+            color3f[] primvars:displayColor = [(0.04, 0.62, 0.56)]
+            double3 xformOp:translate = (0, 0.12, 1.14)
+            float3 xformOp:scale = (0.05, 0.66, 0.6)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+        def Cube "FinTip"
+        {
+            double size = 1
+            color3f[] primvars:displayColor = [(0.82, 0.84, 0.85)]
+            double3 xformOp:translate = (0, 0.12, 1.49)
+            float3 xformOp:scale = (0.052, 0.66, 0.12)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+        def Sphere "Hub"
+        {
+            double radius = 0.13
+            color3f[] primvars:displayColor = [(0.82, 0.84, 0.85)]
+            double3 xformOp:translate = (0, 0, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+    }
+
+    def Xform "Anemometer"
+    {
+        double3 xformOp:translate = (-23.131, 11.36, -72.506)
+        float xformOp:rotateY = -5.01
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateY"]
+
+        def Cube "Plate"
+        {
+            double size = 1
+            color3f[] primvars:displayColor = [(0.04, 0.05, 0.06)]
+            double3 xformOp:translate = (0, 0.04, 0)
+            float3 xformOp:scale = (0.46, 0.08, 0.5)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+        def Cube "LegEast"
+        {
+            double size = 1
+            color3f[] primvars:displayColor = [(0.04, 0.05, 0.06)]
+            double3 xformOp:translate = (0.36, -0.2, 0)
+            float3 xformOp:rotateXYZ = (0, 0, -32)
+            float3 xformOp:scale = (0.75, 0.07, 0.3)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+        }
+        def Cube "LegWest"
+        {
+            double size = 1
+            color3f[] primvars:displayColor = [(0.04, 0.05, 0.06)]
+            double3 xformOp:translate = (-0.36, -0.2, 0)
+            float3 xformOp:rotateXYZ = (0, 0, 32)
+            float3 xformOp:scale = (0.75, 0.07, 0.3)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+        }
+        def Cylinder "Mast"
+        {
+            uniform token axis = "Y"
+            double height = 2.2
+            double radius = 0.065
+            color3f[] primvars:displayColor = [(0.42, 0.45, 0.48)]
+            double3 xformOp:translate = (0, 1.1, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        def Cylinder "Body"
+        {
+            uniform token axis = "Y"
+            double height = 0.34
+            double radius = 0.17
+            color3f[] primvars:displayColor = [(0.82, 0.84, 0.85)]
+            double3 xformOp:translate = (0, 2.26, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        def Cylinder "Band"
+        {
+            uniform token axis = "Y"
+            double height = 0.07
+            double radius = 0.176
+            color3f[] primvars:displayColor = [(0.06, 0.22, 0.55)]
+            double3 xformOp:translate = (0, 2.2, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        def Xform "Rotor"
+        {
+            double3 xformOp:translate = (0, 2.55, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+
+            def Cylinder "Hub"
+            {
+                uniform token axis = "Y"
+                double height = 0.2
+                double radius = 0.13
+                color3f[] primvars:displayColor = [(0.42, 0.45, 0.48)]
+                double3 xformOp:translate = (0, 0, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+            def Sphere "Cap"
+            {
+                double radius = 0.11
+                color3f[] primvars:displayColor = [(0.82, 0.84, 0.85)]
+                double3 xformOp:translate = (0, 0.12, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+            def Cylinder "Arm0"
+            {
+                uniform token axis = "X"
+                double height = 0.72
+                double radius = 0.028
+                color3f[] primvars:displayColor = [(0.42, 0.45, 0.48)]
+                double3 xformOp:translate = (0.38, 0, 0.0)
+                float3 xformOp:rotateXYZ = (0, -0.0, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+            }
+            def Cone "Cup0"
+            {
+                uniform token axis = "Z"
+                double height = 0.34
+                double radius = 0.23
+                color3f[] primvars:displayColor = [(0.75, 0.07, 0.04)]
+                double3 xformOp:translate = (0.82, 0, 0.0)
+                float3 xformOp:rotateXYZ = (0, -0.0, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+            }
+            def Cylinder "Arm1"
+            {
+                uniform token axis = "X"
+                double height = 0.72
+                double radius = 0.028
+                color3f[] primvars:displayColor = [(0.42, 0.45, 0.48)]
+                double3 xformOp:translate = (-0.19, 0, 0.329)
+                float3 xformOp:rotateXYZ = (0, -120.0, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+            }
+            def Cone "Cup1"
+            {
+                uniform token axis = "Z"
+                double height = 0.34
+                double radius = 0.23
+                color3f[] primvars:displayColor = [(0.82, 0.84, 0.85)]
+                double3 xformOp:translate = (-0.41, 0, 0.71)
+                float3 xformOp:rotateXYZ = (0, -120.0, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+            }
+            def Cylinder "Arm2"
+            {
+                uniform token axis = "X"
+                double height = 0.72
+                double radius = 0.028
+                color3f[] primvars:displayColor = [(0.42, 0.45, 0.48)]
+                double3 xformOp:translate = (-0.19, 0, -0.329)
+                float3 xformOp:rotateXYZ = (0, -240.0, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+            }
+            def Cone "Cup2"
+            {
+                uniform token axis = "Z"
+                double height = 0.34
+                double radius = 0.23
+                color3f[] primvars:displayColor = [(0.82, 0.84, 0.85)]
+                double3 xformOp:translate = (-0.41, 0, -0.71)
+                float3 xformOp:rotateXYZ = (0, -240.0, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+            }
+        }
+    }
+
+    # One device, as the real one: a tipping bucket rain gauge with the light dome on top.
+    def Xform "RainGauge"
+    {
+        double3 xformOp:translate = (-23.83, 11.36, -64.536)
+        float xformOp:rotateY = -5.01
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateY"]
+
+        def Cube "Plate"
+        {
+            double size = 1
+            color3f[] primvars:displayColor = [(0.04, 0.05, 0.06)]
+            double3 xformOp:translate = (0, 0.04, 0)
+            float3 xformOp:scale = (0.46, 0.08, 0.5)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+        def Cube "LegEast"
+        {
+            double size = 1
+            color3f[] primvars:displayColor = [(0.04, 0.05, 0.06)]
+            double3 xformOp:translate = (0.36, -0.2, 0)
+            float3 xformOp:rotateXYZ = (0, 0, -32)
+            float3 xformOp:scale = (0.75, 0.07, 0.3)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+        }
+        def Cube "LegWest"
+        {
+            double size = 1
+            color3f[] primvars:displayColor = [(0.04, 0.05, 0.06)]
+            double3 xformOp:translate = (-0.36, -0.2, 0)
+            float3 xformOp:rotateXYZ = (0, 0, 32)
+            float3 xformOp:scale = (0.75, 0.07, 0.3)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+        }
+        def Cylinder "Mast"
+        {
+            uniform token axis = "Y"
+            double height = 1.1
+            double radius = 0.055
+            color3f[] primvars:displayColor = [(0.42, 0.45, 0.48)]
+            double3 xformOp:translate = (0, 0.55, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        def Cylinder "Base"
+        {
+            uniform token axis = "Y"
+            double height = 0.26
+            double radius = 0.47
+            color3f[] primvars:displayColor = [(0.86, 0.87, 0.88)]
+            double3 xformOp:translate = (0, 1.23, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        def Cylinder "Body"
+        {
+            uniform token axis = "Y"
+            double height = 0.96
+            double radius = 0.37
+            color3f[] primvars:displayColor = [(0.86, 0.87, 0.88)]
+            double3 xformOp:translate = (0, 1.83, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        def Cylinder "NamePlate"
+        {
+            uniform token axis = "Y"
+            double height = 0.07
+            double radius = 0.374
+            color3f[] primvars:displayColor = [(0.08, 0.09, 0.11)]
+            double3 xformOp:translate = (0, 1.58, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        def Cube "Rim0"
+        {
+            double size = 1
+            color3f[] primvars:displayColor = [(0.86, 0.87, 0.88)]
+            double3 xformOp:translate = (0.352, 2.4, 0.000)
+            float3 xformOp:rotateXYZ = (0, 0, 0)
+            float3 xformOp:scale = (0.035, 0.2, 0.115)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+        }
+        def Cube "Rim1"
+        {
+            double size = 1
+            color3f[] primvars:displayColor = [(0.86, 0.87, 0.88)]
+            double3 xformOp:translate = (0.335, 2.4, 0.109)
+            float3 xformOp:rotateXYZ = (0, -18, 0)
+            float3 xformOp:scale = (0.035, 0.2, 0.115)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+        }
+        def Cube "Rim2"
+        {
+            double size = 1
+            color3f[] primvars:displayColor = [(0.86, 0.87, 0.88)]
+            double3 xformOp:translate = (0.285, 2.4, 0.207)
+            float3 xformOp:rotateXYZ = (0, -36, 0)
+            float3 xformOp:scale = (0.035, 0.2, 0.115)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+        }
+        def Cube "Rim3"
+        {
+            double size = 1
+            color3f[] primvars:displayColor = [(0.86, 0.87, 0.88)]
+            double3 xformOp:translate = (0.207, 2.4, 0.285)
+            float3 xformOp:rotateXYZ = (0, -54, 0)
+            float3 xformOp:scale = (0.035, 0.2, 0.115)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+        }
+        def Cube "Rim4"
+        {
+            double size = 1
+            color3f[] primvars:displayColor = [(0.86, 0.87, 0.88)]
+            double3 xformOp:translate = (0.109, 2.4, 0.335)
+            float3 xformOp:rotateXYZ = (0, -72, 0)
+            float3 xformOp:scale = (0.035, 0.2, 0.115)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+        }
+        def Cube "Rim5"
+        {
+            double size = 1
+            color3f[] primvars:displayColor = [(0.86, 0.87, 0.88)]
+            double3 xformOp:translate = (0.000, 2.4, 0.352)
+            float3 xformOp:rotateXYZ = (0, -90, 0)
+            float3 xformOp:scale = (0.035, 0.2, 0.115)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+        }
+        def Cube "Rim6"
+        {
+            double size = 1
+            color3f[] primvars:displayColor = [(0.86, 0.87, 0.88)]
+            double3 xformOp:translate = (-0.109, 2.4, 0.335)
+            float3 xformOp:rotateXYZ = (0, -108, 0)
+            float3 xformOp:scale = (0.035, 0.2, 0.115)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+        }
+        def Cube "Rim7"
+        {
+            double size = 1
+            color3f[] primvars:displayColor = [(0.86, 0.87, 0.88)]
+            double3 xformOp:translate = (-0.207, 2.4, 0.285)
+            float3 xformOp:rotateXYZ = (0, -126, 0)
+            float3 xformOp:scale = (0.035, 0.2, 0.115)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+        }
+        def Cube "Rim8"
+        {
+            double size = 1
+            color3f[] primvars:displayColor = [(0.86, 0.87, 0.88)]
+            double3 xformOp:translate = (-0.285, 2.4, 0.207)
+            float3 xformOp:rotateXYZ = (0, -144, 0)
+            float3 xformOp:scale = (0.035, 0.2, 0.115)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+        }
+        def Cube "Rim9"
+        {
+            double size = 1
+            color3f[] primvars:displayColor = [(0.86, 0.87, 0.88)]
+            double3 xformOp:translate = (-0.335, 2.4, 0.109)
+            float3 xformOp:rotateXYZ = (0, -162, 0)
+            float3 xformOp:scale = (0.035, 0.2, 0.115)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+        }
+        def Cube "Rim10"
+        {
+            double size = 1
+            color3f[] primvars:displayColor = [(0.86, 0.87, 0.88)]
+            double3 xformOp:translate = (-0.352, 2.4, 0.000)
+            float3 xformOp:rotateXYZ = (0, -180, 0)
+            float3 xformOp:scale = (0.035, 0.2, 0.115)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+        }
+        def Cube "Rim11"
+        {
+            double size = 1
+            color3f[] primvars:displayColor = [(0.86, 0.87, 0.88)]
+            double3 xformOp:translate = (-0.335, 2.4, -0.109)
+            float3 xformOp:rotateXYZ = (0, -198, 0)
+            float3 xformOp:scale = (0.035, 0.2, 0.115)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+        }
+        def Cube "Rim12"
+        {
+            double size = 1
+            color3f[] primvars:displayColor = [(0.86, 0.87, 0.88)]
+            double3 xformOp:translate = (-0.285, 2.4, -0.207)
+            float3 xformOp:rotateXYZ = (0, -216, 0)
+            float3 xformOp:scale = (0.035, 0.2, 0.115)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+        }
+        def Cube "Rim13"
+        {
+            double size = 1
+            color3f[] primvars:displayColor = [(0.86, 0.87, 0.88)]
+            double3 xformOp:translate = (-0.207, 2.4, -0.285)
+            float3 xformOp:rotateXYZ = (0, -234, 0)
+            float3 xformOp:scale = (0.035, 0.2, 0.115)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+        }
+        def Cube "Rim14"
+        {
+            double size = 1
+            color3f[] primvars:displayColor = [(0.86, 0.87, 0.88)]
+            double3 xformOp:translate = (-0.109, 2.4, -0.335)
+            float3 xformOp:rotateXYZ = (0, -252, 0)
+            float3 xformOp:scale = (0.035, 0.2, 0.115)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+        }
+        def Cube "Rim15"
+        {
+            double size = 1
+            color3f[] primvars:displayColor = [(0.86, 0.87, 0.88)]
+            double3 xformOp:translate = (-0.000, 2.4, -0.352)
+            float3 xformOp:rotateXYZ = (0, -270, 0)
+            float3 xformOp:scale = (0.035, 0.2, 0.115)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+        }
+        def Cube "Rim16"
+        {
+            double size = 1
+            color3f[] primvars:displayColor = [(0.86, 0.87, 0.88)]
+            double3 xformOp:translate = (0.109, 2.4, -0.335)
+            float3 xformOp:rotateXYZ = (0, -288, 0)
+            float3 xformOp:scale = (0.035, 0.2, 0.115)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+        }
+        def Cube "Rim17"
+        {
+            double size = 1
+            color3f[] primvars:displayColor = [(0.86, 0.87, 0.88)]
+            double3 xformOp:translate = (0.207, 2.4, -0.285)
+            float3 xformOp:rotateXYZ = (0, -306, 0)
+            float3 xformOp:scale = (0.035, 0.2, 0.115)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+        }
+        def Cube "Rim18"
+        {
+            double size = 1
+            color3f[] primvars:displayColor = [(0.86, 0.87, 0.88)]
+            double3 xformOp:translate = (0.285, 2.4, -0.207)
+            float3 xformOp:rotateXYZ = (0, -324, 0)
+            float3 xformOp:scale = (0.035, 0.2, 0.115)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+        }
+        def Cube "Rim19"
+        {
+            double size = 1
+            color3f[] primvars:displayColor = [(0.86, 0.87, 0.88)]
+            double3 xformOp:translate = (0.335, 2.4, -0.109)
+            float3 xformOp:rotateXYZ = (0, -342, 0)
+            float3 xformOp:scale = (0.035, 0.2, 0.115)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+        }
+        def Cylinder "Collar"
+        {
+            uniform token axis = "Y"
+            double height = 0.2
+            double radius = 0.17
+            color3f[] primvars:displayColor = [(0.8, 0.78, 0.7)]
+            double3 xformOp:translate = (0, 2.4, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        def Sphere "Dome"
+        {
+            double radius = 0.165
+            color3f[] primvars:displayColor = [(0.95, 0.96, 0.97)]
+            double3 xformOp:translate = (0, 2.53, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        def Cylinder "Cable"
+        {
+            uniform token axis = "X"
+            double height = 0.3
+            double radius = 0.035
+            color3f[] primvars:displayColor = [(0.03, 0.03, 0.04)]
+            double3 xformOp:translate = (0.55, 1.18, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+    }
+
+    def Xform "SatelliteLabel" (
+        prepend apiSchemas = ["LunCoBillboardAPI"]
+    )
+    {
+        bool lunco:billboard = true
+        string lunco:billboard:text = "SATELLITE"
+        float lunco:billboard:offsetY = 0.0
+        float lunco:billboard:fadeEnd = 6000.0
+        custom double3 xformOp:translate = (8, 6, 40)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+    }
+
+    def Xform "BlockALabel" (
+        prepend apiSchemas = ["LunCoBillboardAPI"]
+    )
+    {
+        bool lunco:billboard = true
+        string lunco:billboard:text = "BLOCK A"
+        float lunco:billboard:offsetY = 0.0
+        float lunco:billboard:fadeEnd = 6000.0
+        custom double3 xformOp:translate = (40, 6, -30)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+    }
+
+    def Xform "BlockBLabel" (
+        prepend apiSchemas = ["LunCoBillboardAPI"]
+    )
+    {
+        bool lunco:billboard = true
+        string lunco:billboard:text = "BLOCK B"
+        float lunco:billboard:offsetY = 0.0
+        float lunco:billboard:fadeEnd = 6000.0
+        custom double3 xformOp:translate = (14, 6, 180)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+    }
+
+    def Xform "StoreLabel" (
+        prepend apiSchemas = ["LunCoBillboardAPI"]
+    )
+    {
+        bool lunco:billboard = true
+        string lunco:billboard:text = "WAREHOUSE"
+        float lunco:billboard:offsetY = 0.0
+        float lunco:billboard:fadeEnd = 6000.0
+        custom double3 xformOp:translate = (-24.432, 7.2, -57.663)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+    }
+
+    def Xform "WaterLabel" (
+        prepend apiSchemas = ["LunCoBillboardAPI"]
+    )
+    {
+        bool lunco:billboard = true
+        string lunco:billboard:text = "WATER"
+        float lunco:billboard:offsetY = 0.0
+        float lunco:billboard:fadeEnd = 6000.0
+        custom double3 xformOp:translate = (83.2, 9, -105.5)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+    }
+
+    def Scope "FarmInfo" (
+        prepend apiSchemas = ["LunCoProgramAPI", "LunCoUiSchemaAPI"]
+    )
+    {
+        uniform token info:implementationSource = "sourceAsset"
+        uniform asset info:sourceAsset = @../models/panels/InfoPanel.mo@
+        uniform bool lunco:program:realtimeSafe = true
+        uniform string lunco:ui:surfaceId = "farm-info"
+        uniform string lunco:ui:visibilityMode = "always"
+        custom double outputs:displayed = 0.0
+
+        def Scope "Program" (
+            prepend apiSchemas = ["LunCoProgramAPI"]
+        )
+        {
+            uniform token info:implementationSource = "sourceAsset"
+            uniform asset info:sourceAsset = @../scenarios/farm_info.rhai@
+        }
+    }
+
+    def Xform "WindLabel" (
+        prepend apiSchemas = ["LunCoBillboardAPI"]
+    )
+    {
+        bool lunco:billboard = true
+        string lunco:billboard:text = "WIND | Waiting for sensor"
+        float lunco:billboard:offsetY = 0.0
+        float lunco:billboard:fadeEnd = 6000.0
+        custom double3 xformOp:translate = (-22.563, 15.96, -78.981)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+
+        def Scope "WindDisplay" (
+            prepend apiSchemas = ["LunCoProgramAPI"]
+        )
+        {
+            uniform token info:implementationSource = "sourceAsset"
+            uniform asset info:sourceAsset = @../scenarios/wind.rhai@
+        }
+    }
+
+    # Sensors perspective: soil and rain boundary, then a panel wired to every reading.
+    def Scope "SensorFeed" (
+        prepend apiSchemas = ["LunCoProgramAPI"]
+    )
+    {
+        uniform token info:implementationSource = "sourceAsset"
+        uniform asset info:sourceAsset = @../models/sensors/SensorFeed.mo@
+        uniform bool lunco:program:realtimeSafe = true
+        custom double inputs:menu = 0.0
+        custom double outputs:menu_out = 0.0
+        custom double inputs:wind_choice = 0.0
+        custom double outputs:wind_choice_out = 0.0
+        custom double inputs:soil_choice = 0.0
+        custom double outputs:soil_choice_out = 0.0
+        custom double inputs:rain_choice = 0.0
+        custom double outputs:rain_choice_out = 0.0
+        custom double inputs:poll_period_s = 0.05
+        custom double inputs:soil_sim = 0.0
+        custom double outputs:soil_sim_out = 0.0
+        custom double inputs:rain_sim = 0.0
+        custom double outputs:rain_sim_out = 0.0
+        custom double inputs:sim_on = 0.0
+        custom double outputs:sim_on_out = 0.0
+        custom double inputs:link_time_s = 0.0
+        custom double inputs:soil_time_s = 0.0
+        custom double inputs:moist1 = 0.0
+        custom double inputs:temp1 = 0.0
+        custom double inputs:ec1 = 0.0
+        custom double inputs:moist2 = 0.0
+        custom double inputs:temp2 = 0.0
+        custom double inputs:ec2 = 0.0
+        custom double inputs:moist3 = 0.0
+        custom double inputs:temp3 = 0.0
+        custom double inputs:ec3 = 0.0
+        custom double inputs:rain_time_s = 0.0
+        custom double inputs:rain_mm = 0.0
+        custom double inputs:lux = 0.0
+        custom double inputs:sky_valid = 0.0
+        custom double inputs:sky_day = 0.0
+        custom double inputs:sky_wm2 = 0.0
+        custom double inputs:sky_cloud = 0.0
+        custom double inputs:sky_wind = 0.0
+        custom double inputs:sky_rain = 0.0
+        custom double outputs:soil_time_s_out = 0.0
+        custom double outputs:moist1_out = 0.0
+        custom double outputs:temp1_out = 0.0
+        custom double outputs:ec1_out = 0.0
+        custom double outputs:moist2_out = 0.0
+        custom double outputs:temp2_out = 0.0
+        custom double outputs:ec2_out = 0.0
+        custom double outputs:moist3_out = 0.0
+        custom double outputs:temp3_out = 0.0
+        custom double outputs:ec3_out = 0.0
+        custom double outputs:rain_time_s_out = 0.0
+        custom double outputs:rain_mm_out = 0.0
+        custom double outputs:lux_out = 0.0
+        custom double outputs:sky_valid_out = 0.0
+        custom double outputs:sky_day_out = 0.0
+        custom double outputs:sky_wm2_out = 0.0
+        custom double outputs:sky_cloud_out = 0.0
+        custom double outputs:sky_wind_out = 0.0
+        custom double outputs:sky_rain_out = 0.0
+        custom double outputs:soil_valid = 0.0
+        custom double outputs:rain_valid = 0.0
+    }
+    # Static page for the pitch: where every number on screen comes from.
+    def Scope "DataPanel" (
+        prepend apiSchemas = ["LunCoProgramAPI", "LunCoUiSchemaAPI"]
+    )
+    {
+        uniform token info:implementationSource = "sourceAsset"
+        uniform asset info:sourceAsset = @../models/panels/DataPanel.mo@
+        uniform bool lunco:program:realtimeSafe = true
+        uniform string lunco:ui:surfaceId = "data-sources"
+        uniform string lunco:ui:visibilityMode = "always"
+        custom double inputs:wind_speed_on = 1.0
+        custom double inputs:wind_speed_on.connect = </World/WindFeed.outputs:speed_enabled>
+        custom double inputs:wind_direction_on = 1.0
+        custom double inputs:wind_direction_on.connect = </World/WindFeed.outputs:direction_enabled>
+        custom double inputs:soil_sim = 0.0
+        custom double inputs:soil_sim.connect = </World/SensorFeed.outputs:soil_sim_out>
+        custom double inputs:rain_sim = 0.0
+        custom double inputs:rain_sim.connect = </World/SensorFeed.outputs:rain_sim_out>
+        custom double inputs:wind_mode = 0.0
+        custom double inputs:wind_mode.connect = </World/WindFeed.outputs:mode>
+        custom double inputs:soil_valid = 0.0
+        custom double inputs:soil_valid.connect = </World/SensorFeed.outputs:soil_valid>
+        custom double inputs:soil_time_s = 0.0
+        custom double inputs:soil_time_s.connect = </World/SensorFeed.outputs:soil_time_s_out>
+        custom double inputs:rain_valid = 0.0
+        custom double inputs:rain_valid.connect = </World/SensorFeed.outputs:rain_valid>
+        custom double inputs:rain_time_s = 0.0
+        custom double inputs:rain_time_s.connect = </World/SensorFeed.outputs:rain_time_s_out>
+        custom double inputs:wind_valid = 0.0
+        custom double inputs:wind_valid.connect = </World/WindFeed.outputs:valid>
+        custom double inputs:wind_time_s = 0.0
+        custom double inputs:wind_time_s.connect = </World/WindFeed.outputs:source_time_s>
+        custom double inputs:sky_valid = 0.0
+        custom double inputs:sky_valid.connect = </World/SensorFeed.outputs:sky_valid_out>
+        custom double inputs:wind_stamp = -1.0
+        custom double inputs:wind_stamp.connect = </World/WindFeed.outputs:synced_stamp>
+        custom double outputs:displayed = 0.0
+    }
+
+    def Scope "LogPanel" (
+        prepend apiSchemas = ["LunCoProgramAPI", "LunCoUiSchemaAPI"]
+    )
+    {
+        uniform token info:implementationSource = "sourceAsset"
+        uniform asset info:sourceAsset = @../models/panels/LogPanel.mo@
+        uniform bool lunco:program:realtimeSafe = true
+        uniform string lunco:ui:surfaceId = "farm-log"
+        uniform string lunco:ui:visibilityMode = "always"
+        custom double inputs:kind = 0.0
+        custom double inputs:count = 0.0
+        custom double inputs:examples = 0.0
+        custom double inputs:deleted = 0.0
+        custom double inputs:warn = 0.0
+        custom double outputs:displayed = 0.0
+    }
+
+    def Scope "AuditPanel" (
+        prepend apiSchemas = ["LunCoProgramAPI", "LunCoUiSchemaAPI"]
+    )
+    {
+        uniform token info:implementationSource = "sourceAsset"
+        uniform asset info:sourceAsset = @../models/panels/AuditPanel.mo@
+        uniform bool lunco:program:realtimeSafe = true
+        uniform string lunco:ui:surfaceId = "farm-audit"
+        uniform string lunco:ui:visibilityMode = "always"
+        custom double inputs:e0 = 0.0
+        custom double inputs:e1 = 0.0
+        custom double inputs:e2 = 0.0
+        custom double inputs:e3 = 0.0
+        custom double inputs:e4 = 0.0
+        custom double inputs:share = 0.0
+        custom double outputs:displayed = 0.0
+    }
+
+    def Scope "SetupPanel" (
+        prepend apiSchemas = ["LunCoProgramAPI", "LunCoUiSchemaAPI"]
+    )
+    {
+        uniform token info:implementationSource = "sourceAsset"
+        uniform asset info:sourceAsset = @../models/panels/SetupPanel.mo@
+        uniform bool lunco:program:realtimeSafe = true
+        uniform string lunco:ui:surfaceId = "farm-setup"
+        uniform string lunco:ui:visibilityMode = "always"
+        custom double inputs:adding = 0.0
+        custom double outputs:displayed = 0.0
+    }
+
+    def Scope "StorePanel" (
+        prepend apiSchemas = ["LunCoProgramAPI", "LunCoUiSchemaAPI"]
+    )
+    {
+        uniform token info:implementationSource = "sourceAsset"
+        uniform asset info:sourceAsset = @../models/panels/StorePanel.mo@
+        uniform bool lunco:program:realtimeSafe = true
+        uniform string lunco:ui:surfaceId = "farm-store"
+        uniform string lunco:ui:visibilityMode = "always"
+        custom double outputs:displayed = 0.0
+    }
+
+    def Scope "DatasetsPanel" (
+        prepend apiSchemas = ["LunCoProgramAPI", "LunCoUiSchemaAPI"]
+    )
+    {
+        uniform token info:implementationSource = "sourceAsset"
+        uniform asset info:sourceAsset = @../models/panels/DatasetsPanel.mo@
+        uniform bool lunco:program:realtimeSafe = true
+        uniform string lunco:ui:surfaceId = "field-datasets"
+        uniform string lunco:ui:visibilityMode = "always"
+        custom double outputs:displayed = 0.0
+
+        def Scope "Data" (
+            prepend apiSchemas = ["LunCoProgramAPI"]
+        )
+        {
+            uniform token info:implementationSource = "sourceAsset"
+            uniform asset info:sourceAsset = @../scenarios/datasets.rhai@
+        }
+    }
+
+    def Scope "OverviewPanel" (
+        prepend apiSchemas = ["LunCoProgramAPI", "LunCoUiSchemaAPI"]
+    )
+    {
+        uniform token info:implementationSource = "sourceAsset"
+        uniform asset info:sourceAsset = @../models/panels/OverviewPanel.mo@
+        uniform bool lunco:program:realtimeSafe = true
+        uniform string lunco:ui:surfaceId = "farm-overview"
+        uniform string lunco:ui:visibilityMode = "always"
+        custom double outputs:displayed = 0.0
+    }
+
+    def Scope "Records"
+    {
+        def Scope "FarmLog" (
+            prepend apiSchemas = ["LunCoProgramAPI"]
+        )
+        {
+            uniform token info:implementationSource = "sourceAsset"
+            uniform asset info:sourceAsset = @../scenarios/farm_log.rhai@
+        }
+    }
+
+    def Scope "SensorPanel" (
+        prepend apiSchemas = ["LunCoProgramAPI", "LunCoUiSchemaAPI"]
+    )
+    {
+        uniform token info:implementationSource = "sourceAsset"
+        uniform asset info:sourceAsset = @../models/panels/SensorPanel.mo@
+        uniform bool lunco:program:realtimeSafe = true
+        uniform string lunco:ui:surfaceId = "sensor-board"
+        uniform string lunco:ui:visibilityMode = "always"
+        custom double inputs:menu = 0.0
+        custom double inputs:menu.connect = </World/SensorFeed.outputs:menu_out>
+        custom double inputs:wind_choice = 0.0
+        custom double inputs:wind_choice.connect = </World/SensorFeed.outputs:wind_choice_out>
+        custom double inputs:soil_choice = 0.0
+        custom double inputs:soil_choice.connect = </World/SensorFeed.outputs:soil_choice_out>
+        custom double inputs:rain_choice = 0.0
+        custom double inputs:rain_choice.connect = </World/SensorFeed.outputs:rain_choice_out>
+        custom double inputs:wind_synced = -1.0
+        custom double inputs:wind_synced.connect = </World/WindFeed.outputs:synced_hhmm>
+        custom double inputs:wind_speed_on = 1.0
+        custom double inputs:wind_speed_on.connect = </World/WindFeed.outputs:speed_enabled>
+        custom double inputs:wind_direction_on = 1.0
+        custom double inputs:wind_direction_on.connect = </World/WindFeed.outputs:direction_enabled>
+        custom double inputs:soil_sim = 0.0
+        custom double inputs:soil_sim.connect = </World/SensorFeed.outputs:soil_sim_out>
+        custom double inputs:rain_sim = 0.0
+        custom double inputs:rain_sim.connect = </World/SensorFeed.outputs:rain_sim_out>
+        custom double inputs:sim_on = 0.0
+        custom double inputs:sim_on.connect = </World/SensorFeed.outputs:sim_on_out>
+        custom double inputs:wind_mode = 0.0
+        custom double inputs:wind_mode.connect = </World/WindFeed.outputs:mode>
+        custom double inputs:wind_hhmm = -1.0
+        custom double inputs:wind_hhmm.connect = </World/WindFeed.outputs:data_hhmm>
+        custom double inputs:wind_failed = 0.0
+        custom double inputs:wind_failed.connect = </World/WindFeed.outputs:fetch_failed>
+        custom double inputs:wind_from = 0.0
+        custom double inputs:wind_from.connect = </World/WindFeed.outputs:wind_from_deg>
+        custom double inputs:wind_speed = 0.0
+        custom double inputs:wind_speed.connect = </World/WindFeed.outputs:wind_speed>
+        custom double inputs:wind_peak = 0.0
+        custom double inputs:wind_peak.connect = </World/WindFeed.outputs:peak_speed>
+        custom double inputs:wind_valid = 0.0
+        custom double inputs:wind_valid.connect = </World/WindFeed.outputs:valid>
+        custom double inputs:wind_time_s = 0.0
+        custom double inputs:wind_time_s.connect = </World/WindFeed.outputs:source_time_s>
+        custom double inputs:soil_valid = 0.0
+        custom double inputs:soil_valid.connect = </World/SensorFeed.outputs:soil_valid>
+        custom double inputs:soil_time_s = 0.0
+        custom double inputs:soil_time_s.connect = </World/SensorFeed.outputs:soil_time_s_out>
+        custom double inputs:moist1 = 0.0
+        custom double inputs:moist1.connect = </World/SensorFeed.outputs:moist1_out>
+        custom double inputs:temp1 = 0.0
+        custom double inputs:temp1.connect = </World/SensorFeed.outputs:temp1_out>
+        custom double inputs:ec1 = 0.0
+        custom double inputs:ec1.connect = </World/SensorFeed.outputs:ec1_out>
+        custom double inputs:moist2 = 0.0
+        custom double inputs:moist2.connect = </World/SensorFeed.outputs:moist2_out>
+        custom double inputs:temp2 = 0.0
+        custom double inputs:temp2.connect = </World/SensorFeed.outputs:temp2_out>
+        custom double inputs:ec2 = 0.0
+        custom double inputs:ec2.connect = </World/SensorFeed.outputs:ec2_out>
+        custom double inputs:moist3 = 0.0
+        custom double inputs:moist3.connect = </World/SensorFeed.outputs:moist3_out>
+        custom double inputs:temp3 = 0.0
+        custom double inputs:temp3.connect = </World/SensorFeed.outputs:temp3_out>
+        custom double inputs:ec3 = 0.0
+        custom double inputs:ec3.connect = </World/SensorFeed.outputs:ec3_out>
+        custom double inputs:rain_valid = 0.0
+        custom double inputs:rain_valid.connect = </World/SensorFeed.outputs:rain_valid>
+        custom double inputs:rain_time_s = 0.0
+        custom double inputs:rain_time_s.connect = </World/SensorFeed.outputs:rain_time_s_out>
+        custom double inputs:rain_mm = 0.0
+        custom double inputs:rain_mm.connect = </World/SensorFeed.outputs:rain_mm_out>
+        custom double inputs:lux = 0.0
+        custom double inputs:lux.connect = </World/SensorFeed.outputs:lux_out>
+        custom double inputs:sky_valid = 0.0
+        custom double inputs:sky_valid.connect = </World/SensorFeed.outputs:sky_valid_out>
+        custom double inputs:sky_day = 0.0
+        custom double inputs:sky_day.connect = </World/SensorFeed.outputs:sky_day_out>
+        custom double inputs:sky_wm2 = 0.0
+        custom double inputs:sky_wm2.connect = </World/SensorFeed.outputs:sky_wm2_out>
+        custom double inputs:sky_cloud = 0.0
+        custom double inputs:sky_cloud.connect = </World/SensorFeed.outputs:sky_cloud_out>
+        custom double inputs:sky_wind = 0.0
+        custom double inputs:sky_wind.connect = </World/SensorFeed.outputs:sky_wind_out>
+        custom double inputs:sky_rain = 0.0
+        custom double inputs:sky_rain.connect = </World/SensorFeed.outputs:sky_rain_out>
+        custom double inputs:wind_lo = 0.0
+        custom double inputs:wind_hi = 0.0
+        custom double inputs:moist_lo = 0.0
+        custom double inputs:moist_hi = 0.0
+        custom double inputs:temp_lo = 0.0
+        custom double inputs:temp_hi = 0.0
+        custom double inputs:light_lo = 0.0
+        custom double inputs:light_hi = 0.0
+        custom double inputs:rain_lo = 0.0
+        custom double inputs:rain_hi = 0.0
+        custom double inputs:ec_lo = 0.0
+        custom double inputs:ec_hi = 0.0
+        custom double outputs:displayed = 0.0
+    }
+
+    def Xform "SensorInput"
+    {
+        def Scope "Reader" (
+            prepend apiSchemas = ["LunCoProgramAPI"]
+        )
+        {
+            uniform token info:implementationSource = "sourceAsset"
+            uniform asset info:sourceAsset = @../scenarios/sensors.rhai@
+        }
+    }
+
+    def Xform "SensorChart"
+    {
+        def Scope "Plot" (
+            prepend apiSchemas = ["LunCoProgramAPI"]
+        )
+        {
+            uniform token info:implementationSource = "sourceAsset"
+            uniform asset info:sourceAsset = @../scenarios/sensor_chart.rhai@
+        }
+    }
+}

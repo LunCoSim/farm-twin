@@ -1,0 +1,43 @@
+<template>
+  <property name="mode">–</property>
+  <property name="battery">–</property>
+  <property name="bar_width">0%</property>
+  <property name="tone">#1a9d5c</property>
+  <property name="warn">Battery OK</property>
+  <property name="volts">–</property>
+  <property name="amps">–</property>
+  <property name="power">–</property>
+  <property name="remaining">–</property>
+  <property name="rpm_fl">–</property>
+  <property name="rpm_fr">–</property>
+  <property name="rpm_rl">–</property>
+  <property name="rpm_rr">–</property>
+  <property name="altitude">–</property>
+  <property name="speed">–</property>
+  <property name="air">–</property>
+  <property name="heading">–</property>
+  <property name="home">–</property>
+  <property name="push">–</property>
+  <property name="hold">–</property>
+  <property name="hold_bg">#fbe6c2</property>
+  <property name="extra">–</property>
+  <property name="wind">–</property>
+  <property name="wind_source">No wind data</property>
+  <node id="dh-card">
+    <node id="dh-head"><text id="dh-title">Field drone</text><node id="dh-space"/><text id="dh-mode">{mode}</text></node>
+    <node id="dh-batt"><text id="dh-big">{battery}</text><text id="dh-unit">% battery</text><node id="dh-space2"/><text id="dh-warn">{warn}</text></node>
+    <node id="dh-track"><node id="dh-bar"/></node>
+    <text id="dh-sec1">POWER</text>
+    <node id="dh-row1"><node id="dh-volts"><text id="dh-volts-k">VOLTS</text><text id="dh-volts-v">{volts}</text></node><node id="dh-amps"><text id="dh-amps-k">AMPS</text><text id="dh-amps-v">{amps}</text></node><node id="dh-power"><text id="dh-power-k">WATTS</text><text id="dh-power-v">{power}</text></node><node id="dh-left"><text id="dh-left-k">TIME LEFT</text><text id="dh-left-v">{remaining}</text></node></node>
+    <text id="dh-sec2">MOTORS</text>
+    <node id="dh-row2"><node id="dh-fl"><text id="dh-fl-k">RPM FL</text><text id="dh-fl-v">{rpm_fl}</text></node><node id="dh-fr"><text id="dh-fr-k">RPM FR</text><text id="dh-fr-v">{rpm_fr}</text></node><node id="dh-rl"><text id="dh-rl-k">RPM RL</text><text id="dh-rl-v">{rpm_rl}</text></node><node id="dh-rr"><text id="dh-rr-k">RPM RR</text><text id="dh-rr-v">{rpm_rr}</text></node></node>
+    <text id="dh-sec3">FLIGHT</text>
+    <node id="dh-row3"><node id="dh-alt"><text id="dh-alt-k">ALTITUDE</text><text id="dh-alt-v">{altitude}</text></node><node id="dh-spd"><text id="dh-spd-k">SPEED</text><text id="dh-spd-v">{speed}</text></node><node id="dh-hdg"><text id="dh-hdg-k">HEADING</text><text id="dh-hdg-v">{heading}</text></node><node id="dh-home"><text id="dh-home-k">FROM HOME</text><text id="dh-home-v">{home}</text></node></node>
+    <text id="dh-sec4">WIND AT THE FIELD</text>
+    <node id="dh-row4"><node id="dh-wind"><text id="dh-wind-k">SPEED · FROM</text><text id="dh-wind-v">{wind}</text></node><node id="dh-air"><text id="dh-air-k">AIRSPEED</text><text id="dh-air-v">{air}</text></node><node id="dh-push"><text id="dh-push-k">PUSH</text><text id="dh-push-v">{push}</text></node><node id="dh-extra"><text id="dh-extra-k">EXTRA POWER</text><text id="dh-extra-v">{extra}</text></node></node>
+    <button id="dh-cam" on_press="runtime_ui_authored_action" tag:action="soil_king.camera"><text id="dh-cam-v">Front camera view  ·  I K tilt  ·  J L pan</text></button>
+    <button id="dh-hold" on_press="runtime_ui_authored_action" tag:action="soil_king.hold"><text id="dh-hold-v">{hold}</text></button>
+    <text id="dh-source">{wind_source}</text>
+    <text id="dh-keys">W S A D move · Q E turn · Space up · Shift down</text>
+  </node>
+</template>

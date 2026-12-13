@@ -1,0 +1,10 @@
+<template>
+  <property name="speed">–</property>
+  <property name="heading">–</property>
+  <property name="steer">–</property>
+  <property name="throttle">–</property>
+  <property name="gear">–</property>
+  <property name="yard">–</property>
+  <property name="bar">0%</property>
+  <node id="shell" tag:class="thud"><node id="th" tag:class="thead"><text tag:class="ttitle">Tractor</text><text tag:class="tmode">{gear}</text></node><node id="big" tag:class="tbig"><text tag:class="tspeed">{speed}</text><text tag:class="tunit">km/h</text></node><node id="meter" tag:class="tmeter"><node tag:class="tlevel"></node></node><node id="g1" tag:class="tgrid"><node id="t-1" tag:class="ttile"><text tag:class="tlabel">THROTTLE</text><text tag:class="tvalue">{throttle}</text></node><node id="t-2" tag:class="ttile"><text tag:class="tlabel">STEERING</text><text tag:class="tvalue">{steer}</text></node></node><node id="g2" tag:class="tgrid"><node id="t-3" tag:class="ttile"><text tag:class="tlabel">HEADING</text><text tag:class="tvalue">{heading}</text></node><node id="t-4" tag:class="ttile"><text tag:class="tlabel">FROM THE YARD</text><text tag:class="tvalue">{yard}</text></node></node><text id="keys" tag:class="tkeys">W S drive · A D steer · Space brake</text></node>
+</template>

@@ -1,0 +1,14 @@
+<template>
+  <property name="key">—</property>
+  <property name="date">—</property>
+  <property name="ndvi">—</property>
+  <property name="temp">—</property>
+  <property name="et0">—</property>
+  <property name="rain">—</property>
+  <property name="color">#7da455</property>
+  <property name="green">0%</property>
+  <property name="hot">0%</property>
+  <property name="dry">0%</property>
+  <property name="wet">0%</property>
+  <node id="row_field_date" tag:class="datecol"><text tag:class="val">{ndvi}</text><node tag:class="bar ndvi"><node tag:class="fillbar g"></node></node><text tag:class="day">{date}</text><text tag:class="val next">{temp}</text><node tag:class="bar"><node tag:class="fillbar t"></node></node><text tag:class="day">{date}</text><text tag:class="val next">{et0}</text><node tag:class="bar"><node tag:class="fillbar e"></node></node><text tag:class="day">{date}</text><text tag:class="val next">{rain}</text><node tag:class="bar"><node tag:class="fillbar r"></node></node><text tag:class="day">{date}</text></node>
+</template>

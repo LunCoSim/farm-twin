@@ -1,0 +1,112 @@
+<template>
+  <property name="wind">–</property>
+  <property name="wind_from">–</property>
+  <property name="wind_turn">0deg</property>
+  <property name="wind_note">–</property>
+  <property name="wind_dir_note">–</property>
+  <property name="speed_label">Speed ON</property>
+  <property name="direction_label">Direction ON</property>
+  <property name="needle_color">#0f9d92</property>
+  <property name="soil_source">No sensor</property>
+  <property name="ec_source">No sensor</property>
+  <property name="ec_state">Not connected</property>
+  <property name="ec_color">#9aa0ad</property>
+  <property name="menu_wind">none</property>
+  <property name="menu_moist">none</property>
+  <property name="menu_temp">none</property>
+  <property name="menu_light">none</property>
+  <property name="menu_rain">none</property>
+  <property name="menu_ec">none</property>
+  <property name="sel_wind_0">#ffffff</property>
+  <property name="sel_wind_1">#ffffff</property>
+  <property name="sel_wind_2">#ffffff</property>
+  <property name="sel_wind_3">#ffffff</property>
+  <property name="sel_soil_0">#ffffff</property>
+  <property name="sel_soil_1">#ffffff</property>
+  <property name="sel_soil_2">#ffffff</property>
+  <property name="sel_soil_3">#ffffff</property>
+  <property name="sel_rain_0">#ffffff</property>
+  <property name="sel_rain_1">#ffffff</property>
+  <property name="sel_rain_2">#ffffff</property>
+  <property name="sel_rain_3">#ffffff</property>
+  <property name="sim_label">Simulated sensors: ON</property>
+  <property name="m1">–</property>
+  <property name="m2">–</property>
+  <property name="m3">–</property>
+  <property name="t1">–</property>
+  <property name="t2">–</property>
+  <property name="t3">–</property>
+  <property name="e1">–</property>
+  <property name="e2">–</property>
+  <property name="e3">–</property>
+  <property name="lux">–</property>
+  <property name="lux_note">–</property>
+  <property name="rain">–</property>
+  <property name="rain_note">–</property>
+  <property name="wind_state">Not connected</property>
+  <property name="wind_color">#9aa0ad</property>
+  <property name="soil_state">Not connected</property>
+  <property name="soil_color">#9aa0ad</property>
+  <property name="rain_state">Not connected</property>
+  <property name="rain_color">#9aa0ad</property>
+  <property name="wind_lo">–</property>
+  <property name="wind_hi">–</property>
+  <property name="moist_lo">–</property>
+  <property name="moist_hi">–</property>
+  <property name="temp_lo">–</property>
+  <property name="temp_hi">–</property>
+  <property name="light_lo">–</property>
+  <property name="light_hi">–</property>
+  <property name="rain_lo">–</property>
+  <property name="rain_hi">–</property>
+  <property name="ec_lo">–</property>
+  <property name="ec_hi">–</property>
+
+  <node id="shell" tag:class="app"><node id="side" tag:class="side"><node id="brand" tag:class="brand"><node id="mark" tag:class="mark"></node><text id="brand-t" tag:class="brandname">Soil King</text></node><button id="nav0" tag:class="nav" on_press="runtime_ui_authored_action" tag:ui_form="farm" tag:action="farm.open" tag:place="twin/overview"><text id="nav0-t">Overview</text></button><button id="nav1" tag:class="nav" on_press="runtime_ui_authored_action" tag:ui_form="farm" tag:action="farm.open" tag:place="twin/log"><text id="nav1-t">Farm log</text></button><button id="nav2" tag:class="nav" on_press="runtime_ui_authored_action" tag:ui_form="farm" tag:action="farm.open" tag:place="twin/store"><text id="nav2-t">Warehouse</text></button><button id="nav3" tag:class="nav" on_press="runtime_ui_authored_action" tag:ui_form="farm" tag:action="farm.open" tag:place="twin/setup"><text id="nav3-t">Farm setup</text></button><button id="nav4" tag:class="nav" on_press="runtime_ui_authored_action" tag:ui_form="farm" tag:action="farm.open" tag:place="twin/audit"><text id="nav4-t">Audit</text></button><text id="nav-group" tag:class="navgroup">LIVE FARM</text><button id="nav5" tag:class="nav active" on_press="runtime_ui_authored_action" tag:ui_form="farm" tag:action="farm.open" tag:place="twin/sensors"><text id="nav5-t">Sensors</text></button><button id="nav7" tag:class="nav" on_press="runtime_ui_authored_action" tag:ui_form="farm" tag:action="farm.open" tag:place="twin/datasets"><text id="nav7-t">Field data</text></button><button id="nav6" tag:class="nav" on_press="runtime_ui_authored_action" tag:ui_form="farm" tag:action="farm.open" tag:place="twin/data"><text id="nav6-t">Data sources</text></button></node><node id="board">
+    <node id="banner">
+      <node id="logo"><node id="leaf"/><node id="seed"/></node>
+      <node id="titles"><text id="name">Soil King</text></node>
+      <node id="banner-space"/><button id="sim-toggle" on_press="runtime_ui_authored_action" tag:action="soil_king.simulate"><text id="sim-toggle-t">{sim_label}</text></button><node id="link-list"/><node id="alert-list"/>
+    </node>
+    <node id="row0">
+      <node id="wind-card">
+        <node id="wind-head"><text id="wind-title">Wind</text><node id="wind-space"/><button id="speed-toggle" tag:class="windswitch" on_press="runtime_ui_authored_action" tag:action="soil_king.wind_speed"><text id="speed-toggle-t">{speed_label}</text></button><button id="direction-toggle" tag:class="windswitch" on_press="runtime_ui_authored_action" tag:action="soil_king.wind_direction"><text id="direction-toggle-t">{direction_label}</text></button><button id="wind-pill" on_press="runtime_ui_authored_action" tag:action="soil_king.menu_wind"><node id="wind-led"/><text id="wind-state">{wind_state}</text></button></node>
+        <node id="wind-kpi"><text id="wind-big">{wind}</text><text id="wind-unit">m/s</text><node id="wind-gap"/><node id="wind-dir"><text id="wind-from">{wind_from}</text><text id="wind-sim">{wind_dir_note}</text></node><node id="wind-dial"><node id="wind-needle"><node id="wind-head-mark"/></node></node></node><text id="wind-note">{wind_note}</text>
+        <node id="wind-plot"><node id="wind-grid0"/><node id="wind-grid1"/><node id="wind-grid2"/><node id="wind_a-layer"/><text id="wind-hi">{wind_hi}</text><text id="wind-lo">{wind_lo}</text></node>
+        <node id="wind-axis"><text id="wind-past">20 s ago</text><node id="wind-axisgap"/><text id="wind-now">now</text></node><node id="wind-menu" tag:class="menu"><button id="wind-opt0" tag:class="opt" on_press="runtime_ui_authored_action" tag:action="soil_king.set_wind_auto"><text id="wind-opt0-t">Auto</text></button><button id="wind-opt1" tag:class="opt" on_press="runtime_ui_authored_action" tag:action="soil_king.set_wind_sensor"><text id="wind-opt1-t">Real sensor</text></button><button id="wind-opt2" tag:class="opt" on_press="runtime_ui_authored_action" tag:action="soil_king.set_wind_online"><text id="wind-opt2-t">Open-Meteo</text></button><button id="wind-opt3" tag:class="opt" on_press="runtime_ui_authored_action" tag:action="soil_king.set_wind_simulated"><text id="wind-opt3-t">Simulated</text></button></node>
+      </node>
+      <node id="moist-card">
+        <node id="moist-head"><text id="moist-title">Soil moisture</text><node id="moist-space"/><button id="moist-pill" on_press="runtime_ui_authored_action" tag:action="soil_king.menu_moist"><node id="moist-led"/><text id="moist-state">{soil_state}</text></button></node>
+        <node id="moist-chips"><node id="moist_a-chip"><node id="moist_a-key"><node id="moist_a-dot"/><text id="moist_a-name">Top</text></node><text id="moist_a-value">{m1}</text></node><node id="moist_b-chip"><node id="moist_b-key"><node id="moist_b-dot"/><text id="moist_b-name">Middle</text></node><text id="moist_b-value">{m2}</text></node><node id="moist_c-chip"><node id="moist_c-key"><node id="moist_c-dot"/><text id="moist_c-name">Bottom</text></node><text id="moist_c-value">{m3}</text></node></node>
+        <node id="moist-plot"><node id="moist-grid0"/><node id="moist-grid1"/><node id="moist-grid2"/><node id="moist_a-layer"/><node id="moist_b-layer"/><node id="moist_c-layer"/><text id="moist-hi">{moist_hi}</text><text id="moist-lo">{moist_lo}</text></node>
+        <node id="moist-axis"><text id="moist-past">20 s ago</text><node id="moist-axisgap"/><text id="moist-source">{soil_source}</text><node id="moist-axisgap2"/><text id="moist-now">now</text></node><node id="moist-menu" tag:class="menu"><button id="moist-opt0" tag:class="opt" on_press="runtime_ui_authored_action" tag:action="soil_king.set_soil_auto"><text id="moist-opt0-t">Auto</text></button><button id="moist-opt1" tag:class="opt" on_press="runtime_ui_authored_action" tag:action="soil_king.set_soil_sensor"><text id="moist-opt1-t">Real sensor</text></button><button id="moist-opt2" tag:class="opt" on_press="runtime_ui_authored_action" tag:action="soil_king.set_soil_online"><text id="moist-opt2-t">Open-Meteo</text></button><button id="moist-opt3" tag:class="opt" on_press="runtime_ui_authored_action" tag:action="soil_king.set_soil_simulated"><text id="moist-opt3-t">Simulated</text></button></node>
+      </node>
+      <node id="temp-card">
+        <node id="temp-head"><text id="temp-title">Soil temperature</text><node id="temp-space"/><button id="temp-pill" on_press="runtime_ui_authored_action" tag:action="soil_king.menu_temp"><node id="temp-led"/><text id="temp-state">{soil_state}</text></button></node>
+        <node id="temp-chips"><node id="temp_a-chip"><node id="temp_a-key"><node id="temp_a-dot"/><text id="temp_a-name">Top</text></node><text id="temp_a-value">{t1}</text></node><node id="temp_b-chip"><node id="temp_b-key"><node id="temp_b-dot"/><text id="temp_b-name">Middle</text></node><text id="temp_b-value">{t2}</text></node><node id="temp_c-chip"><node id="temp_c-key"><node id="temp_c-dot"/><text id="temp_c-name">Bottom</text></node><text id="temp_c-value">{t3}</text></node></node>
+        <node id="temp-plot"><node id="temp-grid0"/><node id="temp-grid1"/><node id="temp-grid2"/><node id="temp_a-layer"/><node id="temp_b-layer"/><node id="temp_c-layer"/><text id="temp-hi">{temp_hi}</text><text id="temp-lo">{temp_lo}</text></node>
+        <node id="temp-axis"><text id="temp-past">20 s ago</text><node id="temp-axisgap"/><text id="temp-source">{soil_source}</text><node id="temp-axisgap2"/><text id="temp-now">now</text></node><node id="temp-menu" tag:class="menu"><button id="temp-opt0" tag:class="opt" on_press="runtime_ui_authored_action" tag:action="soil_king.set_soil_auto"><text id="temp-opt0-t">Auto</text></button><button id="temp-opt1" tag:class="opt" on_press="runtime_ui_authored_action" tag:action="soil_king.set_soil_sensor"><text id="temp-opt1-t">Real sensor</text></button><button id="temp-opt2" tag:class="opt" on_press="runtime_ui_authored_action" tag:action="soil_king.set_soil_online"><text id="temp-opt2-t">Open-Meteo</text></button><button id="temp-opt3" tag:class="opt" on_press="runtime_ui_authored_action" tag:action="soil_king.set_soil_simulated"><text id="temp-opt3-t">Simulated</text></button></node>
+      </node>
+    </node>
+    <node id="row1">
+      <node id="light-card">
+        <node id="light-head"><text id="light-title">Light</text><node id="light-space"/><button id="light-pill" on_press="runtime_ui_authored_action" tag:action="soil_king.menu_light"><node id="light-led"/><text id="light-state">{rain_state}</text></button></node>
+        <node id="light-kpi"><text id="light-big">{lux}</text><text id="light-unit">lux</text></node><text id="light-note">{lux_note}</text>
+        <node id="light-plot"><node id="light-grid0"/><node id="light-grid1"/><node id="light-grid2"/><node id="light_a-layer"/><text id="light-hi">{light_hi}</text><text id="light-lo">{light_lo}</text></node>
+        <node id="light-axis"><text id="light-past">20 s ago</text><node id="light-axisgap"/><text id="light-now">now</text></node><node id="light-menu" tag:class="menu"><button id="light-opt0" tag:class="opt" on_press="runtime_ui_authored_action" tag:action="soil_king.set_rain_auto"><text id="light-opt0-t">Auto</text></button><button id="light-opt1" tag:class="opt" on_press="runtime_ui_authored_action" tag:action="soil_king.set_rain_sensor"><text id="light-opt1-t">Real sensor</text></button><button id="light-opt2" tag:class="opt" on_press="runtime_ui_authored_action" tag:action="soil_king.set_rain_online"><text id="light-opt2-t">Open-Meteo</text></button><button id="light-opt3" tag:class="opt" on_press="runtime_ui_authored_action" tag:action="soil_king.set_rain_simulated"><text id="light-opt3-t">Simulated</text></button></node>
+      </node>
+      <node id="rain-card">
+        <node id="rain-head"><text id="rain-title">Rain counter</text><node id="rain-space"/><button id="rain-pill" on_press="runtime_ui_authored_action" tag:action="soil_king.menu_rain"><node id="rain-led"/><text id="rain-state">{rain_state}</text></button></node>
+        <node id="rain-kpi"><text id="rain-big">{rain}</text><text id="rain-unit">mm</text></node><text id="rain-note">{rain_note}</text>
+        <node id="rain-plot"><node id="rain-grid0"/><node id="rain-grid1"/><node id="rain-grid2"/><node id="rain_a-layer"/><text id="rain-hi">{rain_hi}</text><text id="rain-lo">{rain_lo}</text></node>
+        <node id="rain-axis"><text id="rain-past">20 s ago</text><node id="rain-axisgap"/><text id="rain-now">now</text></node><node id="rain-menu" tag:class="menu"><button id="rain-opt0" tag:class="opt" on_press="runtime_ui_authored_action" tag:action="soil_king.set_rain_auto"><text id="rain-opt0-t">Auto</text></button><button id="rain-opt1" tag:class="opt" on_press="runtime_ui_authored_action" tag:action="soil_king.set_rain_sensor"><text id="rain-opt1-t">Real sensor</text></button><button id="rain-opt2" tag:class="opt" on_press="runtime_ui_authored_action" tag:action="soil_king.set_rain_online"><text id="rain-opt2-t">Open-Meteo</text></button><button id="rain-opt3" tag:class="opt" on_press="runtime_ui_authored_action" tag:action="soil_king.set_rain_simulated"><text id="rain-opt3-t">Simulated</text></button></node>
+      </node>
+      <node id="ec-card">
+        <node id="ec-head"><text id="ec-title">Soil conductivity</text><node id="ec-space"/><button id="ec-pill" on_press="runtime_ui_authored_action" tag:action="soil_king.menu_ec"><node id="ec-led"/><text id="ec-state">{ec_state}</text></button></node>
+        <node id="ec-chips"><node id="ec_a-chip"><node id="ec_a-key"><node id="ec_a-dot"/><text id="ec_a-name">Top</text></node><text id="ec_a-value">{e1}</text></node><node id="ec_b-chip"><node id="ec_b-key"><node id="ec_b-dot"/><text id="ec_b-name">Middle</text></node><text id="ec_b-value">{e2}</text></node><node id="ec_c-chip"><node id="ec_c-key"><node id="ec_c-dot"/><text id="ec_c-name">Bottom</text></node><text id="ec_c-value">{e3}</text></node></node>
+        <node id="ec-plot"><node id="ec-grid0"/><node id="ec-grid1"/><node id="ec-grid2"/><node id="ec_a-layer"/><node id="ec_b-layer"/><node id="ec_c-layer"/><text id="ec-hi">{ec_hi}</text><text id="ec-lo">{ec_lo}</text></node>
+        <node id="ec-axis"><text id="ec-past">20 s ago</text><node id="ec-axisgap"/><text id="ec-source">{ec_source}</text><node id="ec-axisgap2"/><text id="ec-now">now</text></node><node id="ec-menu" tag:class="menu"><button id="ec-opt0" tag:class="opt" on_press="runtime_ui_authored_action" tag:action="soil_king.set_soil_auto"><text id="ec-opt0-t">Auto</text></button><button id="ec-opt1" tag:class="opt" on_press="runtime_ui_authored_action" tag:action="soil_king.set_soil_sensor"><text id="ec-opt1-t">Real sensor</text></button><button id="ec-opt2" tag:class="opt" on_press="runtime_ui_authored_action" tag:action="soil_king.set_soil_online"><text id="ec-opt2-t">Open-Meteo</text></button><button id="ec-opt3" tag:class="opt" on_press="runtime_ui_authored_action" tag:action="soil_king.set_soil_simulated"><text id="ec-opt3-t">Simulated</text></button></node>
+      </node>
+    </node>
+  </node></node>
+</template>

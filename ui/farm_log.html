@@ -1,0 +1,56 @@
+<template>
+  <property name="bg0">none</property>
+  <property name="bg1">none</property>
+  <property name="bg2">none</property>
+  <property name="bg3">none</property>
+  <property name="bg4">none</property>
+  <property name="bg5">none</property>
+  <property name="fg0">none</property>
+  <property name="fg1">none</property>
+  <property name="fg2">none</property>
+  <property name="fg3">none</property>
+  <property name="fg4">none</property>
+  <property name="fg5">none</property>
+  <property name="b_plot">none</property>
+  <property name="b_product">none</property>
+  <property name="b_lot">none</property>
+  <property name="b_person">none</property>
+  <property name="b_machine">none</property>
+  <property name="b_sky">none</property>
+  <property name="b_note">none</property>
+  <property name="empty">none</property>
+  <property name="full">none</property>
+  <property name="examples">none</property>
+  <property name="undo">none</property>
+  <property name="msg">none</property>
+  <node id="log-page" tag:class="app"><node id="side" tag:class="side"><node id="brand" tag:class="brand"><node id="mark" tag:class="mark"></node><text id="brand-t" tag:class="brandname">Soil King</text></node><button id="nav0" tag:class="nav" on_press="runtime_ui_authored_action" tag:ui_form="farm" tag:action="farm.open" tag:place="twin/overview"><text id="nav0-t">Overview</text></button><button id="nav1" tag:class="nav active" on_press="runtime_ui_authored_action" tag:ui_form="farm" tag:action="farm.open" tag:place="twin/log"><text id="nav1-t">Farm log</text></button><button id="nav2" tag:class="nav" on_press="runtime_ui_authored_action" tag:ui_form="farm" tag:action="farm.open" tag:place="twin/store"><text id="nav2-t">Warehouse</text></button><button id="nav3" tag:class="nav" on_press="runtime_ui_authored_action" tag:ui_form="farm" tag:action="farm.open" tag:place="twin/setup"><text id="nav3-t">Farm setup</text></button><button id="nav4" tag:class="nav" on_press="runtime_ui_authored_action" tag:ui_form="farm" tag:action="farm.open" tag:place="twin/audit"><text id="nav4-t">Audit</text></button><text id="nav-group" tag:class="navgroup">LIVE FARM</text><button id="nav5" tag:class="nav" on_press="runtime_ui_authored_action" tag:ui_form="farm" tag:action="farm.open" tag:place="twin/sensors"><text id="nav5-t">Sensors</text></button><button id="nav7" tag:class="nav" on_press="runtime_ui_authored_action" tag:ui_form="farm" tag:action="farm.open" tag:place="twin/datasets"><text id="nav7-t">Field data</text></button><button id="nav6" tag:class="nav" on_press="runtime_ui_authored_action" tag:ui_form="farm" tag:action="farm.open" tag:place="twin/data"><text id="nav6-t">Data sources</text></button></node><node id="main" tag:class="main">
+    <node tag:class="head"><text id="title" tag:class="title">Farm log</text><text tag:class="sub">Record the day's work. Saved only on this computer, nothing is uploaded.</text></node>
+    <node tag:class="columns">
+      <node id="form" tag:class="card">
+        <node id="tabs"><button id="kind0" tag:class="tab" on_press="runtime_ui_authored_action" tag:ui_form="farm" tag:action="farm.kind" tag:kind="0"><text id="kind0-t">Harvest</text></button><button id="kind1" tag:class="tab" on_press="runtime_ui_authored_action" tag:ui_form="farm" tag:action="farm.kind" tag:kind="1"><text id="kind1-t">Spray</text></button><button id="kind2" tag:class="tab" on_press="runtime_ui_authored_action" tag:ui_form="farm" tag:action="farm.kind" tag:kind="2"><text id="kind2-t">Fertilise</text></button><button id="kind3" tag:class="tab" on_press="runtime_ui_authored_action" tag:ui_form="farm" tag:action="farm.kind" tag:kind="3"><text id="kind3-t">Water</text></button><button id="kind4" tag:class="tab" on_press="runtime_ui_authored_action" tag:ui_form="farm" tag:action="farm.kind" tag:kind="4"><text id="kind4-t">Work</text></button><button id="kind5" tag:class="tab" on_press="runtime_ui_authored_action" tag:ui_form="farm" tag:action="farm.kind" tag:kind="5"><text id="kind5-t">Cost</text></button></node>
+        <node id="r-date" tag:class="row"><text id="r-date-c" tag:class="cap">When</text><input id="f-date" tag:class="input date" type="text" tag:ui_form="farm" tag:ui_field="date" tag:ui_max_chars="10" tag:ui_tab_index="1"/><button id="today" tag:class="quiet" on_press="runtime_ui_authored_action" tag:ui_form="farm" tag:action="farm.day" tag:ago="0"><text id="today-t">Today</text></button><button id="yesterday" tag:class="quiet" on_press="runtime_ui_authored_action" tag:ui_form="farm" tag:action="farm.day" tag:ago="1"><text id="yesterday-t">Yesterday</text></button></node>
+        <node id="r-plot" tag:class="row"><text id="r-plot-c" tag:class="cap">Block</text><select id="dd-plot" tag:class="drop wide" tag:ui_form="farm" tag:ui_field="plot" tag:ui_source="dd_plot" tag:ui_action="farm.pick" tag:slot="plot" tag:ui_placeholder="Choose a block"></select></node>
+        <node id="r-product" tag:class="row"><text id="r-product-c" tag:class="cap">Product</text><select id="dd-product" tag:class="drop wide" tag:ui_form="farm" tag:ui_field="product" tag:ui_source="dd_product" tag:ui_action="farm.pick" tag:slot="product" tag:ui_placeholder="Choose a product"></select></node>
+        <node id="r-lot" tag:class="row"><text id="r-lot-c" tag:class="cap">Lot</text><select id="dd-lot" tag:class="drop wide" tag:ui_form="farm" tag:ui_field="lot" tag:ui_source="dd_lot" tag:ui_action="farm.pick" tag:slot="lot" tag:ui_placeholder="New lot (named for you)"></select></node>
+        <node id="r-person" tag:class="row"><text id="r-person-c" tag:class="cap">Who</text><select id="dd-person" tag:class="drop wide" tag:ui_form="farm" tag:ui_field="person" tag:ui_source="dd_person" tag:ui_action="farm.pick" tag:slot="person" tag:ui_placeholder="Choose a person"></select></node>
+        <node id="r-machine" tag:class="row"><text id="r-machine-c" tag:class="cap">Machine</text><select id="dd-machine" tag:class="drop wide" tag:ui_form="farm" tag:ui_field="machine" tag:ui_source="dd_machine" tag:ui_action="farm.pick" tag:slot="machine" tag:ui_placeholder="Choose a machine"></select></node>
+        <node id="r-sky" tag:class="row"><text id="r-sky-c" tag:class="cap">Sky</text><select id="dd-sky" tag:class="drop wide" tag:ui_form="farm" tag:ui_field="sky" tag:ui_source="dd_sky" tag:ui_action="farm.pick" tag:slot="sky" tag:ui_placeholder="Choose"></select></node>
+        <node id="r-note" tag:class="row"><text id="q-note" tag:class="cap" tag:ui_form="farm" tag:ui_value="q_note">Note</text><input id="f-note" tag:class="input wide" type="text" tag:ui_form="farm" tag:ui_field="note" tag:ui_max_chars="80" tag:ui_tab_index="2"/></node>
+        <node id="r-amount" tag:class="row"><text id="q-amount" tag:class="cap" tag:ui_form="farm" tag:ui_value="q_amount">Amount</text><input id="f-amount" tag:class="input date" type="text" tag:ui_form="farm" tag:ui_field="amount" tag:ui_max_chars="12" tag:ui_tab_index="3"/><text id="unit" tag:ui_form="farm" tag:ui_value="unit"></text></node>
+        <text id="hint" tag:ui_form="farm" tag:ui_value="hint"></text>
+        <button id="save" tag:class="primary save" on_press="runtime_ui_authored_action" tag:ui_form="farm" tag:action="farm.add"><text id="save-t" tag:ui_form="farm" tag:ui_value="save"></text></button>
+        <text id="message" tag:ui_form="farm" tag:ui_value="message"></text>
+      </node>
+      <node id="history" tag:class="card">
+        <node id="totals"><node id="tile0" tag:class="tile"><text id="tv0" tag:ui_form="farm" tag:ui_value="t_harvest">0</text><text tag:class="small">harvested</text></node><node id="tile1" tag:class="tile"><text id="tv1" tag:ui_form="farm" tag:ui_value="t_spray">0</text><text tag:class="small">sprays</text></node><node id="tile2" tag:class="tile"><text id="tv2" tag:ui_form="farm" tag:ui_value="t_work">0</text><text tag:class="small">worked</text></node><node id="tile3" tag:class="tile"><text id="tv3" tag:ui_form="farm" tag:ui_value="t_cost">0</text><text tag:class="small">spent</text></node></node>
+        <node id="empty-box">
+          <text tag:class="h">Nothing recorded yet.</text>
+          <text tag:class="note">First add your blocks, people and products, or fill in a starter farm.</text>
+          <node tag:class="row"><button id="go-setup" tag:class="quiet" on_press="runtime_ui_authored_action" tag:ui_form="farm" tag:action="farm.open" tag:place="twin/setup"><text id="go-setup-t">Farm setup</text></button><button id="go-store" tag:class="quiet" on_press="runtime_ui_authored_action" tag:ui_form="farm" tag:action="farm.open" tag:place="twin/store"><text id="go-store-t">Warehouse</text></button><button id="example" tag:class="quiet" on_press="runtime_ui_authored_action" tag:ui_form="farm" tag:action="farm.example"><text id="example-t">Fill in a starter farm</text></button></node>
+        </node>
+        <node id="entry-list" tag:class="list"></node>
+        <node tag:class="row"><button id="undo" tag:class="quiet" on_press="runtime_ui_authored_action" tag:ui_form="farm" tag:action="farm.undo"><text id="undo-t">Put back the deleted entry</text></button><button id="unexample" tag:class="quiet" on_press="runtime_ui_authored_action" tag:ui_form="farm" tag:action="farm.unexample"><text id="unexample-t">Clear starter records</text></button></node>
+      </node>
+    </node>
+  </node></node>
+</template>

@@ -1,0 +1,28 @@
+#usda 1.0
+(
+    upAxis = "Y"
+    metersPerUnit = 1.0
+)
+
+# Field wind from the sensor feed (/World/WindFeed, in scene/renke.usda) into the drone and its display.
+over "World"
+{
+    over "Drone"
+    {
+        double inputs:wind_speed.connect = </World/WindFeed.outputs:wind_speed>
+        double inputs:wind_from_deg.connect = </World/WindFeed.outputs:wind_from_deg>
+        double inputs:wind_valid.connect = </World/WindFeed.outputs:push_valid>
+        over "DroneHud"
+        {
+            double inputs:wind_speed.connect = </World/WindFeed.outputs:wind_speed>
+            double inputs:wind_from_deg.connect = </World/WindFeed.outputs:wind_from_deg>
+            double inputs:wind_valid.connect = </World/WindFeed.outputs:valid>
+            double inputs:wind_mode.connect = </World/WindFeed.outputs:mode>
+            double inputs:wind_hhmm.connect = </World/WindFeed.outputs:data_hhmm>
+            double inputs:wind_failed.connect = </World/WindFeed.outputs:fetch_failed>
+            double inputs:wind_synced.connect = </World/WindFeed.outputs:synced_hhmm>
+            double inputs:wind_speed_on.connect = </World/WindFeed.outputs:speed_enabled>
+            double inputs:wind_direction_on.connect = </World/WindFeed.outputs:direction_enabled>
+        }
+    }
+}

@@ -1,0 +1,9 @@
+<template>
+  <property name="key">—</property>
+  <property name="date">—</property>
+  <property name="kind">—</property>
+  <property name="title">—</property>
+  <property name="sub">—</property>
+  <property name="amount">—</property>
+  <node id="row_entry" tag:class="item"><text tag:class="e-date">{date}</text><text tag:class="e-kind">{kind}</text><node tag:class="two"><text tag:class="lead">{title}</text><text tag:class="small">{sub}</text></node><text tag:class="e-amount">{amount}</text><button tag:class="danger" on_press="runtime_ui_authored_action" tag:ui_form="farm" tag:action="farm.delete" tag:item="{key}"><text>Delete</text></button></node>
+</template>

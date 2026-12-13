@@ -1,0 +1,11 @@
+<template>
+  <property name="key">—</property>
+  <property name="name">—</property>
+  <property name="sub">—</property>
+  <property name="info">—</property>
+  <property name="alert">—</property>
+  <property name="color">—</property>
+  <property name="stock">—</property>
+  <property name="fill">—</property>
+  <node id="row_stock" tag:class="item"><node tag:class="two"><text tag:class="lead">{name}</text><text tag:class="small">{sub}</text><text tag:class="small">{info}</text><node tag:class="meter"><node tag:class="level"></node></node></node><text tag:class="s-alert">{alert}</text><text tag:class="s-stock">{stock}</text><button tag:class="danger" on_press="runtime_ui_authored_action" tag:ui_form="farm" tag:action="farm.remove" tag:list="products" tag:item="{key}"><text>Remove</text></button></node>
+</template>

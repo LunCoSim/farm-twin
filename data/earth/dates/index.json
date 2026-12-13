@@ -1,0 +1,748 @@
+{
+  "field_id": "cenej-demo",
+  "field_context_key": "18562bfb6e2eb4fe9da0344f4c3bf3d895324c949fa7b3ac9b8325f34fa7ba83",
+  "base_scene_id": "S2B_34TDR_20260811_0_L2A",
+  "weather": {
+    "source": "Open-Meteo historical weather",
+    "url": "https://archive-api.open-meteo.com/v1/archive",
+    "licence": "CC BY 4.0",
+    "terms": "Free tier is for non-commercial use.",
+    "window_days": 7
+  },
+  "soil_texture": {
+    "source": "ISRIC SoilGrids",
+    "licence": "CC BY 4.0",
+    "depth_cm": [
+      0,
+      5
+    ],
+    "resolution_m": 250,
+    "percent": {
+      "clay": 37.8,
+      "sand": 18.7,
+      "silt": 43.5
+    }
+  },
+  "dates": [
+    {
+      "date": "2026-03-08",
+      "scene_id": "S2A_34TDR_20260308_0_L2A",
+      "acquired_at": "2026-03-08T09:38:18.231000Z",
+      "stac_item": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_34TDR_20260308_0_L2A",
+      "attribution": "Contains modified Copernicus Sentinel data (2026)",
+      "valid_field_fraction": 1.0,
+      "ndvi": {
+        "bands": [
+          "B08",
+          "B04"
+        ],
+        "formula": "(B08-B04)/(B08+B04)",
+        "masked_scl_classes": [
+          0,
+          1,
+          3,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "color_stops": [
+          -1,
+          0,
+          0.2,
+          0.4,
+          0.65,
+          0.85,
+          1
+        ],
+        "colors_rgb": [
+          [
+            79,
+            87,
+            101
+          ],
+          [
+            145,
+            88,
+            58
+          ],
+          [
+            212,
+            159,
+            76
+          ],
+          [
+            210,
+            196,
+            92
+          ],
+          [
+            125,
+            164,
+            85
+          ],
+          [
+            60,
+            122,
+            73
+          ],
+          [
+            25,
+            78,
+            59
+          ]
+        ],
+        "field_min": 0.1872,
+        "field_max": 0.6928,
+        "probe_pixel": 0.6437,
+        "field_median": 0.5183
+      },
+      "weather": {
+        "rain_7d_mm": 0.1,
+        "et0_7d_mm": 14.7,
+        "tmax_c": 18.0
+      }
+    },
+    {
+      "date": "2026-04-18",
+      "scene_id": "S2C_34TDR_20260418_0_L2A",
+      "acquired_at": "2026-04-18T09:47:54.604000Z",
+      "stac_item": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_34TDR_20260418_0_L2A",
+      "attribution": "Contains modified Copernicus Sentinel data (2026)",
+      "valid_field_fraction": 1.0,
+      "ndvi": {
+        "bands": [
+          "B08",
+          "B04"
+        ],
+        "formula": "(B08-B04)/(B08+B04)",
+        "masked_scl_classes": [
+          0,
+          1,
+          3,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "color_stops": [
+          -1,
+          0,
+          0.2,
+          0.4,
+          0.65,
+          0.85,
+          1
+        ],
+        "colors_rgb": [
+          [
+            79,
+            87,
+            101
+          ],
+          [
+            145,
+            88,
+            58
+          ],
+          [
+            212,
+            159,
+            76
+          ],
+          [
+            210,
+            196,
+            92
+          ],
+          [
+            125,
+            164,
+            85
+          ],
+          [
+            60,
+            122,
+            73
+          ],
+          [
+            25,
+            78,
+            59
+          ]
+        ],
+        "field_min": 0.2207,
+        "field_max": 0.9212,
+        "probe_pixel": 0.9042,
+        "field_median": 0.7811
+      },
+      "weather": {
+        "rain_7d_mm": 0.1,
+        "et0_7d_mm": 26.0,
+        "tmax_c": 20.1
+      }
+    },
+    {
+      "date": "2026-05-03",
+      "scene_id": "S2B_34TDR_20260503_0_L2A",
+      "acquired_at": "2026-05-03T09:47:52.047000Z",
+      "stac_item": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_34TDR_20260503_0_L2A",
+      "attribution": "Contains modified Copernicus Sentinel data (2026)",
+      "valid_field_fraction": 1.0,
+      "ndvi": {
+        "bands": [
+          "B08",
+          "B04"
+        ],
+        "formula": "(B08-B04)/(B08+B04)",
+        "masked_scl_classes": [
+          0,
+          1,
+          3,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "color_stops": [
+          -1,
+          0,
+          0.2,
+          0.4,
+          0.65,
+          0.85,
+          1
+        ],
+        "colors_rgb": [
+          [
+            79,
+            87,
+            101
+          ],
+          [
+            145,
+            88,
+            58
+          ],
+          [
+            212,
+            159,
+            76
+          ],
+          [
+            210,
+            196,
+            92
+          ],
+          [
+            125,
+            164,
+            85
+          ],
+          [
+            60,
+            122,
+            73
+          ],
+          [
+            25,
+            78,
+            59
+          ]
+        ],
+        "field_min": 0.2112,
+        "field_max": 0.9377,
+        "probe_pixel": 0.9249,
+        "field_median": 0.8095
+      },
+      "weather": {
+        "rain_7d_mm": 0.7,
+        "et0_7d_mm": 27.9,
+        "tmax_c": 20.2
+      }
+    },
+    {
+      "date": "2026-06-29",
+      "scene_id": "S2A_34TDR_20260629_1_L2A",
+      "acquired_at": "2026-06-29T09:48:11.556000Z",
+      "stac_item": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_34TDR_20260629_1_L2A",
+      "attribution": "Contains modified Copernicus Sentinel data (2026)",
+      "valid_field_fraction": 1.0,
+      "ndvi": {
+        "bands": [
+          "B08",
+          "B04"
+        ],
+        "formula": "(B08-B04)/(B08+B04)",
+        "masked_scl_classes": [
+          0,
+          1,
+          3,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "color_stops": [
+          -1,
+          0,
+          0.2,
+          0.4,
+          0.65,
+          0.85,
+          1
+        ],
+        "colors_rgb": [
+          [
+            79,
+            87,
+            101
+          ],
+          [
+            145,
+            88,
+            58
+          ],
+          [
+            212,
+            159,
+            76
+          ],
+          [
+            210,
+            196,
+            92
+          ],
+          [
+            125,
+            164,
+            85
+          ],
+          [
+            60,
+            122,
+            73
+          ],
+          [
+            25,
+            78,
+            59
+          ]
+        ],
+        "field_min": 0.2511,
+        "field_max": 0.8248,
+        "probe_pixel": 0.2701,
+        "field_median": 0.3581
+      },
+      "weather": {
+        "rain_7d_mm": 2.5,
+        "et0_7d_mm": 42.3,
+        "tmax_c": 37.3
+      }
+    },
+    {
+      "date": "2026-07-29",
+      "scene_id": "S2A_34TCR_20260729_0_L2A",
+      "acquired_at": "2026-07-29T09:48:17.309000Z",
+      "stac_item": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_34TCR_20260729_0_L2A",
+      "attribution": "Contains modified Copernicus Sentinel data (2026)",
+      "valid_field_fraction": 1.0,
+      "ndvi": {
+        "bands": [
+          "B08",
+          "B04"
+        ],
+        "formula": "(B08-B04)/(B08+B04)",
+        "masked_scl_classes": [
+          0,
+          1,
+          3,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "color_stops": [
+          -1,
+          0,
+          0.2,
+          0.4,
+          0.65,
+          0.85,
+          1
+        ],
+        "colors_rgb": [
+          [
+            79,
+            87,
+            101
+          ],
+          [
+            145,
+            88,
+            58
+          ],
+          [
+            212,
+            159,
+            76
+          ],
+          [
+            210,
+            196,
+            92
+          ],
+          [
+            125,
+            164,
+            85
+          ],
+          [
+            60,
+            122,
+            73
+          ],
+          [
+            25,
+            78,
+            59
+          ]
+        ],
+        "field_min": 0.2495,
+        "field_max": 0.8173,
+        "probe_pixel": 0.2833,
+        "field_median": 0.3903
+      },
+      "weather": {
+        "rain_7d_mm": 2.7,
+        "et0_7d_mm": 40.8,
+        "tmax_c": 32.2
+      }
+    },
+    {
+      "date": "2026-08-11",
+      "scene_id": "S2B_34TDR_20260811_0_L2A",
+      "acquired_at": "2026-08-11T09:47:53.644000Z",
+      "stac_item": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_34TDR_20260811_0_L2A",
+      "attribution": "Contains modified Copernicus Sentinel data (2026)",
+      "valid_field_fraction": 1.0,
+      "ndvi": {
+        "bands": [
+          "B08",
+          "B04"
+        ],
+        "formula": "(B08-B04)/(B08+B04)",
+        "masked_scl_classes": [
+          0,
+          1,
+          3,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "color_stops": [
+          -1,
+          0,
+          0.2,
+          0.4,
+          0.65,
+          0.85,
+          1
+        ],
+        "colors_rgb": [
+          [
+            79,
+            87,
+            101
+          ],
+          [
+            145,
+            88,
+            58
+          ],
+          [
+            212,
+            159,
+            76
+          ],
+          [
+            210,
+            196,
+            92
+          ],
+          [
+            125,
+            164,
+            85
+          ],
+          [
+            60,
+            122,
+            73
+          ],
+          [
+            25,
+            78,
+            59
+          ]
+        ],
+        "field_min": 0.2052,
+        "field_max": 0.5419,
+        "probe_pixel": 0.2395,
+        "field_median": 0.2631
+      },
+      "weather": {
+        "rain_7d_mm": 2.0,
+        "et0_7d_mm": 43.1,
+        "tmax_c": 37.1
+      }
+    },
+    {
+      "date": "2026-09-05",
+      "scene_id": "S2C_34TDR_20260905_0_L2A",
+      "acquired_at": "2026-09-05T09:47:52.833000Z",
+      "stac_item": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_34TDR_20260905_0_L2A",
+      "attribution": "Contains modified Copernicus Sentinel data (2026)",
+      "valid_field_fraction": 1.0,
+      "ndvi": {
+        "bands": [
+          "B08",
+          "B04"
+        ],
+        "formula": "(B08-B04)/(B08+B04)",
+        "masked_scl_classes": [
+          0,
+          1,
+          3,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "color_stops": [
+          -1,
+          0,
+          0.2,
+          0.4,
+          0.65,
+          0.85,
+          1
+        ],
+        "colors_rgb": [
+          [
+            79,
+            87,
+            101
+          ],
+          [
+            145,
+            88,
+            58
+          ],
+          [
+            212,
+            159,
+            76
+          ],
+          [
+            210,
+            196,
+            92
+          ],
+          [
+            125,
+            164,
+            85
+          ],
+          [
+            60,
+            122,
+            73
+          ],
+          [
+            25,
+            78,
+            59
+          ]
+        ],
+        "field_min": 0.1462,
+        "field_max": 0.3091,
+        "probe_pixel": 0.2189,
+        "field_median": 0.2076
+      },
+      "weather": {
+        "rain_7d_mm": 0.8,
+        "et0_7d_mm": 36.2,
+        "tmax_c": 35.1
+      }
+    },
+    {
+      "date": "2026-10-04",
+      "scene_id": "S2A_34TDR_20261004_0_L2A",
+      "acquired_at": "2026-10-04T09:38:11.702000Z",
+      "stac_item": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_34TDR_20261004_0_L2A",
+      "attribution": "Contains modified Copernicus Sentinel data (2026)",
+      "valid_field_fraction": 1.0,
+      "ndvi": {
+        "bands": [
+          "B08",
+          "B04"
+        ],
+        "formula": "(B08-B04)/(B08+B04)",
+        "masked_scl_classes": [
+          0,
+          1,
+          3,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "color_stops": [
+          -1,
+          0,
+          0.2,
+          0.4,
+          0.65,
+          0.85,
+          1
+        ],
+        "colors_rgb": [
+          [
+            79,
+            87,
+            101
+          ],
+          [
+            145,
+            88,
+            58
+          ],
+          [
+            212,
+            159,
+            76
+          ],
+          [
+            210,
+            196,
+            92
+          ],
+          [
+            125,
+            164,
+            85
+          ],
+          [
+            60,
+            122,
+            73
+          ],
+          [
+            25,
+            78,
+            59
+          ]
+        ],
+        "field_min": 0.1586,
+        "field_max": 0.3628,
+        "probe_pixel": 0.2159,
+        "field_median": 0.1942
+      },
+      "weather": {
+        "rain_7d_mm": 0.0,
+        "et0_7d_mm": 22.9,
+        "tmax_c": 24.4
+      }
+    },
+    {
+      "date": "2026-11-14",
+      "scene_id": "S2C_34TCR_20261114_0_L2A",
+      "acquired_at": "2026-11-14T09:47:57.251000Z",
+      "stac_item": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_34TCR_20261114_0_L2A",
+      "attribution": "Contains modified Copernicus Sentinel data (2026)",
+      "valid_field_fraction": 1.0,
+      "ndvi": {
+        "bands": [
+          "B08",
+          "B04"
+        ],
+        "formula": "(B08-B04)/(B08+B04)",
+        "masked_scl_classes": [
+          0,
+          1,
+          3,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "color_stops": [
+          -1,
+          0,
+          0.2,
+          0.4,
+          0.65,
+          0.85,
+          1
+        ],
+        "colors_rgb": [
+          [
+            79,
+            87,
+            101
+          ],
+          [
+            145,
+            88,
+            58
+          ],
+          [
+            212,
+            159,
+            76
+          ],
+          [
+            210,
+            196,
+            92
+          ],
+          [
+            125,
+            164,
+            85
+          ],
+          [
+            60,
+            122,
+            73
+          ],
+          [
+            25,
+            78,
+            59
+          ]
+        ],
+        "field_min": 0.1607,
+        "field_max": 0.5569,
+        "probe_pixel": 0.2047,
+        "field_median": 0.2188
+      },
+      "weather": {
+        "rain_7d_mm": 42.5,
+        "et0_7d_mm": 5.7,
+        "tmax_c": 10.0
+      }
+    }
+  ]
+}

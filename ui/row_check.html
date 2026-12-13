@@ -1,0 +1,10 @@
+<template>
+  <property name="key">—</property>
+  <property name="title">—</property>
+  <property name="note">—</property>
+  <property name="badge">—</property>
+  <property name="pill">—</property>
+  <property name="place">—</property>
+  <property name="button">—</property>
+  <node id="row_check" tag:class="item"><node tag:class="pill"><text>{badge}</text></node><node tag:class="two"><text tag:class="lead">{title}</text><text tag:class="small">{note}</text></node><button tag:class="quiet" on_press="runtime_ui_authored_action" tag:ui_form="farm" tag:action="farm.open" tag:place="{place}"><text>{button}</text></button></node>
+</template>

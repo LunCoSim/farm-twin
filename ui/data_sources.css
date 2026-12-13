@@ -1,0 +1,39 @@
+@import "lunco://ui/runtime_fonts.css";
+@import url("app.css");
+
+#data-board { display: flex; flex-direction: column; flex-grow: 1; min-width: 0px; height: 100%; box-sizing: border-box;
+  row-gap: 14px; padding: 52px 28px 28px; background-color: #f3f5f8; font-family: "LunCo UI"; overflow: hidden; }
+#data-board text { color: #1f232e; font-family: "LunCo UI"; font-size: 32px; }
+#data-head { display: flex; align-items: center; height: 76px; flex-shrink: 0; }
+#data-board #data-title { font-family: "UI Bold"; font-size: 58px; }
+#table { display: flex; flex-direction: column; flex-grow: 1; min-height: 0px; box-sizing: border-box; padding: 0px;
+  background-color: #ffffff; border-width: 1px; border-color: #d9dde4; border-radius: 18px; overflow: hidden; }
+#r-h, .tr { display: flex; align-items: center; column-gap: 24px; width: 100%; box-sizing: border-box; padding: 0px 32px; flex-shrink: 0; }
+#r-h { height: 84px; background-color: #eef0f4; }
+.tr { flex-grow: 1; flex-shrink: 1; flex-basis: 0px; min-height: 0px; }
+.line { width: 100%; height: 1px; flex-shrink: 0; background-color: #e3e6ec; }
+#data-board #h-src, #data-board #h-what, #data-board #h-from, #data-board #h-when, #data-board #h-disk, #data-board #h-now, #data-board #h-got { color: #5b6170; font-family: "UI Bold"; font-size: 28px; }
+#h-src, .name { width: 20%; flex-shrink: 0; }
+#h-what, .what { flex-grow: 1; flex-basis: 0px; min-width: 0px; }
+#h-from, .from { width: 18%; flex-shrink: 0; }
+.from { display: flex; align-items: center; column-gap: 16px; }
+#h-when, .when { width: 9%; flex-shrink: 0; }
+#h-now, .now { width: 12%; flex-shrink: 0; }
+#h-got, .got { width: 9%; flex-shrink: 0; }
+#h-disk, .disk { width: 7%; flex-shrink: 0; }
+.now { display: flex; }
+#data-board .name { font-family: "UI Bold"; font-size: 36px; }
+#data-board .what, #data-board .cell, #data-board .when, #data-board .disk, #data-board .got { color: #454b59; }
+#data-board #r10-open { display: flex; align-items: center; justify-content: center; width: 160px; height: 50px; flex-shrink: 0; background-color: #eaf2fc; border-width: 0px; border-radius: 25px; }
+#data-board #r10-open-t { color: #2f7fd8; font-family: "UI SemiBold"; font-size: 23px; }
+#data-board #r0-now { color: var(--ui-c0); font-family: "UI Bold"; }
+#data-board #r1-now { color: var(--ui-c1); font-family: "UI Bold"; }
+#data-board #r2-now { color: var(--ui-c2); font-family: "UI Bold"; }
+#data-board #r3-now { color: var(--ui-c3); font-family: "UI Bold"; }
+#data-board #r4-now { color: var(--ui-c4); font-family: "UI Bold"; }
+#data-board #r6-now { color: var(--ui-c6); font-family: "UI Bold"; }
+#data-board #r8-now { color: var(--ui-c8); font-family: "UI Bold"; }
+#data-board #r10-now { color: var(--ui-c10); font-family: "UI Bold"; }
+/* Not connected yet: named so people know what can be added. */
+#data-board #r11-now, #data-board #r14-now { color: #8a909c; font-family: "UI Bold"; }
+#data-board #r12-now, #data-board #r13-now { color: #2f7fd8; font-family: "UI Bold"; }

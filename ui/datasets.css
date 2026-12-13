@@ -1,0 +1,77 @@
+@import "lunco://ui/runtime_fonts.css";
+@import url("app.css");
+#season { flex-grow: 1; row-gap: 14px; }
+.chartrow { display: flex; column-gap: 10px; }
+#maprow { flex-shrink: 0; height: 170px; }
+#chart { flex-grow: 1; min-height: 0px; }
+.rowcap { display: flex; flex-direction: column; justify-content: center; width: 232px; flex-shrink: 0; row-gap: 2px; }
+.capname { font-size: 20px; font-family: "UI SemiBold"; }
+.capsub { font-size: 17px; color: #717684; }
+.capsrc { font-size: 15px; color: #2f7fd8; }
+.mapcell { display: flex; flex-direction: column; row-gap: 4px; flex-grow: 1; flex-basis: 0px; min-width: 0px; justify-content: center; align-items: center; }
+.map { width: 156px; height: 170px; flex-shrink: 0; }
+.mapday { font-size: 17px; font-weight: 700; color: #2b2e38; flex-shrink: 0; }
+.caps { display: flex; flex-direction: column; width: 232px; flex-shrink: 0; }
+#cap1 { flex-grow: 2; flex-basis: 0px; }
+#cap2, #cap3, #cap4 { flex-grow: 1; flex-basis: 0px; }
+#cols { display: flex; flex-grow: 1; column-gap: 10px; min-width: 0px; }
+.datecol { display: flex; flex-direction: column; flex-grow: 1; flex-basis: 0px; min-width: 0px; align-items: center; row-gap: 3px; }
+.val { font-size: 20px; font-family: "UI SemiBold"; flex-shrink: 0; }
+.day { font-size: 17px; color: #525766; flex-shrink: 0; margin: 0px 0px 0px 0px; }
+/* Each chart is its own block: value on top, date underneath, clear space before the next. */
+.val.next { margin-top: 30px; }
+.bar { display: flex; flex-direction: column; justify-content: flex-end; flex-grow: 1; flex-basis: 0px; min-height: 0px; width: 100%; box-sizing: border-box; border-bottom-width: 1px; border-color: #d3d7df; align-items: center; }
+.bar.ndvi { flex-grow: 2; }
+.fillbar { width: 56px; border-radius: 6px 6px 0px 0px; }
+.fillbar.g { height: var(--ui-green); background-color: var(--ui-color); }
+.fillbar.t { height: var(--ui-hot); background-color: #e0703f; }
+.fillbar.e { height: var(--ui-dry); background-color: #c9a227; }
+.fillbar.r { height: var(--ui-wet); background-color: #3b82c4; }
+#soil { flex-shrink: 0; }
+#soilbar { display: flex; height: 40px; column-gap: 3px; flex-shrink: 0; }
+.seg { display: flex; align-items: center; justify-content: center; border-radius: 8px; flex-basis: 0px; }
+#s-clay { flex-grow: 37.8; background-color: #9b5f3f; }
+#s-silt { flex-grow: 43.5; background-color: #b08d57; }
+#s-sand { flex-grow: 18.7; background-color: #d4b36a; }
+.segtext { font-size: 18px; font-family: "UI SemiBold"; color: #ffffff; }
+#img0 { background-image: url("ndvi/2026-03-08.png"); }
+#img1 { background-image: url("ndvi/2026-04-18.png"); }
+#img2 { background-image: url("ndvi/2026-05-03.png"); }
+#img3 { background-image: url("ndvi/2026-06-29.png"); }
+#img4 { background-image: url("ndvi/2026-07-29.png"); }
+#img5 { background-image: url("ndvi/2026-08-11.png"); }
+#img6 { background-image: url("ndvi/2026-09-05.png"); }
+#img7 { background-image: url("ndvi/2026-10-04.png"); }
+#img8 { background-image: url("ndvi/2026-11-14.png"); }
+@media (max-width: 2300px) {
+  #season { row-gap: 8px; }
+  #maprow { height: 112px; }
+  .map { width: 103px; height: 112px; }
+  .mapday { font-size: 13px; }
+  .rowcap, .caps { width: 170px; }
+  .capname { font-size: 16px; }
+  .capsub { font-size: 13px; }
+  .capsrc { font-size: 12px; }
+  .val { font-size: 15px; }
+  .day { font-size: 13px; }
+  .val.next { margin-top: 14px; }
+  .fillbar { width: 40px; }
+  #soilbar { height: 30px; }
+  .segtext { font-size: 14px; }
+}
+@media (max-width: 1500px) {
+  #season { row-gap: 4px; }
+  #maprow { height: 72px; }
+  .map { width: 66px; height: 72px; }
+  .mapday { font-size: 10px; }
+  .rowcap, .caps { width: 118px; }
+  .capname { font-size: 12px; }
+  .capsub { font-size: 10px; }
+  .capsrc { font-size: 9px; }
+  .val { font-size: 11px; }
+  .day { font-size: 10px; }
+  .val.next { margin-top: 6px; }
+  .fillbar { width: 26px; }
+  #soilbar { height: 22px; }
+  .segtext { font-size: 11px; }
+}

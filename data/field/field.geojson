@@ -1,0 +1,91 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "field_id": "cenej-demo",
+        "source": "Field footprint from OpenStreetMap (ODbL): the field track on the west, the track on the south and the village gardens on the north; the east edge is traced where Sentinel-2 shows the bare soil ending. Irrigation layout and probe placement are illustrative; no grower records are included."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              19.8174922,
+              45.3683517
+            ],
+            [
+              19.8174062,
+              45.3677209
+            ],
+            [
+              19.8172592,
+              45.3677282
+            ],
+            [
+              19.8171837,
+              45.3673239
+            ],
+            [
+              19.81679137,
+              45.36734683
+            ],
+            [
+              19.81643665,
+              45.36533075
+            ],
+            [
+              19.81819479,
+              45.36530851
+            ],
+            [
+              19.81850767,
+              45.36833425
+            ],
+            [
+              19.8174922,
+              45.3683517
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "probe_id": "probe-1",
+        "placement": "illustrative",
+        "calibration": {
+          "dry_raw": 800,
+          "wet_raw": 300
+        }
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          19.81788236,
+          45.36680523
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "probe_id": "probe-2",
+        "placement": "illustrative",
+        "calibration": {
+          "dry_raw": 820,
+          "wet_raw": 320
+        }
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          19.818141262862564,
+          45.36816936899476
+        ]
+      }
+    }
+  ]
+}

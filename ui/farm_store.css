@@ -1,0 +1,23 @@
+@import url("lunco://ui/runtime_fonts.css");
+@import url("app.css");
+.level { width: var(--ui-fill); background-color: var(--ui-color); }
+#left { display: flex; flex-direction: column; flex-grow: 1; flex-shrink: 1; min-width: 0px; min-height: 0px; row-gap: 18px; }
+#right { display: flex; flex-direction: column; width: 702px; flex-shrink: 0; min-height: 0px; row-gap: 18px; overflow-y: scroll; }
+#c-stock { flex-grow: 2; flex-basis: 0px; }
+#c-check { flex-grow: 3; flex-basis: 0px; }
+#c-receive, #c-product { flex-shrink: 0; }
+.s-alert { width: 260px; font-size: 17px; color: var(--ui-color); }
+.s-stock { width: 156px; font-size: 23px; font-family: "UI Bold"; color: var(--ui-color); }
+#message { font-size: 20px; color: #c27c0e; }
+@media (max-width: 2300px) {
+  #right { width: 500px; row-gap: 12px; }
+  #left { row-gap: 12px; }
+  .s-alert { width: 180px; font-size: 14px; }
+  .s-stock { width: 110px; font-size: 18px; }
+}
+@media (max-width: 1500px) {
+  #right { width: 340px; row-gap: 8px; }
+  #left { row-gap: 8px; }
+  .s-alert { width: 110px; font-size: 11px; }
+  .s-stock { width: 78px; font-size: 13px; }
+}

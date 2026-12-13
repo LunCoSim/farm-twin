@@ -1,0 +1,43 @@
+@import url("lunco://ui/runtime_fonts.css");
+@import url("app.css");
+#progress { display: flex; align-items: center; column-gap: 18px; flex-shrink: 0; }
+#ready { font-size: 23px; font-family: "UI SemiBold"; color: #1a9d5c; }
+#track { display: flex; flex-grow: 1; height: 13px; background-color: #e6e8ed; border-radius: 5px; }
+#fill { display: flex; width: var(--ui-bar); height: 13px; background-color: #1a9d5c; border-radius: 5px; }
+#c-docs, #c-checks { flex-grow: 1; flex-basis: 0px; min-width: 0px; }
+#c-docs { overflow-y: scroll; }
+.ref { width: 338px; }
+#doc0, #doc1, #doc2, #doc3, #doc4 { min-height: 94px; }
+#message { font-size: 20px; color: #c27c0e; }
+#badge0 { background-color: var(--ui-badge0); }
+#todo0 { display: var(--ui-todo0); }
+#done0 { display: var(--ui-done0); }
+#ref0 { font-size: 20px; color: #1a9d5c; }
+#badge1 { background-color: var(--ui-badge1); }
+#todo1 { display: var(--ui-todo1); }
+#done1 { display: var(--ui-done1); }
+#ref1 { font-size: 20px; color: #1a9d5c; }
+#badge2 { background-color: var(--ui-badge2); }
+#todo2 { display: var(--ui-todo2); }
+#done2 { display: var(--ui-done2); }
+#ref2 { font-size: 20px; color: #1a9d5c; }
+#badge3 { background-color: var(--ui-badge3); }
+#todo3 { display: var(--ui-todo3); }
+#done3 { display: var(--ui-done3); }
+#ref3 { font-size: 20px; color: #1a9d5c; }
+#badge4 { background-color: var(--ui-badge4); }
+#todo4 { display: var(--ui-todo4); }
+#done4 { display: var(--ui-done4); }
+#ref4 { font-size: 20px; color: #1a9d5c; }
+@media (max-width: 2300px) {
+  #ready { font-size: 18px; }
+  .ref { width: 230px; }
+  #doc0, #doc1, #doc2, #doc3, #doc4 { min-height: 68px; }
+  #ref0, #ref1, #ref2, #ref3, #ref4 { font-size: 16px; }
+}
+@media (max-width: 1500px) {
+  #ready { font-size: 14px; }
+  .ref { width: 140px; }
+  #doc0, #doc1, #doc2, #doc3, #doc4 { min-height: 50px; }
+  #ref0, #ref1, #ref2, #ref3, #ref4 { font-size: 12px; }
+}

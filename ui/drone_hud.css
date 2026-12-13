@@ -1,0 +1,32 @@
+@import "lunco://ui/runtime_fonts.css";
+
+#dh-card { display: flex; flex-direction: column; width: 100%; height: 100%; box-sizing: border-box; padding: 14px 16px; row-gap: 8px;
+  background-color: #ffffff; border-width: 1px; border-color: #d3d7df; border-radius: 14px; font-family: "LunCo UI"; }
+#dh-card text { color: #2b2e38; font-family: "LunCo UI"; font-size: 18px; -bevy-line-break: no-wrap; }
+#dh-head, #dh-batt { display: flex; align-items: center; column-gap: 6px; }
+#dh-space, #dh-space2 { flex-grow: 1; }
+#dh-card #dh-title { font-size: 22px; font-weight: 700; }
+#dh-card #dh-mode { color: var(--ui-tone); font-weight: 700; }
+#dh-card #dh-big { font-size: 48px; font-weight: 700; }
+#dh-card #dh-unit { color: #717684; font-size: 16px; }
+#dh-track { width: 100%; height: 9px; border-radius: 5px; background-color: #e8eaef; }
+#dh-bar { width: var(--ui-bar-width); height: 9px; border-radius: 5px; background-color: var(--ui-tone); }
+#dh-card #dh-warn { color: var(--ui-tone); font-weight: 700; font-size: 15px; }
+#dh-row1, #dh-row2, #dh-row3, #dh-row4 { display: flex; width: 100%; column-gap: 6px; flex-grow: 1; }
+#dh-volts, #dh-amps, #dh-power, #dh-left, #dh-fl, #dh-fr, #dh-rl, #dh-rr, #dh-alt, #dh-spd, #dh-hdg, #dh-home, #dh-wind, #dh-air, #dh-push, #dh-extra { display: flex; flex-direction: column; flex-grow: 1; flex-basis: 0px; justify-content: center; padding: 4px 9px; border-radius: 7px; background-color: #f1f3f6; }
+#dh-wind { flex-grow: 1.5; }
+#dh-card #dh-volts-k, #dh-card #dh-amps-k, #dh-card #dh-power-k, #dh-card #dh-left-k, #dh-card #dh-fl-k, #dh-card #dh-fr-k, #dh-card #dh-rl-k, #dh-card #dh-rr-k, #dh-card #dh-alt-k, #dh-card #dh-spd-k, #dh-card #dh-hdg-k, #dh-card #dh-home-k, #dh-card #dh-wind-k, #dh-card #dh-air-k, #dh-card #dh-push-k, #dh-card #dh-extra-k { color: #717684; font-size: 13px; }
+#dh-card #dh-volts-v, #dh-card #dh-amps-v, #dh-card #dh-power-v, #dh-card #dh-left-v, #dh-card #dh-fl-v, #dh-card #dh-fr-v, #dh-card #dh-rl-v, #dh-card #dh-rr-v, #dh-card #dh-alt-v, #dh-card #dh-spd-v, #dh-card #dh-hdg-v, #dh-card #dh-home-v, #dh-card #dh-wind-v, #dh-card #dh-air-v, #dh-card #dh-push-v, #dh-card #dh-extra-v { font-size: 20px; font-weight: 700; }
+#dh-hold { display: flex; justify-content: center; align-items: center; width: 100%; height: 44px; flex-shrink: 0; border-radius: 10px;
+  background-color: var(--ui-hold-bg); border-width: 1px; border-color: #c9ced8; }
+#dh-hold:hover { border-color: #2b2e38; }
+#dh-card #dh-hold-v { font-weight: 700; }
+#dh-card #dh-source, #dh-card #dh-keys { color: #717684; font-size: 13px; }
+#dh-cam { display: flex; justify-content: center; align-items: center; width: 100%; height: 44px; flex-shrink: 0; border-radius: 10px;
+  background-color: #bfdbe4; border-width: 1px; border-color: #c9ced8; }
+#dh-cam:hover { border-color: #2b2e38; }
+#dh-card #dh-cam-v { font-size: 16px; font-weight: 700; }
+#dh-card #dh-sec1, #dh-card #dh-sec2, #dh-card #dh-sec3, #dh-card #dh-sec4 { color: #8b91a0; font-size: 12px; font-weight: 700; margin-top: 2px; }
+#dh-card #dh-sec4 { color: #0f9d92; }
+#dh-wind, #dh-air, #dh-push, #dh-extra { background-color: #e6f4f7; border-width: 1px; border-color: #d5efef; }
+#dh-card #dh-wind-v, #dh-card #dh-push-v { color: #0b7f77; }

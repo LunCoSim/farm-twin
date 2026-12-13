@@ -1,0 +1,58 @@
+<template>
+  <property name="s0">–</property>
+  <property name="c0">#717684</property>
+  <property name="s1">–</property>
+  <property name="c1">#717684</property>
+  <property name="s2">–</property>
+  <property name="c2">#717684</property>
+  <property name="s3">–</property>
+  <property name="c3">#717684</property>
+  <property name="s4">–</property>
+  <property name="c4">#717684</property>
+  <property name="s5">–</property>
+  <property name="c5">#717684</property>
+  <property name="s6">–</property>
+  <property name="c6">#717684</property>
+  <property name="s7">–</property>
+  <property name="c7">#717684</property>
+  <property name="s8">–</property>
+  <property name="c8">#717684</property>
+  <property name="s9">–</property>
+  <property name="c9">#717684</property>
+  <property name="s10">–</property>
+  <property name="c10">#717684</property>
+  <property name="u0">–</property>
+  <property name="u1">–</property>
+  <property name="u2">–</property>
+  <property name="u3">–</property>
+  <node id="shell" tag:class="app"><node id="side" tag:class="side"><node id="brand" tag:class="brand"><node id="mark" tag:class="mark"></node><text id="brand-t" tag:class="brandname">Soil King</text></node><button id="nav0" tag:class="nav" on_press="runtime_ui_authored_action" tag:ui_form="farm" tag:action="farm.open" tag:place="twin/overview"><text id="nav0-t">Overview</text></button><button id="nav1" tag:class="nav" on_press="runtime_ui_authored_action" tag:ui_form="farm" tag:action="farm.open" tag:place="twin/log"><text id="nav1-t">Farm log</text></button><button id="nav2" tag:class="nav" on_press="runtime_ui_authored_action" tag:ui_form="farm" tag:action="farm.open" tag:place="twin/store"><text id="nav2-t">Warehouse</text></button><button id="nav3" tag:class="nav" on_press="runtime_ui_authored_action" tag:ui_form="farm" tag:action="farm.open" tag:place="twin/setup"><text id="nav3-t">Farm setup</text></button><button id="nav4" tag:class="nav" on_press="runtime_ui_authored_action" tag:ui_form="farm" tag:action="farm.open" tag:place="twin/audit"><text id="nav4-t">Audit</text></button><text id="nav-group" tag:class="navgroup">LIVE FARM</text><button id="nav5" tag:class="nav" on_press="runtime_ui_authored_action" tag:ui_form="farm" tag:action="farm.open" tag:place="twin/sensors"><text id="nav5-t">Sensors</text></button><button id="nav7" tag:class="nav" on_press="runtime_ui_authored_action" tag:ui_form="farm" tag:action="farm.open" tag:place="twin/datasets"><text id="nav7-t">Field data</text></button><button id="nav6" tag:class="nav active" on_press="runtime_ui_authored_action" tag:ui_form="farm" tag:action="farm.open" tag:place="twin/data"><text id="nav6-t">Data sources</text></button></node><node id="data-board">
+    <node id="data-head"><text id="data-title">Where the data comes from</text></node>
+    <node id="table">
+      <node id="r-h"><text id="h-src">Source</text><text id="h-what">What it tells you</text><text id="h-from">Comes from</text><text id="h-when">Realtime</text><text id="h-disk">On disk</text><text id="h-got" tag:class="got">Fetched</text><text id="h-now">Right now</text></node>
+      <node id="line0" tag:class="line"></node>
+      <node id="r0" tag:class="tr"><text id="r0-src" tag:class="name">Soil probe</text><text id="r0-what" tag:class="what">Water, temperature and salts</text><node id="r0-from" tag:class="from"><text id="r0-how" tag:class="cell">USB sensor</text></node><text id="r0-when" tag:class="when">All the time</text><text id="r0-disk" tag:class="disk">–</text><text id="r0-got" tag:class="got">{u0}</text><node id="r0-state" tag:class="now"><text id="r0-now">{s0}</text></node></node>
+      <node id="line1" tag:class="line"></node>
+      <node id="r1" tag:class="tr"><text id="r1-src" tag:class="name">Wind sensor</text><text id="r1-what" tag:class="what">How hard the wind blows</text><node id="r1-from" tag:class="from"><text id="r1-how" tag:class="cell">USB sensor</text></node><text id="r1-when" tag:class="when">All the time</text><text id="r1-disk" tag:class="disk">–</text><text id="r1-got" tag:class="got">{u1}</text><node id="r1-state" tag:class="now"><text id="r1-now">{s1}</text></node></node>
+      <node id="line2" tag:class="line"></node>
+      <node id="r2" tag:class="tr"><text id="r2-src" tag:class="name">Rain and light gauge</text><text id="r2-what" tag:class="what">Rain and daylight</text><node id="r2-from" tag:class="from"><text id="r2-how" tag:class="cell">USB sensor</text></node><text id="r2-when" tag:class="when">All the time</text><text id="r2-disk" tag:class="disk">–</text><text id="r2-got" tag:class="got">{u2}</text><node id="r2-state" tag:class="now"><text id="r2-now">{s2}</text></node></node>
+      <node id="line3" tag:class="line"></node>
+      <node id="r3" tag:class="tr"><text id="r3-src" tag:class="name">Weather</text><text id="r3-what" tag:class="what">Sun, wind and rain</text><node id="r3-from" tag:class="from"><text id="r3-how" tag:class="cell">Open-Meteo</text></node><text id="r3-when" tag:class="when">Every 10 min</text><text id="r3-disk" tag:class="disk">–</text><text id="r3-got" tag:class="got">{u3}</text><node id="r3-state" tag:class="now"><text id="r3-now">{s3}</text></node></node>
+      <node id="line4" tag:class="line"></node>
+      <node id="r4" tag:class="tr"><text id="r4-src" tag:class="name">Satellite</text><text id="r4-what" tag:class="what">How green your crops are</text><node id="r4-from" tag:class="from"><text id="r4-how" tag:class="cell">Copernicus Sentinel-2</text></node><text id="r4-when" tag:class="when">9 dates</text><text id="r4-disk" tag:class="disk">127 KB</text><text id="r4-got" tag:class="got">12 Dec</text><node id="r4-state" tag:class="now"><text id="r4-now">{s4}</text></node></node>
+      <node id="line6" tag:class="line"></node>
+      <node id="r6" tag:class="tr"><text id="r6-src" tag:class="name">Soil map</text><text id="r6-what" tag:class="what">Clay, sand and silt</text><node id="r6-from" tag:class="from"><text id="r6-how" tag:class="cell">SoilGrids</text></node><text id="r6-when" tag:class="when">Fixed</text><text id="r6-disk" tag:class="disk">1 KB</text><text id="r6-got" tag:class="got">12 Dec</text><node id="r6-state" tag:class="now"><text id="r6-now">{s6}</text></node></node>
+      <node id="line10" tag:class="line"></node>
+      <node id="r10" tag:class="tr"><text id="r10-src" tag:class="name">Farm map</text><text id="r10-what" tag:class="what">House, roads, fields and layout</text><node id="r10-from" tag:class="from"><text id="r10-how" tag:class="cell">OpenStreetMap</text><button id="r10-open" on_press="runtime_ui_authored_action" tag:action="soil_king.osm"><text id="r10-open-t">Open map</text></button></node><text id="r10-when" tag:class="when">Fixed</text><text id="r10-disk" tag:class="disk">1.5 MB</text><text id="r10-got" tag:class="got">12 Dec</text><node id="r10-state" tag:class="now"><text id="r10-now">{s10}</text></node></node>
+      <node id="line8" tag:class="line"></node>
+      <node id="r8" tag:class="tr"><text id="r8-src" tag:class="name">Watering and machines</text><text id="r8-what" tag:class="what">Water spread, tractor and drone</text><node id="r8-from" tag:class="from"><text id="r8-how" tag:class="cell">Soil King</text></node><text id="r8-when" tag:class="when">All the time</text><text id="r8-disk" tag:class="disk">–</text><text id="r8-got" tag:class="got">Now</text><node id="r8-state" tag:class="now"><text id="r8-now">{s8}</text></node></node>
+      <node id="ln-r11" tag:class="line"></node>
+      <node id="r11" tag:class="tr"><text id="r11-src" tag:class="name">Radar satellite</text><text id="r11-what" tag:class="what">Soil wetness, through cloud</text><node id="r11-from" tag:class="from"><text id="r11-how" tag:class="cell">Copernicus Sentinel-1</text></node><text id="r11-when" tag:class="when">–</text><text id="r11-disk" tag:class="disk">–</text><text id="r11-got" tag:class="got">–</text><node id="r11-state" tag:class="now"><text id="r11-now">Registration needed</text></node></node>
+      <node id="ln-r12" tag:class="line"></node>
+      <node id="r12" tag:class="tr"><text id="r12-src" tag:class="name">Height map</text><text id="r12-what" tag:class="what">Slopes, where water collects</text><node id="r12-from" tag:class="from"><text id="r12-how" tag:class="cell">Copernicus DEM</text></node><text id="r12-when" tag:class="when">Fixed</text><text id="r12-disk" tag:class="disk">43 MB</text><text id="r12-got" tag:class="got">13 Dec</text><node id="r12-state" tag:class="now"><text id="r12-now">Saved copy</text></node></node>
+      <node id="ln-r13" tag:class="line"></node>
+      <node id="r13" tag:class="tr"><text id="r13-src" tag:class="name">Weather history</text><text id="r13-what" tag:class="what">Past temperature and soil wetness</text><node id="r13-from" tag:class="from"><text id="r13-how" tag:class="cell">Copernicus ERA5-Land</text></node><text id="r13-when" tag:class="when">Daily</text><text id="r13-disk" tag:class="disk">17 KB</text><text id="r13-got" tag:class="got">Within a day</text><node id="r13-state" tag:class="now"><text id="r13-now">Saved copy</text></node></node>
+      <node id="ln-r14" tag:class="line"></node>
+      <node id="r14" tag:class="tr"><text id="r14-src" tag:class="name">Dryness index</text><text id="r14-what" tag:class="what">How dry the region is</text><node id="r14-from" tag:class="from"><text id="r14-how" tag:class="cell">Copernicus Land Service</text></node><text id="r14-when" tag:class="when">–</text><text id="r14-disk" tag:class="disk">–</text><text id="r14-got" tag:class="got">–</text><node id="r14-state" tag:class="now"><text id="r14-now">Registration needed</text></node></node>
+    </node>
+  </node></node>
+</template>

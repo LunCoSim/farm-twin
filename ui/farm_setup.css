@@ -1,0 +1,36 @@
+@import url("lunco://ui/runtime_fonts.css");
+@import url("app.css");
+#c-plot, #c-crop, #c-person, #c-machine { flex-grow: 1; flex-basis: 0px; min-width: 0px; }
+#c-machine { flex-grow: 1.5; }
+.cardhead { display: flex; justify-content: space-between; align-items: center; column-gap: 10px; flex-shrink: 0; }
+.titles { display: flex; align-items: baseline; column-gap: 10px; }
+.count { font-size: 20px; color: #9aa0ad; font-family: "UI SemiBold"; }
+.add { display: flex; justify-content: center; align-items: center; flex-shrink: 0; height: 47px; padding: 0px 16px; font-size: 19px; font-family: "UI SemiBold"; color: #d9432f; background-color: #ffffff; border-width: 1px; border-color: #ff6d5a; border-radius: 8px; }
+.add:hover { background-color: #ffece9; }
+.form { flex-direction: column; flex-shrink: 0; row-gap: 12px; padding: 16px; box-sizing: border-box; background-color: #f5f6f8; border-width: 1px; border-color: #e3e5ea; border-radius: 10px; }
+.field { display: flex; flex-direction: column; row-gap: 4px; flex-shrink: 0; }
+.flabel { font-size: 17px; color: #525766; font-family: "UI SemiBold"; }
+.wide { width: 100%; }
+.actions { display: flex; justify-content: flex-end; column-gap: 8px; flex-shrink: 0; }
+.note-row { display: flex; align-items: center; column-gap: 10px; flex-shrink: 0; }
+.spacer { flex-grow: 1; }
+#form-plot { display: var(--ui-f-plot); }
+#form-crop { display: var(--ui-f-crop); }
+#form-person { display: var(--ui-f-person); }
+#form-machine { display: var(--ui-f-machine); }
+#form-adviser { display: var(--ui-f-adviser); }
+.checked { display: var(--ui-check); }
+#adviser-now { font-size: 18px; font-family: "UI SemiBold"; }
+#message { font-size: 20px; color: #c27c0e; }
+@media (max-width: 2300px) {
+  #adviser-now, .count { font-size: 15px; }
+  .add { height: 34px; font-size: 14px; padding: 0px 10px; }
+  .form { padding: 10px; row-gap: 8px; }
+  .flabel { font-size: 13px; }
+}
+@media (max-width: 1500px) {
+  #adviser-now, .count { font-size: 12px; }
+  .add { height: 26px; font-size: 11px; padding: 0px 6px; }
+  .form { padding: 7px; row-gap: 5px; }
+  .flabel { font-size: 11px; }
+}
