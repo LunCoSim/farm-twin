@@ -3,6 +3,9 @@ uuid = "829a05a4-57a7-4566-908d-38fc7f798bdc"
 version = "0.1.0"
 description = "Farm digital twin: irrigation check, field sensors, satellite data, farm log, tractor and drone"
 
+[documents]
+runtime_ui = "ui/runtime_surfaces.json"
+
 [usd]
 default_scene = "scene/farm_live.usda"
 scenes = ["scene/farm_live.usda", "scene.usda", "scene/renke.usda", "verification.usda"]
