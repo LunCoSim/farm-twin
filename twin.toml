@@ -5,7 +5,7 @@ description = "Farm digital twin: irrigation check, field sensors, satellite dat
 
 [requires]
 engine = "0.6.0-dev"
-"modelica.LunCo" = "1.0.0"
+"modelica.LunCo" = "2.0.0"
 
 # The only hosts the scripts may reach: weather for scenarios/sensors.rhai, and
 # the map pages opened by scenarios/field_dates.rhai.
