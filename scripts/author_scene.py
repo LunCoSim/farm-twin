@@ -306,6 +306,9 @@ def tractor_ops():
             ops += material(look, color, glow=.32 if name in ("Lens", "Amber") else 0, roughness=roughness)
             ops.append(attr(look + "/Surface", "inputs:metallic", "float", metallic))
             ops += mesh(root + "/" + name, points, faces, look)
+            if part == "Body":
+                # The rover's chassis collides; these panels are only seen.
+                ops.append(attr(root + "/" + name, "physics:collisionEnabled", "bool", False))
     return ops
 
 

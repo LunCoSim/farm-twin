@@ -1,0 +1,25 @@
+#usda 1.0
+(
+    defaultPrim = "World"
+    upAxis = "Y"
+    metersPerUnit = 1.0
+    subLayers = [@../verification.usda@]
+)
+
+over "World"
+{
+    # The farm without its primary probe.
+    over "ProbeFeed" (
+        active = false
+    )
+    {
+    }
+
+    over "TestHarness"
+    {
+        over "Verification"
+        {
+            uniform asset info:sourceAsset = @../scenarios/verify_missing_probe.rhai@
+        }
+    }
+}

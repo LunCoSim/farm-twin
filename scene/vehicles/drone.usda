@@ -134,11 +134,13 @@ def Xform "Drone" (
         uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
         def Sphere "Housing"
         {
+            bool physics:collisionEnabled = false
             double radius = 0.065
             color3f[] primvars:displayColor = [(0.12, 0.13, 0.14)]
         }
         def Cylinder "Lens"
         {
+            bool physics:collisionEnabled = false
             uniform token axis = "Z"
             double height = 0.04
             double radius = 0.032

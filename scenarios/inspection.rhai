@@ -9,13 +9,17 @@ const PROBE = "/World/ProbeFeed";
 const MARKER = "/World/ProbeLabel";
 const WINDOW_S = 4.0;
 const MIN_RISE = 0.10;
+const MISSING_AFTER_S = 3.0;
 
 fn simulation_dependencies(me, ctx) {
     let probe = find_path(PROBE);
     let marker = find_path(MARKER);
-    let reads = [probe, marker];
-    let writes = [marker];
-    let models = [probe];
+    // A scene may lack the probe or its label; an unknown id would reject this whole script.
+    let reads = [];
+    let writes = [];
+    let models = [];
+    if probe > 0 { reads.push(probe); models.push(probe); }
+    if marker > 0 { reads.push(marker); writes.push(marker); }
     let demo = find_path("/World/ReplayFeed");
     if demo > 0 { models.push(demo); reads.push(demo); writes.push(demo); }
     for station in extra_stations() {
@@ -283,7 +287,16 @@ fn on_tick(me, ctx) {
     if this.panel > 0 { this.grid = grid::update(this.grid, !this.plan_active, this.clock); }
     this.stations = update_stations(this.stations);
     if this.probe < 0 { this.probe = find_path(PROBE); }
-    if this.probe < 0 { return; }
+    if this.probe < 0 {
+        // Say so once. No other station answers for the primary probe.
+        if this.decision != 5 && this.clock >= MISSING_AFTER_S {
+            this.mode = "No probe";
+            this = finish(this, "INSUFFICIENT", "Insufficient data", "Probe 1 is missing from this field.");
+            this.waiting_for_baseline = true;
+        }
+        this = update_controls(this);
+        return;
+    }
     let seq = get(this.probe, "sequence");
     let event = get(this.probe, "watering");
     let valid = get(this.probe, "valid");

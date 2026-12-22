@@ -3,6 +3,16 @@ uuid = "829a05a4-57a7-4566-908d-38fc7f798bdc"
 version = "0.1.0"
 description = "Farm digital twin: irrigation check, field sensors, satellite data, farm log, tractor and drone"
 
+[requires]
+engine = "0.6.0-dev"
+"modelica.LunCo" = "1.0.0"
+
+# The only hosts the scripts may reach: weather for scenarios/sensors.rhai, and
+# the map pages opened by scenarios/field_dates.rhai.
+[network]
+fetch_hosts = ["api.open-meteo.com"]
+page_hosts = ["www.openstreetmap.org", "www.google.com"]
+
 [documents]
 runtime_ui = "ui/runtime_surfaces.json"
 
@@ -14,3 +24,29 @@ scenes = ["scene/farm_live.usda", "scene.usda", "scene/renke.usda", "verificatio
 "ui.lunar_map" = false
 "ui.hide_app_tabs" = true
 "ui.status_bar" = false
+
+# Run them all: luncosim test-twin --twin <this folder>
+[verification]
+[[verification.cases]]
+name = "SoilKing::ProbeOutcomes"
+scene = "verification.usda"
+script = "scenarios/verify.rhai"
+verdict_channel = "SOIL_KING_VERIFICATION"
+
+[[verification.cases]]
+name = "SoilKing::MissingProbeIsInsufficientData"
+scene = "scene/verify_missing_probe.usda"
+script = "scenarios/verify_missing_probe.rhai"
+verdict_channel = "SOIL_KING_MISSING_PROBE"
+
+[[verification.cases]]
+name = "SoilKing::WaterIsConserved"
+scene = "scene/verify_soil_water.usda"
+script = "scenarios/verify_soil_water.rhai"
+verdict_channel = "SOIL_KING_SOIL_WATER"
+
+[[verification.cases]]
+name = "SoilKing::RecordsSurviveRestart"
+scene = "scene/verify_records.usda"
+script = "scenarios/verify_records.rhai"
+verdict_channel = "SOIL_KING_RECORDS"

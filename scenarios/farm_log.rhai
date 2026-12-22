@@ -1,6 +1,6 @@
 // The farm's own records: blocks, crops, warehouse, people, machines, the work log and the
 // evidence an audit asks for. Kept in .lunco/data/farm-log.json on this computer; nothing is
-// uploaded. The advisor gets a file only when the farmer saves one.
+// uploaded. A caller may name another document with the `document` parameter (the tests do). The advisor gets a file only when the farmer saves one.
 // Record fields follow GLOBALG.A.P. IFA v6 Smart, fruit and vegetables (Sep 2022).
 
 fn kinds() { ["Harvest", "Spray", "Fertilise", "Water", "Work", "Cost"] }
@@ -40,6 +40,9 @@ fn choices(slot) {
 fn simulation_dependencies(me, ctx) {
     let feeds = [find_path("/World/WindFeed"), find_path("/World/SensorFeed")];
     let panels = [find_path("/World/LogPanel"), find_path("/World/AuditPanel"), find_path("/World/SetupPanel")];
+    // The log also runs without its screens; an unknown id would reject the whole script.
+    feeds = feeds.filter(|id| id > 0);
+    panels = panels.filter(|id| id > 0);
     #{modelica_entities: panels, entity_reads: feeds, entity_writes: panels,
       query_reads: [], required_inputs: []}
 }
@@ -50,6 +53,7 @@ fn blank() {
 }
 
 fn on_start(me, ctx) {
+    this.document = if ctx.document == () { "farm-log" } else { ctx.document };
     this.db = this.blank();
     for name in ["Maize", "Wheat", "Soybean", "Sunflower"] {
         this.db.crops.push(#{id: this.new_id(), name: name, variety: "", example: false});
@@ -72,7 +76,7 @@ fn on_start(me, ctx) {
     let clear = #{date: "", amount: "", note: ""};
     for name in this.text_fields() { clear[name] = ""; }
     this.render(clear);
-    cmd("LoadTwinData", #{name: "farm-log"});
+    cmd("LoadTwinData", #{name: this.document});
 }
 
 // Inputs outside the daily log form.
@@ -184,7 +188,7 @@ fn on_event(me, evt, ctx) {
     let v = evt.value;
     if type_of(v) != "map" { return; }
     if v.action != () { this.act(v.action, v.parameters); return; }
-    if v.name == "farm-log" && v.found != () {
+    if v.name == this.document && v.found != () {
         if v.found && v.data.entries != () { this.adopt(v.data); }
         this.loaded = true;
         this.render(#{});
@@ -318,7 +322,7 @@ fn act(action, params) {
 }
 
 fn save() {
-    let done = cmd("SaveTwinData", #{name: "farm-log", json: this.db.to_json()});
+    let done = cmd("SaveTwinData", #{name: this.document, json: this.db.to_json()});
     if done.ok != true { this.fail("NOT SAVED: " + done.error); }
 }
 

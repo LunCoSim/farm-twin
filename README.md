@@ -38,7 +38,7 @@ The twin has no code of its own to compile: LunCoSim loads USD scenes, Rhai scri
 
 Start here:
 
-1. [`twin.toml`](twin.toml) names the twin and its scenes.
+1. [`twin.toml`](twin.toml) names the twin, its scenes, the web hosts it may reach and its test cases.
 2. [`scene/farm_live.usda`](scene/farm_live.usda) is the default scene. It layers the vehicles and wind over [`scene/renke.usda`](scene/renke.usda) (sensors and farm screens), which layers over [`scene.usda`](scene.usda) (field, farmstead, cameras, probes).
 3. Prims in those scenes attach the scripts in `scenarios/` and the models in `models/`.
 4. [`ui/policy.toml`](ui/policy.toml) registers the screens and the side menu.
@@ -58,16 +58,24 @@ Start here:
 | `hardware/` | Sensor notes, Arduino probe sketch and its bridge ([probe setup](docs/probe.md)) |
 | `data/`, `fixtures/` | Prepared field, satellite and map data; test probe traces |
 | `skills/` | Instructions for AI agents adapting the twin to another field |
+| [`AGENTS.md`](AGENTS.md) | Rules for anyone, human or agent, changing the code |
 
 ## Check it
 
-From the LunCoSim checkout, run the scene verification:
+One command runs every case listed in [`twin.toml`](twin.toml). From the LunCoSim checkout:
 
 ```sh
-./target/debug/luncosim test --scene /path/to/farm-twin/verification.usda --verdict-channel SOIL_KING_VERIFICATION --max-ticks 3600 --readiness-timeout 45
+./target/debug/luncosim test-twin --twin /path/to/farm-twin
 ```
 
-From this folder, run the offline tests:
+| Case | What must hold | What it must catch |
+| --- | --- | --- |
+| `SoilKing::ProbeOutcomes` | Six checks, live and simulated, give the right verdict | A blocked dripper, a silent sensor, a corrupt or unplugged second board |
+| `SoilKing::MissingProbeIsInsufficientData` | Without Probe 1 the verdict is "Insufficient data" | A second board standing in for the missing probe |
+| `SoilKing::WaterIsConserved` | Reference values, and a water budget that closes over 90 days | A balance that loses its drainage |
+| `SoilKing::RecordsSurviveRestart` | The farm log finds its records after it starts again | A log that starts empty. It uses its own files, never your farm log |
+
+The Python tools that prepare data and scenes have offline tests, run from this folder:
 
 ```sh
 uv run --with shapely python scripts/test_farmyard.py
